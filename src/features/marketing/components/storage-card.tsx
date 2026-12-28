@@ -1,0 +1,28 @@
+import { Button } from "@/components/ui/button";
+import { Link } from "@/lib/navigation";
+
+import type { StorageOption } from "../types";
+
+interface StorageCardProps {
+  option: StorageOption;
+}
+
+/** Storage / product option card used on the brand band. */
+export function StorageCard({ option }: StorageCardProps) {
+  const Icon = option.icon;
+
+  return (
+    <article className="flex h-full flex-col justify-between rounded-2xl bg-card p-6 text-center shadow-lg md:p-7">
+      <div>
+        <span className="mx-auto mb-5 flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 md:mb-6 md:size-16">
+          <Icon className="size-7 md:size-8" aria-hidden="true" />
+        </span>
+        <h3 className="mb-3 text-lg font-bold text-gray-900 md:text-xl">{option.title}</h3>
+        <p className="mb-6 text-sm leading-relaxed text-gray-600 md:mb-8 md:text-base">{option.description}</p>
+      </div>
+      <Button asChild className="w-full rounded-full">
+        <Link href={option.href}>{option.cta}</Link>
+      </Button>
+    </article>
+  );
+}

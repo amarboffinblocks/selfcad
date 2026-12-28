@@ -1,0 +1,13 @@
+export { AudienceSection } from "./components/audience-section";
+export { CopilotSection } from "./components/copilot-section";
+export { CreateSection } from "./components/create-section";
+export { CtaSection } from "./components/cta-section";
+export { FaqSection } from "./components/faq-section";
+export { FeatureMarqueeSection } from "./components/feature-marquee-section";
+export { HeroSection } from "./components/hero-section";
+export { InsightsSection } from "./components/insights-section";
+export { ProcessSection } from "./components/process-section";
+export { SiteFooter } from "./components/site-footer";
+export { SiteHeader } from "./components/site-header";
+export { StorageSection } from "./components/storage-section";
+export { TestimonialsSection } from "./components/testimonials-section";

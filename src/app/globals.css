@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by the `.dark` class (set by next-themes). */
+@custom-variant dark (&:where(.dark, .dark *));
+/* Wide and tall screens, where sticky stacking cards have room to breathe. */
+@custom-variant stack (@media (min-width: 80rem) and (min-height: 760px));
+
+/* ------------------------------------------------------------------
+ * SelfCAD design tokens (see DESIGN.md)
+ * Semantic tokens follow the shadcn/ui naming so ui/ components work
+ * out of the box. Brand + gray scales are exposed as utilities too:
+ *   bg-brand-500, text-gray-600, border-gray-200 ...
+ * ------------------------------------------------------------------ */
+:root {
+  --radius: 0.625rem; /* 10px */
+
+  --background: #f9f9f9;
+  --foreground: #1c1f24;
+
+  --card: #ffffff;
+  --card-foreground: #1c1f24;
+  --popover: #ffffff;
+  --popover-foreground: #1c1f24;
+
+  --primary: #1777ad;
+  --primary-foreground: #ffffff;
+  --primary-hover: #135e89;
+
+  --secondary: #ffffff;
+  --secondary-foreground: #0d3c61;
+
+  --muted: #f2f5f8;
+  --muted-foreground: #5f5f5f;
+
+  --accent: #eff8fc;
+  --accent-foreground: #135e89;
+
+  --destructive: #c53030;
+  --destructive-foreground: #ffffff;
+
+  --success: #22a06b;
+  --warning: #e8a317;
+
+  --border: #edeff3;
+  --input: #dde3ea;
+  --ring: #5fb9df;
+
+  /* Editor viewport */
+  --viewport-center: #fbfcfd;
+  --viewport-edge: #eef2f5;
+  --grid-line: #d8dfe6;
+  --grid-edge: #c7d1da;
+  --grid-axis: #9aaab8;
+  --grid-plane: rgb(255 255 255 / 0.55);
+}
+
+.dark {
+  --background: #0f1720;
+  --foreground: #e8edf2;
+
+  --card: #16212c;
+  --card-foreground: #e8edf2;
+  --popover: #16212c;
+  --popover-foreground: #e8edf2;
+
+  --primary: #2d9cdb;
+  --primary-foreground: #ffffff;
+  --primary-hover: #5fb9df;
+
+  --secondary: #1d2a37;
+  --secondary-foreground: #e8edf2;
+
+  --muted: #1d2a37;
+  --muted-foreground: #9aa8b6;
+
+  --accent: #17344b;
+  --accent-foreground: #b9e2f2;
+
+  --destructive: #e05a5a;
+  --destructive-foreground: #ffffff;
+
+  --border: #26333f;
+  --input: #2e3c49;
+  --ring: #5fb9df;
+
+  --viewport-center: #1a2633;
+  --viewport-edge: #0f1720;
+  --grid-line: #263441;
+  --grid-edge: #33444f;
+  --grid-axis: #4f6577;
+  --grid-plane: rgb(255 255 255 / 0.02);
+}
+
+@theme inline {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px); /* 6px */
+  --radius-md: var(--radius); /* 10px */
+  --radius-lg: calc(var(--radius) + 6px); /* 16px */
+  --radius-xl: calc(var(--radius) + 14px); /* 24px */
+}
+
+@theme {
+  /* Brand blue scale (built from the SelfCAD brand colours) */
+  --color-brand-50: #eff8fc;
+  --color-brand-100: #dcf0f9;
+  --color-brand-200: #b9e2f2;
+  --color-brand-300: #8dcfea;
+  --color-brand-400: #5fb9df; /* brand primary */
+  --color-brand-500: #2d9cdb; /* brand secondary */
+  --color-brand-600: #1f86c2;
+  --color-brand-700: #1777ad; /* primary buttons, links */
+  --color-brand-800: #135e89;
+  --color-brand-900: #0d3c61; /* brand navy */
+
+  /* Neutrals */
+  --color-gray-50: #f9f9f9;
+  --color-gray-100: #f2f2f2;
+  --color-gray-200: #edeff3;
+  --color-gray-300: #cccccc;
+  --color-gray-400: #999999;
+  --color-gray-500: #757575;
+  --color-gray-600: #5f5f5f;
+  --color-gray-800: #343434;
+  --color-gray-900: #1c1f24;
+
+  --shadow-xs: 0 1px 2px rgb(13 60 97 / 0.06);
+  --shadow-sm: 0 2px 6px rgb(13 60 97 / 0.06), 0 1px 2px rgb(13 60 97 / 0.04);
+  --shadow-md: 0 8px 24px rgb(13 60 97 / 0.08), 0 2px 6px rgb(13 60 97 / 0.04);
+  --shadow-lg: 0 20px 48px rgb(13 60 97 / 0.12), 0 4px 12px rgb(13 60 97 / 0.06);
+  --shadow-popover: 0 20px 48px rgb(13 60 97 / 0.16), 0 4px 12px rgb(13 60 97 / 0.06);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Create gallery: soft fade when the shown design changes */
+@keyframes gallery-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-gallery-in {
+  animation: gallery-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Marketing marquees (feature rows + testimonial columns) */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - (var(--feature-gap) / 2)));
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(calc(-50% - (var(--feature-gap) / 2)));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes scroll-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes scroll-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 96s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 104s linear infinite;
+}
+
+.animate-scroll-up-1 {
+  animation: scroll-up 52s linear infinite;
+}
+
+.animate-scroll-down {
+  animation: scroll-down 56s linear infinite;
+}
+
+.animate-scroll-up-2 {
+  animation: scroll-up 50s linear infinite;
+}
+
+.marquee-row:hover .animate-marquee-left,
+.marquee-row:hover .animate-marquee-right,
+.marquee-row:focus-within .animate-marquee-left,
+.marquee-row:focus-within .animate-marquee-right,
+.marquee-col:hover .animate-scroll-up-1,
+.marquee-col:hover .animate-scroll-down,
+.marquee-col:hover .animate-scroll-up-2,
+.marquee-col:focus-within .animate-scroll-up-1,
+.marquee-col:focus-within .animate-scroll-down,
+.marquee-col:focus-within .animate-scroll-up-2 {
+  animation-play-state: paused;
+}
+
+.testimonial-marquee {
+  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+}
+
+.feature-marquee {
+  --feature-gap: 0.75rem;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+
+.feature-marquee-track {
+  gap: var(--feature-gap);
+}
+
+@media (min-width: 640px) {
+  .feature-marquee {
+    --feature-gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .feature-marquee {
+    --feature-gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-scroll-up-1,
+  .animate-scroll-down,
+  .animate-scroll-up-2 {
+    animation: none;
+    transform: none;
+  }
+
+  .marquee-col [aria-hidden="true"] {
+    display: none;
+  }
+
+  .testimonial-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  .feature-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .feature-marquee [aria-hidden="true"] {
+    display: none;
+  }
+}

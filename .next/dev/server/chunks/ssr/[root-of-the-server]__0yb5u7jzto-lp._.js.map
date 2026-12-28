@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/rishav/Desktop/selfcad/src/app/(app)/dashboard/page.tsx"],"sourcesContent":["import { Suspense } from \"react\";\nimport type { Metadata } from \"next\";\n\nimport { DashboardSkeleton, DashboardView } from \"@/features/dashboard\";\n\nexport const metadata: Metadata = {\n  title: \"Projects\",\n};\n\nexport default function DashboardPage() {\n  return (\n    // DashboardView reads search & sort from the URL, so it renders inside Suspense.\n    <Suspense fallback={<DashboardSkeleton />}>\n      <DashboardView />\n    </Suspense>\n  );\n}\n"],"names":["metadata","title","DashboardPage","fallback"],"mappings":";;;;;;;AAAA;AAGA;AAAA;AAAA;;;;AAEO,MAAMA,WAAqB;IAChCC,OAAO;AACT;AAEe,SAASC;IACtB,OACE,iFAAiF;kBACjF,8OAAC,iNAAQ;QAACC,wBAAU,8OAAC,yLAAiB;;;;;kBACpC,cAAA,8OAAC,iLAAa;;;;;;;;;;AAGpB"}},
+    {"offset": {"line": 42, "column": 0}, "map": {"version":3,"sources":["file:///Users/rishav/Desktop/selfcad/src/app/favicon.ico.mjs%20(structured%20image%20object)"],"sourcesContent":["import src from \"IMAGE\";\nexport default { src, width: 48, height: 48 }\n"],"names":["src","width","height"],"mappings":";;;;AAAA;;uCACe;IAAEA,KAAAA,0IAAG;IAAEC,OAAO;IAAIC,QAAQ;AAAG"}}]
+}

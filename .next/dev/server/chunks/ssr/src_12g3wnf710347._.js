@@ -1,0 +1,3060 @@
+(()=>{"use strict";module.exports=["[project]/src/components/common/carousel-row.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "CarouselRow",
+    ()=>CarouselRow
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$embla$2d$carousel$2d$react$2f$esm$2f$embla$2d$carousel$2d$react$2e$esm$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/embla-carousel-react/esm/embla-carousel-react.esm.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$left$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronLeftIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs [app-ssr] (ecmascript) <export default as ChevronLeftIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRightIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs [app-ssr] (ecmascript) <export default as ChevronRightIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+const gaps = {
+    sm: {
+        container: "-ml-2",
+        slide: "pl-2"
+    },
+    md: {
+        container: "-ml-3",
+        slide: "pl-3"
+    }
+};
+const FADE = "40px";
+function CarouselRow({ children, label, activeIndex, size = "md", gap = "md", className }) {
+    const [viewportRef, api] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$embla$2d$carousel$2d$react$2f$esm$2f$embla$2d$carousel$2d$react$2e$esm$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"])({
+        align: "start",
+        containScroll: "trimSnaps",
+        dragFree: true,
+        skipSnaps: true
+    });
+    const [canPrev, setCanPrev] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"](false);
+    const [canNext, setCanNext] = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"](false);
+    const slides = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Children"].toArray(children);
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"](()=>{
+        if (!api) return;
+        const update = ()=>{
+            setCanPrev(api.canScrollPrev());
+            setCanNext(api.canScrollNext());
+        };
+        update();
+        api.on("select", update).on("scroll", update).on("reInit", update).on("resize", update);
+        return ()=>{
+            api.off("select", update).off("scroll", update).off("reInit", update).off("resize", update);
+        };
+    }, [
+        api
+    ]);
+    const scrollToSlide = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"]((index)=>{
+        if (!api || api.slidesInView().includes(index)) return;
+        const snap = api.internalEngine().slideRegistry.findIndex((group)=>group.includes(index));
+        if (snap >= 0) api.scrollTo(snap);
+    }, [
+        api
+    ]);
+    // Keep the active slide visible, e.g. after picking it from somewhere else.
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"](()=>{
+        if (activeIndex !== undefined) scrollToSlide(activeIndex);
+    }, [
+        activeIndex,
+        scrollToSlide
+    ]);
+    // Keyboard focus moves the browser's own scroll position, which fights Embla's
+    // transform. Reset it and let Embla bring the focused slide into view instead.
+    function onFocusCapture(event) {
+        const viewport = event.currentTarget;
+        requestAnimationFrame(()=>{
+            viewport.scrollLeft = 0;
+        });
+        const slide = event.target.closest("[data-carousel-slide]");
+        if (slide) scrollToSlide(Number(slide.dataset.carouselSlide));
+    }
+    const mask = `linear-gradient(to right, ${canPrev ? "transparent" : "#000"}, #000 ${FADE}, #000 calc(100% - ${FADE}), ${canNext ? "transparent" : "#000"})`;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        role: "region",
+        "aria-roledescription": "carousel",
+        "aria-label": label,
+        className: "relative",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                ref: viewportRef,
+                onFocusCapture: onFocusCapture,
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("-my-3 overflow-hidden py-3", className),
+                style: {
+                    maskImage: mask,
+                    WebkitMaskImage: mask
+                },
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("flex touch-pan-y touch-pinch-zoom", gaps[gap].container),
+                    children: slides.map((slide, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            "data-carousel-slide": index,
+                            role: "group",
+                            "aria-roledescription": "slide",
+                            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("min-w-0 shrink-0 grow-0", gaps[gap].slide),
+                            children: slide
+                        }, index, false, {
+                            fileName: "[project]/src/components/common/carousel-row.tsx",
+                            lineNumber: 103,
+                            columnNumber: 13
+                        }, this))
+                }, void 0, false, {
+                    fileName: "[project]/src/components/common/carousel-row.tsx",
+                    lineNumber: 101,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/components/common/carousel-row.tsx",
+                lineNumber: 95,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(CarouselArrow, {
+                direction: "prev",
+                size: size,
+                visible: canPrev,
+                onClick: ()=>api?.scrollPrev()
+            }, void 0, false, {
+                fileName: "[project]/src/components/common/carousel-row.tsx",
+                lineNumber: 116,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(CarouselArrow, {
+                direction: "next",
+                size: size,
+                visible: canNext,
+                onClick: ()=>api?.scrollNext()
+            }, void 0, false, {
+                fileName: "[project]/src/components/common/carousel-row.tsx",
+                lineNumber: 117,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/common/carousel-row.tsx",
+        lineNumber: 94,
+        columnNumber: 5
+    }, this);
+}
+function CarouselArrow({ direction, size, visible, onClick }) {
+    const Icon = direction === "prev" ? __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$left$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronLeftIcon$3e$__["ChevronLeftIcon"] : __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRightIcon$3e$__["ChevronRightIcon"];
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+        type: "button",
+        onClick: onClick,
+        tabIndex: visible ? 0 : -1,
+        "aria-hidden": !visible,
+        "aria-label": direction === "prev" ? "Scroll left" : "Scroll right",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute top-1/2 z-10 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-black/5 bg-white text-brand-900 shadow-[0_4px_14px_rgb(13_60_97/0.18)] transition-[opacity,transform,color] duration-200 outline-none hover:scale-105 hover:text-brand-700 focus-visible:ring-[3px] focus-visible:ring-ring/60", size === "md" ? "size-10 [&_svg]:size-5" : "size-7 [&_svg]:size-4", direction === "prev" ? size === "md" ? "-left-2" : "-left-1" : size === "md" ? "-right-2" : "-right-1", visible ? "opacity-100" : "pointer-events-none opacity-0"),
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
+            "aria-hidden": "true"
+        }, void 0, false, {
+            fileName: "[project]/src/components/common/carousel-row.tsx",
+            lineNumber: 148,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/components/common/carousel-row.tsx",
+        lineNumber: 135,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/components/common/logo.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "Logo",
+    ()=>Logo
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/config/site.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+;
+;
+;
+;
+function Logo({ href = "/", markOnly = false, className }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+        href: href,
+        "aria-label": `${__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["siteConfig"].name} home`,
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("inline-flex items-center gap-2 rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50", className),
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                "aria-hidden": "true",
+                width: "28",
+                height: "28",
+                viewBox: "0 0 28 28",
+                className: "shrink-0",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                        d: "M14 2 25 8 14 14 3 8z",
+                        className: "fill-brand-300"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/common/logo.tsx",
+                        lineNumber: 28,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                        d: "M3 8v12l11 6V14z",
+                        className: "fill-brand-500"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/common/logo.tsx",
+                        lineNumber: 29,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                        d: "M25 8v12l-11 6V14z",
+                        className: "fill-brand-700"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/common/logo.tsx",
+                        lineNumber: 30,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/common/logo.tsx",
+                lineNumber: 27,
+                columnNumber: 7
+            }, this),
+            !markOnly && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: "text-[19px] font-semibold tracking-tight",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "text-brand-500",
+                        children: "Self"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/common/logo.tsx",
+                        lineNumber: 34,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "text-brand-700 dark:text-brand-400",
+                        children: "CAD"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/common/logo.tsx",
+                        lineNumber: 35,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/common/logo.tsx",
+                lineNumber: 33,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/common/logo.tsx",
+        lineNumber: 19,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/components/ui/button.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "Button",
+    ()=>Button,
+    "buttonVariants",
+    ()=>buttonVariants
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$class$2d$variance$2d$authority$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/class-variance-authority/dist/index.mjs [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$slot$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Slot__$2e$Root$3e$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-slot/dist/index.mjs [app-ssr] (ecmascript) <export * as Slot .Root>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+;
+;
+;
+;
+const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$class$2d$variance$2d$authority$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cva"])("inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4", {
+    variants: {
+        variant: {
+            default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+            secondary: "border border-input bg-secondary text-secondary-foreground hover:border-brand-400 hover:bg-accent",
+            soft: "bg-brand-100 text-brand-800 hover:bg-brand-200",
+            ghost: "text-foreground hover:bg-muted",
+            "ghost-primary": "text-primary hover:bg-accent",
+            destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+            link: "h-auto px-0 text-primary underline-offset-4 hover:underline"
+        },
+        size: {
+            sm: "h-9 px-3 text-[13px]",
+            default: "h-11 px-5 text-[15px]",
+            lg: "h-[52px] px-7 text-base",
+            icon: "size-10",
+            "icon-sm": "size-8"
+        }
+    },
+    defaultVariants: {
+        variant: "default",
+        size: "default"
+    }
+});
+function Button({ className, variant, size, asChild = false, ...props }) {
+    const Comp = asChild ? __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$slot$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Slot__$2e$Root$3e$__["Slot"].Root : "button";
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Comp, {
+        "data-slot": "button",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])(buttonVariants({
+            variant,
+            size,
+            className
+        })),
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/button.tsx",
+        lineNumber: 46,
+        columnNumber: 5
+    }, this);
+}
+;
+}),"[project]/src/components/ui/dialog.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "Dialog",
+    ()=>Dialog,
+    "DialogBody",
+    ()=>DialogBody,
+    "DialogClose",
+    ()=>DialogClose,
+    "DialogContent",
+    ()=>DialogContent,
+    "DialogDescription",
+    ()=>DialogDescription,
+    "DialogFooter",
+    ()=>DialogFooter,
+    "DialogHeader",
+    ()=>DialogHeader,
+    "DialogOverlay",
+    ()=>DialogOverlay,
+    "DialogTitle",
+    ()=>DialogTitle,
+    "DialogTrigger",
+    ()=>DialogTrigger
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__XIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/x.mjs [app-ssr] (ecmascript) <export default as XIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Root$3e$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-dialog/dist/index.mjs [app-ssr] (ecmascript) <export * as Dialog .Root>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Trigger$3e$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-dialog/dist/index.mjs [app-ssr] (ecmascript) <export * as Dialog .Trigger>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Close$3e$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-dialog/dist/index.mjs [app-ssr] (ecmascript) <export * as Dialog .Close>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Overlay$3e$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-dialog/dist/index.mjs [app-ssr] (ecmascript) <export * as Dialog .Overlay>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Portal$3e$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-dialog/dist/index.mjs [app-ssr] (ecmascript) <export * as Dialog .Portal>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Content$3e$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-dialog/dist/index.mjs [app-ssr] (ecmascript) <export * as Dialog .Content>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Title$3e$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-dialog/dist/index.mjs [app-ssr] (ecmascript) <export * as Dialog .Title>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Description$3e$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-dialog/dist/index.mjs [app-ssr] (ecmascript) <export * as Dialog .Description>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+function Dialog(props) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Root$3e$__["Dialog"].Root, {
+        "data-slot": "dialog",
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 10,
+        columnNumber: 10
+    }, this);
+}
+function DialogTrigger(props) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Trigger$3e$__["Dialog"].Trigger, {
+        "data-slot": "dialog-trigger",
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 14,
+        columnNumber: 10
+    }, this);
+}
+function DialogClose(props) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Close$3e$__["Dialog"].Close, {
+        "data-slot": "dialog-close",
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 18,
+        columnNumber: 10
+    }, this);
+}
+function DialogOverlay({ className, ...props }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Overlay$3e$__["Dialog"].Overlay, {
+        "data-slot": "dialog-overlay",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("fixed inset-0 z-50 bg-brand-900/40 backdrop-blur-[3px]", className),
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 26,
+        columnNumber: 5
+    }, this);
+}
+function DialogContent({ className, children, showCloseButton = true, ...props }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Portal$3e$__["Dialog"].Portal, {
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(DialogOverlay, {}, void 0, false, {
+                fileName: "[project]/src/components/ui/dialog.tsx",
+                lineNumber: 42,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Content$3e$__["Dialog"].Content, {
+                "data-slot": "dialog-content",
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[20px] bg-card text-card-foreground shadow-[0_30px_80px_rgb(13_60_97/0.3),0_4px_16px_rgb(13_60_97/0.1)] outline-none", className),
+                ...props,
+                children: [
+                    children,
+                    showCloseButton && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Close$3e$__["Dialog"].Close, {
+                        "aria-label": "Close",
+                        className: "absolute top-5 right-5 inline-flex size-10 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__XIcon$3e$__["XIcon"], {
+                            className: "size-5"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/ui/dialog.tsx",
+                            lineNumber: 57,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ui/dialog.tsx",
+                        lineNumber: 53,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ui/dialog.tsx",
+                lineNumber: 43,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 41,
+        columnNumber: 5
+    }, this);
+}
+function DialogHeader({ className, ...props }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        "data-slot": "dialog-header",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("flex flex-col gap-1 border-b border-border px-7 pt-6 pr-16 pb-5", className),
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 67,
+        columnNumber: 5
+    }, this);
+}
+function DialogBody({ className, ...props }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        "data-slot": "dialog-body",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("px-7 py-6", className),
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 76,
+        columnNumber: 10
+    }, this);
+}
+function DialogFooter({ className, ...props }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        "data-slot": "dialog-footer",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("flex items-center justify-between gap-3 border-t border-border bg-muted/40 px-7 py-4", className),
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 81,
+        columnNumber: 5
+    }, this);
+}
+function DialogTitle({ className, ...props }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Title$3e$__["Dialog"].Title, {
+        "data-slot": "dialog-title",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("text-xl font-bold tracking-tight", className),
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 94,
+        columnNumber: 5
+    }, this);
+}
+function DialogDescription({ className, ...props }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__$2a$__as__Dialog__$2e$Description$3e$__["Dialog"].Description, {
+        "data-slot": "dialog-description",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("text-sm text-muted-foreground", className),
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/src/components/ui/dialog.tsx",
+        lineNumber: 107,
+        columnNumber: 5
+    }, this);
+}
+;
+}),"[project]/src/config/routes.ts [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+/** Every internal URL in one place, so links never drift out of sync. */ __turbopack_context__.s([
+    "routes",
+    ()=>routes
+]);
+const routes = {
+    home: "/",
+    dashboard: "/dashboard",
+    editor: (projectId)=>`/editor/${encodeURIComponent(projectId)}`
+};
+}),"[project]/src/config/site.ts [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "siteConfig",
+    ()=>siteConfig
+]);
+const siteConfig = {
+    name: "SelfCAD",
+    title: "SelfCAD — Design anything 3D",
+    description: "Design anything 3D from start to finish. Sketch, sculpt, render and get your models ready for 3D printing — all in one workspace.",
+    links: {
+        website: "https://www.selfcad.com",
+        // TODO: replace with the real SelfCAD URLs before launch.
+        tutorials: "#",
+        youtube: "#",
+        resources: "#",
+        help: "#"
+    }
+};
+}),"[project]/src/features/marketing/components/create-category-card.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "CreateCategoryCard",
+    ()=>CreateCategoryCard
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/check.mjs [app-ssr] (ecmascript) <export default as CheckIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/marketing-image.tsx [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+function CreateCategoryCard({ category, selected, onSelect }) {
+    const [hovered, setHovered] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const count = category.projects.length;
+    const preview = category.projects[0];
+    const hoverSrc = hovered && preview?.kind === "gif" && preview.previewSrc ? preview.previewSrc : category.coverSrc;
+    const comingSoon = count === 0;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+        href: `#${category.hash}`,
+        id: category.hash,
+        draggable: false,
+        "aria-current": selected ? "true" : undefined,
+        "aria-label": comingSoon ? `${category.title}, coming soon` : `${category.title}, ${count} ${count === 1 ? "design" : "designs"}`,
+        onClick: (event)=>{
+            event.preventDefault();
+            onSelect(category);
+        },
+        onMouseEnter: ()=>setHovered(true),
+        onMouseLeave: ()=>setHovered(false),
+        onFocus: ()=>setHovered(true),
+        onBlur: ()=>setHovered(false),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("group relative block h-[200px] w-[160px] overflow-hidden rounded-2xl text-left shadow-sm transition duration-300 outline-none select-none sm:h-[232px] sm:w-[186px]", selected ? "shadow-[0_10px_24px_-10px_rgb(23_119_173/0.6)]" : "hover:-translate-y-1 hover:shadow-md"),
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
+                src: hoverSrc,
+                alt: "",
+                loading: "eager",
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("transition duration-700 group-hover:scale-105 group-focus-visible:scale-105", comingSoon && "saturate-[0.55] group-hover:saturate-100")
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                lineNumber: 52,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "absolute inset-0 bg-gradient-to-t from-brand-900/95 via-brand-900/35 via-55% to-transparent"
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                lineNumber: 61,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                "aria-hidden": "true",
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("pointer-events-none absolute inset-0 z-10 rounded-2xl ring-inset transition-shadow", selected ? "ring-[3px] ring-brand-400" : "ring-0", "group-focus-visible:ring-[3px] group-focus-visible:ring-white")
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                lineNumber: 63,
+                columnNumber: 7
+            }, this),
+            selected ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                "aria-hidden": "true",
+                className: "absolute top-2.5 left-2.5 grid size-5 place-items-center rounded-full bg-brand-700 text-white shadow-sm",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckIcon$3e$__["CheckIcon"], {
+                    className: "size-3",
+                    strokeWidth: 3
+                }, void 0, false, {
+                    fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                    lineNumber: 76,
+                    columnNumber: 11
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                lineNumber: 72,
+                columnNumber: 9
+            }, this) : null,
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "absolute inset-x-0 bottom-0 p-3",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "line-clamp-2 text-[13.5px] leading-snug font-bold tracking-tight text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.35)]",
+                        children: category.title
+                    }, void 0, false, {
+                        fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                        lineNumber: 80,
+                        columnNumber: 9
+                    }, this),
+                    comingSoon ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "mt-1.5 inline-flex h-5 items-center rounded-full border border-white/25 bg-white/15 px-2 text-[10px] font-semibold tracking-[0.06em] text-white uppercase backdrop-blur-sm",
+                        children: "Coming soon"
+                    }, void 0, false, {
+                        fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                        lineNumber: 84,
+                        columnNumber: 11
+                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "mt-1 text-[11.5px] font-medium text-white/80",
+                        children: [
+                            count,
+                            " ",
+                            count === 1 ? "design" : "designs"
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                        lineNumber: 88,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                lineNumber: 79,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+        lineNumber: 27,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/components/create-gallery-panel.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "CreateGalleryPanel",
+    ()=>CreateGalleryPanel
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs [app-ssr] (ecmascript) <export default as ArrowRightIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/check.mjs [app-ssr] (ecmascript) <export default as CheckIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$left$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronLeftIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs [app-ssr] (ecmascript) <export default as ChevronLeftIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRightIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs [app-ssr] (ecmascript) <export default as ChevronRightIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$copy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CopyIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/copy.mjs [app-ssr] (ecmascript) <export default as CopyIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$expand$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ExpandIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/expand.mjs [app-ssr] (ecmascript) <export default as ExpandIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__XIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/x.mjs [app-ssr] (ecmascript) <export default as XIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/button.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/dialog.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/config/routes.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$navigation$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/src/lib/navigation.ts [app-ssr] (ecmascript) <locals>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript) <export default as Link>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$drag$2d$scroll$2d$row$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/drag-scroll-row.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/marketing-image.tsx [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
+    const project = category.projects[projectIndex];
+    const total = category.projects.length;
+    const [lightboxOpen, setLightboxOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [copiedId, setCopiedId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    const panelRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const thumbRefs = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])([]);
+    const touchStartX = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    // ← / → browse while focus is inside the panel or the lightbox is open.
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (total < 2) return;
+        function onKeyDown(event) {
+            if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+            const inPanel = panelRef.current?.contains(document.activeElement) ?? false;
+            if (!inPanel && !lightboxOpen) return;
+            event.preventDefault();
+            const delta = event.key === "ArrowRight" ? 1 : -1;
+            onProjectIndexChange((projectIndex + delta + total) % total);
+        }
+        window.addEventListener("keydown", onKeyDown);
+        return ()=>window.removeEventListener("keydown", onKeyDown);
+    }, [
+        lightboxOpen,
+        onProjectIndexChange,
+        projectIndex,
+        total
+    ]);
+    // Keep the active thumbnail in view when the row scrolls sideways (small screens).
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        const thumb = thumbRefs.current[projectIndex];
+        const row = thumb?.parentElement;
+        if (!thumb || !row || row.scrollWidth <= row.clientWidth + 1) return;
+        row.scrollTo({
+            left: thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2,
+            behavior: "smooth"
+        });
+    }, [
+        projectIndex
+    ]);
+    // Warm the cache for the neighbours so browsing feels instant.
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (total < 2) return;
+        for (const offset of [
+            1,
+            -1
+        ]){
+            const neighbour = category.projects[(projectIndex + offset + total) % total];
+            const image = new Image();
+            image.src = mediaSource(neighbour);
+        }
+    }, [
+        category.projects,
+        projectIndex,
+        total
+    ]);
+    if (!project) return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ComingSoonPanel, {
+        category: category
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+        lineNumber: 88,
+        columnNumber: 24
+    }, this);
+    const mediaSrc = mediaSource(project);
+    const promptHref = `${__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].dashboard}?prompt=${encodeURIComponent(project.prompt)}`;
+    const copied = copiedId === project.id;
+    function go(delta) {
+        onProjectIndexChange((projectIndex + delta + total) % total);
+    }
+    async function copyPrompt() {
+        try {
+            await navigator.clipboard.writeText(project.prompt);
+            setCopiedId(project.id);
+            window.setTimeout(()=>setCopiedId((id)=>id === project.id ? null : id), 1800);
+        } catch  {
+        // Clipboard can be blocked (insecure context, permissions) — nothing else to do.
+        }
+    }
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                ref: panelRef,
+                className: "min-w-0 overflow-hidden rounded-3xl border border-border bg-white shadow-[0_1px_2px_rgb(13_60_97/0.04),0_12px_40px_-12px_rgb(13_60_97/0.12)]",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "grid min-w-0 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "group/media relative aspect-[16/10] min-w-0 overflow-hidden bg-[#f4f7fb] lg:aspect-auto lg:min-h-[460px]",
+                            onTouchStart: (event)=>{
+                                touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+                            },
+                            onTouchEnd: (event)=>{
+                                const start = touchStartX.current;
+                                const end = event.changedTouches[0]?.clientX;
+                                touchStartX.current = null;
+                                if (start == null || end == null || Math.abs(end - start) < 40) return;
+                                go(end < start ? 1 : -1);
+                            },
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    onClick: ()=>setLightboxOpen(true),
+                                    "aria-label": `View ${project.title} full size`,
+                                    className: "absolute inset-0 cursor-zoom-in outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-inset",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
+                                        src: mediaSrc,
+                                        alt: project.prompt,
+                                        loading: "eager",
+                                        className: "animate-gallery-in object-cover object-center"
+                                    }, project.id, false, {
+                                        fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                        lineNumber: 135,
+                                        columnNumber: 15
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 129,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "pointer-events-none absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-brand-900/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm",
+                                    children: [
+                                        category.title,
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            "aria-hidden": "true",
+                                            className: "text-white/50",
+                                            children: "·"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 146,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "tabular-nums",
+                                            children: [
+                                                projectIndex + 1,
+                                                " / ",
+                                                total
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 149,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 144,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    "aria-hidden": "true",
+                                    className: "pointer-events-none absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-900 opacity-0 shadow-sm transition-opacity group-hover/media:opacity-100",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$expand$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ExpandIcon$3e$__["ExpandIcon"], {
+                                            className: "size-3.5"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 158,
+                                            columnNumber: 15
+                                        }, this),
+                                        "View larger"
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 154,
+                                    columnNumber: 13
+                                }, this),
+                                total > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(GalleryArrow, {
+                                            direction: "prev",
+                                            onClick: ()=>go(-1)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 164,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(GalleryArrow, {
+                                            direction: "next",
+                                            onClick: ()=>go(1)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 165,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 163,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 116,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex min-w-0 flex-col gap-5 border-t border-border p-5 sm:p-7 lg:border-t-0 lg:border-l",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "text-[11px] font-semibold tracking-wider text-brand-700 uppercase",
+                                            children: category.title
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 173,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                            className: "mt-1.5 animate-gallery-in text-xl font-extrabold tracking-tight text-gray-900 sm:text-2xl",
+                                            children: project.title
+                                        }, project.id, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 176,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 172,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("figure", {
+                                    className: "rounded-2xl border border-brand-100 bg-brand-50 p-4",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center justify-between gap-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("figcaption", {
+                                                    className: "text-[11px] font-semibold tracking-wider text-brand-700 uppercase",
+                                                    children: "Prompt used"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                    lineNumber: 186,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: copyPrompt,
+                                                    className: "-my-1.5 -mr-1.5 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-brand-700 transition-colors outline-none hover:bg-white focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                                                    children: [
+                                                        copied ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckIcon$3e$__["CheckIcon"], {
+                                                            className: "size-3.5",
+                                                            "aria-hidden": "true"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                            lineNumber: 195,
+                                                            columnNumber: 21
+                                                        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$copy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CopyIcon$3e$__["CopyIcon"], {
+                                                            className: "size-3.5",
+                                                            "aria-hidden": "true"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                            lineNumber: 197,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        copied ? "Copied" : "Copy"
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                    lineNumber: 189,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 185,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("blockquote", {
+                                            className: "mt-2 text-[15px] leading-relaxed text-gray-800",
+                                            children: [
+                                                "“",
+                                                project.prompt,
+                                                "”"
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 202,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            role: "status",
+                                            className: "sr-only",
+                                            children: copied ? "Prompt copied to clipboard" : ""
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 205,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 184,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "flex flex-col gap-2.5 sm:flex-row",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                            asChild: true,
+                                            className: "group rounded-full px-6",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
+                                                href: promptHref,
+                                                children: [
+                                                    "Try this prompt",
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightIcon$3e$__["ArrowRightIcon"], {
+                                                        className: "transition-transform group-hover:translate-x-0.5"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                        lineNumber: 214,
+                                                        columnNumber: 19
+                                                    }, this)
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                lineNumber: 212,
+                                                columnNumber: 17
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 211,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                            asChild: true,
+                                            variant: "secondary",
+                                            className: "rounded-full px-6",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
+                                                href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].dashboard,
+                                                children: "Start free"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                lineNumber: 218,
+                                                columnNumber: 17
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 217,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 210,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "mt-auto border-t border-border pt-5",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "mb-3 flex items-baseline justify-between gap-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                    className: "text-sm font-semibold text-gray-900",
+                                                    children: [
+                                                        "All designs",
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "ml-1.5 font-medium text-gray-500 tabular-nums",
+                                                            children: total
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                            lineNumber: 226,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                    lineNumber: 224,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                    className: "hidden text-xs text-gray-500 sm:block",
+                                                    children: [
+                                                        "Use ",
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Key, {
+                                                            children: "←"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                            lineNumber: 229,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        " ",
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Key, {
+                                                            children: "→"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                            lineNumber: 229,
+                                                            columnNumber: 36
+                                                        }, this),
+                                                        " to browse"
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                    lineNumber: 228,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 223,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$drag$2d$scroll$2d$row$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DragScrollRow"], {
+                                            className: "relative -m-1 flex gap-2 p-1 lg:grid lg:cursor-auto lg:grid-cols-5 lg:overflow-visible xl:grid-cols-6",
+                                            children: category.projects.map((item, index)=>{
+                                                const active = index === projectIndex;
+                                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    ref: (node)=>{
+                                                        thumbRefs.current[index] = node;
+                                                    },
+                                                    type: "button",
+                                                    onClick: ()=>onProjectIndexChange(index),
+                                                    "aria-label": item.title,
+                                                    "aria-current": active ? "true" : undefined,
+                                                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("relative aspect-[5/4] w-20 shrink-0 cursor-pointer overflow-hidden rounded-[10px] border bg-[#f4f7fb] transition outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:w-auto", active ? "border-brand-700 ring-2 ring-brand-700/25" : "border-border opacity-75 hover:border-brand-300 hover:opacity-100"),
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
+                                                        src: item.imageSrc,
+                                                        alt: "",
+                                                        loading: "lazy"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                        lineNumber: 253,
+                                                        columnNumber: 23
+                                                    }, this)
+                                                }, item.id, false, {
+                                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                                    lineNumber: 237,
+                                                    columnNumber: 21
+                                                }, this);
+                                            })
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 233,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 222,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 171,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                    lineNumber: 114,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                lineNumber: 110,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Dialog"], {
+                open: lightboxOpen,
+                onOpenChange: setLightboxOpen,
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DialogContent"], {
+                    showCloseButton: false,
+                    className: "max-w-5xl bg-card p-0",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DialogTitle"], {
+                            className: "sr-only",
+                            children: project.title
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 265,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DialogDescription"], {
+                            className: "sr-only",
+                            children: project.prompt
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 266,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "relative aspect-[16/10] bg-[#f4f7fb]",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
+                                    src: mediaSrc,
+                                    alt: project.prompt,
+                                    loading: "eager",
+                                    className: "animate-gallery-in object-cover"
+                                }, project.id, false, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 268,
+                                    columnNumber: 13
+                                }, this),
+                                total > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(GalleryArrow, {
+                                            direction: "prev",
+                                            onClick: ()=>go(-1)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 277,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(GalleryArrow, {
+                                            direction: "next",
+                                            onClick: ()=>go(1)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                            lineNumber: 278,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 276,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DialogClose"], {
+                                    "aria-label": "Close preview",
+                                    className: "absolute top-4 right-4 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/95 text-brand-900 shadow-md transition-colors outline-none hover:bg-white focus-visible:ring-[3px] focus-visible:ring-ring/60",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__XIcon$3e$__["XIcon"], {
+                                        className: "size-5"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                        lineNumber: 285,
+                                        columnNumber: 15
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 281,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 267,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center justify-between gap-4 border-t border-border px-5 py-3.5",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "truncate font-semibold text-gray-900",
+                                    children: project.title
+                                }, void 0, false, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 289,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: "shrink-0 text-sm text-gray-500 tabular-nums",
+                                    children: [
+                                        projectIndex + 1,
+                                        " / ",
+                                        total
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                    lineNumber: 290,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 288,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                    lineNumber: 264,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                lineNumber: 263,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("script", {
+                type: "application/ld+json",
+                dangerouslySetInnerHTML: {
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "ImageObject",
+                        name: project.title,
+                        caption: project.prompt,
+                        contentUrl: mediaSrc,
+                        description: project.prompt
+                    })
+                }
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                lineNumber: 297,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+        lineNumber: 109,
+        columnNumber: 5
+    }, this);
+}
+function ComingSoonPanel({ category }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "overflow-hidden rounded-3xl border border-border bg-white shadow-[0_1px_2px_rgb(13_60_97/0.04),0_12px_40px_-12px_rgb(13_60_97/0.12)]",
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "grid lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "relative aspect-[16/10] bg-brand-50 lg:aspect-auto lg:min-h-[400px]",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
+                            src: category.coverSrc,
+                            alt: "",
+                            loading: "lazy"
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 319,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "absolute inset-0 bg-gradient-to-t from-brand-900/50 to-transparent"
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 320,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                    lineNumber: 318,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex flex-col justify-center gap-3 border-t border-border p-6 sm:p-8 lg:border-t-0 lg:border-l",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "w-fit rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-700 uppercase",
+                            children: "Coming soon"
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 323,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                            className: "text-xl font-extrabold tracking-tight text-gray-900 sm:text-2xl",
+                            children: category.title
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 326,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "text-[15px] leading-relaxed text-gray-600",
+                            children: category.seoLine
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 329,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "text-sm text-gray-500",
+                            children: "Real SelfCAD projects for this category will appear here as soon as they are added. You can already try it yourself."
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 330,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                            asChild: true,
+                            className: "mt-2 w-fit rounded-full px-6",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
+                                href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].dashboard,
+                                children: "Start free"
+                            }, void 0, false, {
+                                fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                                lineNumber: 335,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                            lineNumber: 334,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+                    lineNumber: 322,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+            lineNumber: 317,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+        lineNumber: 316,
+        columnNumber: 5
+    }, this);
+}
+function GalleryArrow({ direction, onClick }) {
+    const Icon = direction === "prev" ? __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$left$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronLeftIcon$3e$__["ChevronLeftIcon"] : __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRightIcon$3e$__["ChevronRightIcon"];
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+        type: "button",
+        onClick: onClick,
+        "aria-label": direction === "prev" ? "Previous design" : "Next design",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-black/5 bg-white/95 text-brand-900 shadow-[0_4px_14px_rgb(13_60_97/0.18)] transition outline-none hover:scale-105 hover:bg-white hover:text-brand-700 focus-visible:ring-[3px] focus-visible:ring-ring/60", direction === "prev" ? "left-4" : "right-4"),
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
+            className: "size-5",
+            "aria-hidden": "true"
+        }, void 0, false, {
+            fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+            lineNumber: 355,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+        lineNumber: 346,
+        columnNumber: 5
+    }, this);
+}
+function Key({ children }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("kbd", {
+        className: "inline-flex h-5 min-w-5 items-center justify-center rounded border border-b-2 border-border bg-white px-1 font-sans text-[11px] font-semibold text-gray-600",
+        children: children
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
+        lineNumber: 362,
+        columnNumber: 5
+    }, this);
+}
+function mediaSource(project) {
+    switch(project.kind){
+        case "gif":
+            return project.previewSrc ?? project.imageSrc;
+        case "image":
+            return project.imageSrc;
+        default:
+            {
+                const exhaustive = project.kind;
+                return exhaustive;
+            }
+    }
+}
+}),"[project]/src/features/marketing/components/create-section.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "CreateSection",
+    ()=>CreateSection
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__SparklesIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/sparkles.mjs [app-ssr] (ecmascript) <export default as SparklesIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$carousel$2d$row$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/common/carousel-row.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$create$2d$categories$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/create-categories.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$create$2d$category$2d$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/create-category-card.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$create$2d$gallery$2d$panel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/create-gallery-panel.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$container$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/marketing-container.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$section$2d$heading$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/section-heading.tsx [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+;
+;
+function subscribeToHash(onStoreChange) {
+    window.addEventListener("hashchange", onStoreChange);
+    return ()=>window.removeEventListener("hashchange", onStoreChange);
+}
+function getHashCategoryId() {
+    const hash = window.location.hash.replace("#", "");
+    return __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$create$2d$categories$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CREATE_CATEGORIES"].find((item)=>item.hash === hash)?.id ?? null;
+}
+function CreateSection() {
+    const hashCategoryId = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useSyncExternalStore"])(subscribeToHash, getHashCategoryId, ()=>null);
+    const [pickedId, setPickedId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [projectIndex, setProjectIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
+    const categoryId = pickedId ?? hashCategoryId ?? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$create$2d$categories$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DEFAULT_CREATE_CATEGORY_ID"];
+    const category = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMemo"])(()=>__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$create$2d$categories$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CREATE_CATEGORIES"].find((item)=>item.id === categoryId) ?? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$create$2d$categories$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CREATE_CATEGORIES"][0], [
+        categoryId
+    ]);
+    function selectCategory(next) {
+        setPickedId(next.id);
+        setProjectIndex(0);
+        window.history.replaceState(null, "", `#${next.hash}`);
+        window.dispatchEvent(new CustomEvent("selfcad:create-category", {
+            detail: {
+                category: next.id
+            }
+        }));
+    }
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+        id: "features",
+        className: "relative overflow-hidden bg-white py-16 md:py-20 lg:py-24",
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$container$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingContainer"], {
+            className: "relative z-10 max-w-[1360px]",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$section$2d$heading$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SectionHeading"], {
+                    className: "mb-6 md:mb-8",
+                    badge: "Built with SelfCAD AI",
+                    badgeIcon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__SparklesIcon$3e$__["SparklesIcon"], {
+                        className: "size-3.5",
+                        "aria-hidden": "true"
+                    }, void 0, false, {
+                        fileName: "[project]/src/features/marketing/components/create-section.tsx",
+                        lineNumber: 52,
+                        columnNumber: 22
+                    }, this),
+                    title: "What will you create with SelfCAD?",
+                    description: "Pick a category to see real models made from a single text prompt."
+                }, void 0, false, {
+                    fileName: "[project]/src/features/marketing/components/create-section.tsx",
+                    lineNumber: 49,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$carousel$2d$row$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CarouselRow"], {
+                    label: "Design categories",
+                    activeIndex: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$create$2d$categories$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CREATE_CATEGORIES"].findIndex((item)=>item.id === category.id),
+                    children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$create$2d$categories$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CREATE_CATEGORIES"].map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$create$2d$category$2d$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CreateCategoryCard"], {
+                            category: item,
+                            selected: item.id === category.id,
+                            onSelect: selectCategory
+                        }, item.id, false, {
+                            fileName: "[project]/src/features/marketing/components/create-section.tsx",
+                            lineNumber: 62,
+                            columnNumber: 13
+                        }, this))
+                }, void 0, false, {
+                    fileName: "[project]/src/features/marketing/components/create-section.tsx",
+                    lineNumber: 57,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    id: "create-gallery",
+                    className: "mt-6 md:mt-8",
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$create$2d$gallery$2d$panel$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CreateGalleryPanel"], {
+                        category: category,
+                        projectIndex: projectIndex,
+                        onProjectIndexChange: setProjectIndex
+                    }, category.id, false, {
+                        fileName: "[project]/src/features/marketing/components/create-section.tsx",
+                        lineNumber: 72,
+                        columnNumber: 11
+                    }, this)
+                }, void 0, false, {
+                    fileName: "[project]/src/features/marketing/components/create-section.tsx",
+                    lineNumber: 71,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/features/marketing/components/create-section.tsx",
+            lineNumber: 48,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/create-section.tsx",
+        lineNumber: 47,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/components/drag-scroll-row.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "DragScrollRow",
+    ()=>DragScrollRow
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+function DragScrollRow({ children, className, ...props }) {
+    const rowRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const dragRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])({
+        active: false,
+        pointerId: -1,
+        startX: 0,
+        startScroll: 0,
+        moved: false
+    });
+    function onPointerDown(event) {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        const row = rowRef.current;
+        if (!row || row.scrollWidth <= row.clientWidth + 1) return;
+        dragRef.current = {
+            active: true,
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startScroll: row.scrollLeft,
+            moved: false
+        };
+        row.setPointerCapture(event.pointerId);
+        row.classList.add("cursor-grabbing");
+        row.classList.remove("cursor-grab");
+    }
+    function onPointerMove(event) {
+        const drag = dragRef.current;
+        const row = rowRef.current;
+        if (!drag.active || !row || event.pointerId !== drag.pointerId) return;
+        const delta = event.clientX - drag.startX;
+        if (Math.abs(delta) > 4) drag.moved = true;
+        row.scrollLeft = drag.startScroll - delta;
+    }
+    function endDrag(event) {
+        const drag = dragRef.current;
+        const row = rowRef.current;
+        if (!drag.active || event.pointerId !== drag.pointerId) return;
+        drag.active = false;
+        row?.releasePointerCapture(event.pointerId);
+        row?.classList.remove("cursor-grabbing");
+        row?.classList.add("cursor-grab");
+    }
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        ...props,
+        ref: rowRef,
+        onPointerDown: onPointerDown,
+        onPointerMove: onPointerMove,
+        onPointerUp: endDrag,
+        onPointerCancel: endDrag,
+        onClickCapture: (event)=>{
+            if (!dragRef.current.moved) return;
+            event.preventDefault();
+            event.stopPropagation();
+            dragRef.current.moved = false;
+        },
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("cursor-grab overflow-x-auto overscroll-x-contain select-none", "[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className),
+        children: children
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/drag-scroll-row.tsx",
+        lineNumber: 61,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/components/faq-section.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "FaqSection",
+    ()=>FaqSection
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$question$2d$mark$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CircleHelpIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs [app-ssr] (ecmascript) <export default as CircleHelpIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/constants.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$container$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/marketing-container.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$section$2d$heading$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/section-heading.tsx [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+function FaqSection() {
+    const [openId, setOpenId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FAQ_ITEMS"][0]?.id ?? null);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+        id: "faq",
+        className: "relative overflow-hidden bg-white py-16 md:py-20 lg:py-24",
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$container$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingContainer"], {
+            className: "relative z-10",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$section$2d$heading$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SectionHeading"], {
+                    className: "mb-8 md:mb-12",
+                    badge: "FAQ & support",
+                    badgeIcon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$question$2d$mark$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CircleHelpIcon$3e$__["CircleHelpIcon"], {
+                        className: "size-3.5",
+                        "aria-hidden": "true"
+                    }, void 0, false, {
+                        fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+                        lineNumber: 22,
+                        columnNumber: 22
+                    }, this),
+                    title: "Frequently asked questions",
+                    description: "Here are answers to the most commonly asked questions about SelfCAD, browser performance, 3D printing, and file formats."
+                }, void 0, false, {
+                    fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+                    lineNumber: 19,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "mx-auto max-w-4xl space-y-4",
+                    children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FAQ_ITEMS"].map((item)=>{
+                        const open = openId === item.id;
+                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "rounded-2xl border border-transparent bg-gray-50 p-4 transition-colors hover:border-border sm:p-6",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    "aria-expanded": open,
+                                    onClick: ()=>setOpenId(open ? null : item.id),
+                                    className: "flex w-full items-center justify-between text-left",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                            className: "pr-4 text-base leading-snug font-bold tracking-tight text-gray-900 md:text-lg",
+                                            children: item.question
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+                                            lineNumber: 41,
+                                            columnNumber: 19
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "flex size-7 shrink-0 items-center justify-center text-2xl leading-none font-light text-gray-800",
+                                            children: open ? "—" : "+"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+                                            lineNumber: 44,
+                                            columnNumber: 19
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+                                    lineNumber: 35,
+                                    columnNumber: 17
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("pt-2 text-sm leading-relaxed text-gray-600 md:text-base", !open && "hidden"),
+                                    children: item.answer
+                                }, void 0, false, {
+                                    fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+                                    lineNumber: 48,
+                                    columnNumber: 17
+                                }, this)
+                            ]
+                        }, item.id, true, {
+                            fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+                            lineNumber: 31,
+                            columnNumber: 15
+                        }, this);
+                    })
+                }, void 0, false, {
+                    fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+                    lineNumber: 27,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+            lineNumber: 18,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/faq-section.tsx",
+        lineNumber: 17,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/components/insight-card.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "InsightCard",
+    ()=>InsightCard
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/marketing-image.tsx [app-ssr] (ecmascript)");
+;
+;
+function InsightCard({ article }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
+        className: "group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-xs transition-[box-shadow,border-color] hover:border-brand-200 hover:shadow-md sm:p-6",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "relative mb-5 aspect-[16/10] overflow-hidden rounded-xl bg-brand-900",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
+                        src: article.imageSrc,
+                        alt: article.imageAlt,
+                        className: "transition-transform duration-500 group-hover:scale-105"
+                    }, void 0, false, {
+                        fileName: "[project]/src/features/marketing/components/insight-card.tsx",
+                        lineNumber: 13,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "absolute top-3 left-3 rounded-full bg-brand-700 px-3 py-1 text-xs font-medium text-white shadow-xs",
+                        children: article.category
+                    }, void 0, false, {
+                        fileName: "[project]/src/features/marketing/components/insight-card.tsx",
+                        lineNumber: 18,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/features/marketing/components/insight-card.tsx",
+                lineNumber: 12,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "mb-2.5 text-xs font-medium tracking-wider text-gray-400 uppercase",
+                children: [
+                    article.date,
+                    " • ",
+                    article.readTime
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/features/marketing/components/insight-card.tsx",
+                lineNumber: 22,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                className: "mb-3 text-lg leading-snug font-bold tracking-tight text-gray-900 transition-colors group-hover:text-brand-700 sm:text-xl",
+                children: article.title
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/insight-card.tsx",
+                lineNumber: 25,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: "line-clamp-2 text-sm leading-relaxed text-gray-600",
+                children: article.excerpt
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/insight-card.tsx",
+                lineNumber: 28,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/features/marketing/components/insight-card.tsx",
+        lineNumber: 11,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/components/insights-section.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "InsightsSection",
+    ()=>InsightsSection
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$left$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowLeftIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs [app-ssr] (ecmascript) <export default as ArrowLeftIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs [app-ssr] (ecmascript) <export default as ArrowRightIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/button.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$navigation$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/src/lib/navigation.ts [app-ssr] (ecmascript) <locals>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript) <export default as Link>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/constants.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$insight$2d$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/insight-card.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$container$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/marketing-container.tsx [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+;
+;
+function InsightsSection() {
+    const [index, setIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
+    const visible = [
+        0,
+        1,
+        2
+    ].map((offset)=>__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["INSIGHTS"][(index + offset) % __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["INSIGHTS"].length]);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+        id: "insights",
+        className: "bg-white py-16 md:py-20",
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$container$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingContainer"], {
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "mb-8 flex flex-col justify-between gap-5 md:mb-12 md:flex-row md:items-end",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                            className: "text-[1.75rem] leading-[1.2] font-extrabold tracking-tight text-gray-900 sm:text-[2rem] md:text-4xl",
+                            children: "Our Latest Insights"
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                            lineNumber: 23,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                            asChild: true,
+                            className: "rounded-full",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
+                                href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MARKETING_LINKS"].blog,
+                                children: [
+                                    "Learn More",
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightIcon$3e$__["ArrowRightIcon"], {}, void 0, false, {
+                                        fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                                        lineNumber: 29,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                                lineNumber: 27,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                            lineNumber: 26,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                    lineNumber: 22,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "mb-8 grid grid-cols-1 gap-5 md:mb-12 lg:grid-cols-3 lg:gap-6",
+                    children: visible.map((article)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$insight$2d$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["InsightCard"], {
+                            article: article
+                        }, `${article.id}-${index}`, false, {
+                            fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                            lineNumber: 36,
+                            columnNumber: 13
+                        }, this))
+                }, void 0, false, {
+                    fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                    lineNumber: 34,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex items-center justify-between pt-4",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center gap-2",
+                            children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["INSIGHTS"].map((article, dotIndex)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    "aria-label": `Show insight ${dotIndex + 1}`,
+                                    onClick: ()=>setIndex(dotIndex),
+                                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("h-2 rounded-full transition-all", dotIndex === index ? "w-6 bg-gray-900" : "w-2 bg-gray-400")
+                                }, article.id, false, {
+                                    fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                                    lineNumber: 43,
+                                    columnNumber: 15
+                                }, this))
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                            lineNumber: 41,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center gap-4",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    "aria-label": "Previous slide",
+                                    onClick: ()=>setIndex((value)=>(value - 1 + __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["INSIGHTS"].length) % __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["INSIGHTS"].length),
+                                    className: "flex size-10 items-center justify-center rounded-full border border-brand-700 text-brand-700 transition-colors hover:bg-brand-700 hover:text-white",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$left$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowLeftIcon$3e$__["ArrowLeftIcon"], {
+                                        className: "size-4"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                                        lineNumber: 62,
+                                        columnNumber: 15
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                                    lineNumber: 56,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    "aria-label": "Next slide",
+                                    onClick: ()=>setIndex((value)=>(value + 1) % __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["INSIGHTS"].length),
+                                    className: "flex size-10 items-center justify-center rounded-full border border-brand-700 text-brand-700 transition-colors hover:bg-brand-700 hover:text-white",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightIcon$3e$__["ArrowRightIcon"], {
+                                        className: "size-4"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                                        lineNumber: 70,
+                                        columnNumber: 15
+                                    }, this)
+                                }, void 0, false, {
+                                    fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                                    lineNumber: 64,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                            lineNumber: 55,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+                    lineNumber: 40,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+            lineNumber: 21,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/insights-section.tsx",
+        lineNumber: 20,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/components/marketing-container.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "MarketingContainer",
+    ()=>MarketingContainer
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+;
+;
+function MarketingContainer({ children, className, as: Comp = "div" }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Comp, {
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8", className),
+        children: children
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/marketing-container.tsx",
+        lineNumber: 18,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/components/marketing-image.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "MarketingImage",
+    ()=>MarketingImage
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+;
+;
+function MarketingImage({ src, alt, className, loading }) {
+    if (!src) {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            role: "img",
+            "aria-label": alt,
+            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("flex size-full items-center justify-center bg-brand-900 bg-[radial-gradient(circle_at_30%_20%,rgb(95_185_223/0.35),transparent_55%)]", className),
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                "aria-hidden": "true",
+                viewBox: "0 0 120 90",
+                className: "h-16 w-auto opacity-80",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                        d: "M60 12 98 32 60 52 22 32z",
+                        className: "fill-brand-300"
+                    }, void 0, false, {
+                        fileName: "[project]/src/features/marketing/components/marketing-image.tsx",
+                        lineNumber: 23,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                        d: "M22 32v28l38 20V52z",
+                        className: "fill-brand-500"
+                    }, void 0, false, {
+                        fileName: "[project]/src/features/marketing/components/marketing-image.tsx",
+                        lineNumber: 24,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                        d: "M98 32v28L60 80V52z",
+                        className: "fill-brand-400"
+                    }, void 0, false, {
+                        fileName: "[project]/src/features/marketing/components/marketing-image.tsx",
+                        lineNumber: 25,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/features/marketing/components/marketing-image.tsx",
+                lineNumber: 22,
+                columnNumber: 9
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/src/features/marketing/components/marketing-image.tsx",
+            lineNumber: 14,
+            columnNumber: 7
+        }, this);
+    }
+    return(// eslint-disable-next-line @next/next/no-img-element -- plain <img> keeps this portable outside Next.js
+    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+        src: src,
+        alt: alt,
+        loading: loading,
+        decoding: "async",
+        draggable: false,
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("size-full max-w-full object-cover", className)
+    }, void 0, false, {
+        fileName: "[project]/src/features/marketing/components/marketing-image.tsx",
+        lineNumber: 33,
+        columnNumber: 5
+    }, this));
+}
+}),"[project]/src/features/marketing/components/section-badge.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "SectionBadge",
+    ()=>SectionBadge
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+;
+;
+function SectionBadge({ children, icon, tone = "light", className }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase shadow-xs", tone === "light" && "border border-brand-200 bg-brand-50 text-brand-700", tone === "onBrand" && "border border-white/30 bg-white/20 text-white", className),
+        children: [
+            icon,
+            children
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/features/marketing/components/section-badge.tsx",
+        lineNumber: 15,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/components/section-heading.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "SectionHeading",
+    ()=>SectionHeading
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$section$2d$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/section-badge.tsx [app-ssr] (ecmascript)");
+;
+;
+;
+function SectionHeading({ badge, badgeIcon, title, description, align = "center", tone = "light", className }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("max-w-3xl", align === "center" && "mx-auto text-center", align === "left" && "text-left", className),
+        children: [
+            badge && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$section$2d$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SectionBadge"], {
+                icon: badgeIcon,
+                tone: tone,
+                className: "mb-3 sm:mb-4",
+                children: badge
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/section-heading.tsx",
+                lineNumber: 37,
+                columnNumber: 9
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("text-[1.75rem] leading-[1.2] font-extrabold tracking-tight text-balance sm:text-[2rem] md:text-4xl", tone === "light" ? "text-gray-900" : "text-white"),
+                children: title
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/section-heading.tsx",
+                lineNumber: 41,
+                columnNumber: 7
+            }, this),
+            description && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("mt-3 text-[15px] leading-relaxed sm:mt-4 sm:text-base md:text-lg", tone === "light" ? "text-gray-600" : "text-white/90"),
+                children: description
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/section-heading.tsx",
+                lineNumber: 50,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/features/marketing/components/section-heading.tsx",
+        lineNumber: 28,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/components/site-header.tsx [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "SiteHeader",
+    ()=>SiteHeader
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs [app-ssr] (ecmascript) <export default as ArrowRightIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDownIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-down.mjs [app-ssr] (ecmascript) <export default as ChevronDownIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$menu$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__MenuIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/menu.mjs [app-ssr] (ecmascript) <export default as MenuIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__SearchIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/search.mjs [app-ssr] (ecmascript) <export default as SearchIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__XIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/x.mjs [app-ssr] (ecmascript) <export default as XIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$logo$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/common/logo.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/button.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/config/routes.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$navigation$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/src/lib/navigation.ts [app-ssr] (ecmascript) <locals>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript) <export default as Link>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/utils.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/constants.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$container$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/features/marketing/components/marketing-container.tsx [app-ssr] (ecmascript)");
+"use client";
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+function SiteHeader() {
+    const [scrolled, setScrolled] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [open, setOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        const onScroll = ()=>setScrolled(window.scrollY > 12);
+        onScroll();
+        window.addEventListener("scroll", onScroll, {
+            passive: true
+        });
+        return ()=>window.removeEventListener("scroll", onScroll);
+    }, []);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("fixed top-0 z-50 w-full border-b transition-all duration-300", scrolled || open ? "border-border/80 bg-white/85 shadow-[0_8px_30px_-12px_rgb(13_60_97/0.12)] backdrop-blur-[18px]" : "border-transparent bg-transparent"),
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$container$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingContainer"], {
+                className: "flex h-16 items-center justify-between gap-4",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex min-w-0 items-center gap-8 xl:gap-10",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$logo$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Logo"], {
+                                href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].home
+                            }, void 0, false, {
+                                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                lineNumber: 38,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                                "aria-label": "Primary",
+                                className: "hidden items-center gap-5 text-sm font-medium xl:flex 2xl:gap-7",
+                                children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["NAV_LINKS"].map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
+                                        href: item.href,
+                                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("inline-flex items-center gap-1 whitespace-nowrap transition-colors", item.active ? "font-semibold text-brand-700" : "text-gray-600 hover:text-gray-900"),
+                                        children: [
+                                            item.label,
+                                            item.hasMenu && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDownIcon$3e$__["ChevronDownIcon"], {
+                                                className: "size-4",
+                                                "aria-hidden": "true"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                                lineNumber: 50,
+                                                columnNumber: 34
+                                            }, this)
+                                        ]
+                                    }, item.label, true, {
+                                        fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                        lineNumber: 41,
+                                        columnNumber: 15
+                                    }, this))
+                            }, void 0, false, {
+                                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                lineNumber: 39,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                        lineNumber: 37,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex items-center gap-3 sm:gap-5",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                "aria-label": "Search",
+                                className: "hidden p-1 text-gray-500 transition-colors hover:text-gray-800 md:inline-flex",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__SearchIcon$3e$__["SearchIcon"], {
+                                    className: "size-5"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                    lineNumber: 62,
+                                    columnNumber: 13
+                                }, this)
+                            }, void 0, false, {
+                                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                lineNumber: 57,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                "aria-hidden": "true",
+                                className: "hidden h-4 w-px bg-border md:block"
+                            }, void 0, false, {
+                                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                lineNumber: 64,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
+                                href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MARKETING_LINKS"].login,
+                                className: "hidden text-sm font-medium text-gray-800 transition-colors hover:text-gray-900 md:inline-block",
+                                children: "Login"
+                            }, void 0, false, {
+                                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                lineNumber: 65,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                asChild: true,
+                                size: "sm",
+                                className: "rounded-full px-5",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
+                                    href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MARKETING_LINKS"].editor,
+                                    children: [
+                                        "Launch Editor",
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightIcon$3e$__["ArrowRightIcon"], {}, void 0, false, {
+                                            fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                            lineNumber: 74,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                    lineNumber: 72,
+                                    columnNumber: 13
+                                }, this)
+                            }, void 0, false, {
+                                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                lineNumber: 71,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                className: "inline-flex size-10 items-center justify-center rounded-md text-gray-800 xl:hidden",
+                                "aria-expanded": open,
+                                "aria-label": open ? "Close menu" : "Open menu",
+                                onClick: ()=>setOpen((value)=>!value),
+                                children: open ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__XIcon$3e$__["XIcon"], {
+                                    className: "size-5"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                    lineNumber: 84,
+                                    columnNumber: 21
+                                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$menu$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__MenuIcon$3e$__["MenuIcon"], {
+                                    className: "size-5"
+                                }, void 0, false, {
+                                    fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                    lineNumber: 84,
+                                    columnNumber: 52
+                                }, this)
+                            }, void 0, false, {
+                                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                lineNumber: 77,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                        lineNumber: 56,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                lineNumber: 36,
+                columnNumber: 7
+            }, this),
+            open && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "border-t border-border bg-white px-5 py-4 sm:px-6 xl:hidden",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                    "aria-label": "Mobile",
+                    className: "flex flex-col gap-3 text-sm font-medium",
+                    children: [
+                        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["NAV_LINKS"].map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
+                                href: item.href,
+                                onClick: ()=>setOpen(false),
+                                className: item.active ? "text-brand-700" : "text-gray-800",
+                                children: item.label
+                            }, item.label, false, {
+                                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                                lineNumber: 93,
+                                columnNumber: 15
+                            }, this)),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
+                            href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MARKETING_LINKS"].login,
+                            onClick: ()=>setOpen(false),
+                            children: "Login"
+                        }, void 0, false, {
+                            fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                            lineNumber: 102,
+                            columnNumber: 13
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                    lineNumber: 91,
+                    columnNumber: 11
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/site-header.tsx",
+                lineNumber: 90,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/src/features/marketing/components/site-header.tsx",
+        lineNumber: 28,
+        columnNumber: 5
+    }, this);
+}
+}),"[project]/src/features/marketing/constants.ts [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "AUDIENCE_BLOCKS",
+    ()=>AUDIENCE_BLOCKS,
+    "COPILOT_CARDS",
+    ()=>COPILOT_CARDS,
+    "FAQ_ITEMS",
+    ()=>FAQ_ITEMS,
+    "FEATURE_ROW_ONE",
+    ()=>FEATURE_ROW_ONE,
+    "FEATURE_ROW_TWO",
+    ()=>FEATURE_ROW_TWO,
+    "FOOTER_COLUMNS",
+    ()=>FOOTER_COLUMNS,
+    "INSIGHTS",
+    ()=>INSIGHTS,
+    "MARKETING_LINKS",
+    ()=>MARKETING_LINKS,
+    "NAV_LINKS",
+    ()=>NAV_LINKS,
+    "PROCESS_STEPS",
+    ()=>PROCESS_STEPS,
+    "STORAGE_OPTIONS",
+    ()=>STORAGE_OPTIONS,
+    "TESTIMONIAL_COLUMNS",
+    ()=>TESTIMONIAL_COLUMNS
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$box$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__BoxIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/box.mjs [app-ssr] (ecmascript) <export default as BoxIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$globe$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__GlobeIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/globe.mjs [app-ssr] (ecmascript) <export default as GlobeIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$monitor$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__MonitorIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/monitor.mjs [app-ssr] (ecmascript) <export default as MonitorIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$pencil$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__PencilIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/pencil.mjs [app-ssr] (ecmascript) <export default as PencilIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$printer$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__PrinterIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/printer.mjs [app-ssr] (ecmascript) <export default as PrinterIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$refresh$2d$cw$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__RefreshCwIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs [app-ssr] (ecmascript) <export default as RefreshCwIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__SparklesIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/sparkles.mjs [app-ssr] (ecmascript) <export default as SparklesIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/config/routes.ts [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/config/site.ts [app-ssr] (ecmascript)");
+;
+;
+;
+const MARKETING_LINKS = {
+    editor: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].dashboard,
+    login: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].dashboard,
+    pricing: "#pricing",
+    blog: "#insights",
+    features: "#features",
+    process: "#product-process",
+    faq: "#faq"
+};
+const NAV_LINKS = [
+    {
+        label: "Products",
+        href: "#features",
+        hasMenu: true
+    },
+    {
+        label: "AI 3D Design",
+        href: "#",
+        active: true
+    },
+    {
+        label: "Features",
+        href: "#features",
+        hasMenu: true
+    },
+    {
+        label: "Pricing",
+        href: MARKETING_LINKS.pricing
+    },
+    {
+        label: "Resources",
+        href: "#insights",
+        hasMenu: true
+    }
+];
+const FEATURE_ROW_ONE = [
+    {
+        id: "modeling",
+        title: "3D Modeling",
+        imageSrc: "/marketing/feature-modeling.png",
+        illustration: "modeling"
+    },
+    {
+        id: "sculpting",
+        title: "Sculpting",
+        illustration: "sculpting"
+    },
+    {
+        id: "rendering",
+        title: "Rendering",
+        illustration: "rendering"
+    },
+    {
+        id: "parametric",
+        title: "Parametric Design",
+        illustration: "parametric"
+    }
+];
+const FEATURE_ROW_TWO = [
+    {
+        id: "slicer",
+        title: "STL Slicer",
+        illustration: "slicer"
+    },
+    {
+        id: "magic-fix",
+        title: "Magic Fix",
+        illustration: "magic-fix"
+    },
+    {
+        id: "animation",
+        title: "Animation",
+        illustration: "animation"
+    },
+    {
+        id: "ai-mesh",
+        title: "AI Mesh Generator",
+        illustration: "ai-mesh"
+    }
+];
+const COPILOT_CARDS = [
+    {
+        id: "generation",
+        title: "AI Generation",
+        description: "Describe your idea and generate a starting point.",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__SparklesIcon$3e$__["SparklesIcon"]
+    },
+    {
+        id: "editing",
+        title: "AI Editing",
+        description: "Modify your model using simple natural language instructions.",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$pencil$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__PencilIcon$3e$__["PencilIcon"]
+    },
+    {
+        id: "modeling",
+        title: "Professional Modeling",
+        description: "Take full control with SelfCAD's powerful 3D tools.",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$box$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__BoxIcon$3e$__["BoxIcon"]
+    },
+    {
+        id: "print",
+        title: "3D Print Ready",
+        description: "Optimize and prepare your model for 3D printing.",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$printer$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__PrinterIcon$3e$__["PrinterIcon"]
+    }
+];
+const PROCESS_STEPS = [
+    {
+        id: "idea",
+        number: "01",
+        title: "Product Idea → 3D Model",
+        description: "Start with an idea or prompt. SelfCAD turns it into a 3D concept you can model and customize.",
+        illustration: "idea"
+    },
+    {
+        id: "parts",
+        number: "02",
+        title: "Design & Create the Parts",
+        description: "Work in the editor to design, refine, and customize every component the product needs.",
+        illustration: "parts"
+    },
+    {
+        id: "assemble",
+        number: "03",
+        title: "Assemble the Product",
+        description: "Position, align, and group every part until they form one complete, functional product.",
+        illustration: "assemble"
+    },
+    {
+        id: "finalize",
+        number: "04",
+        title: "Finalize the 3D Model",
+        description: "Review the complete product, refine the geometry, and prepare the model for manufacturing.",
+        illustration: "finalize"
+    },
+    {
+        id: "print",
+        number: "05",
+        title: "3D Print the Product",
+        description: "Send the finalized model to a 3D printer. It builds the product layer by layer from digital to physical.",
+        illustration: "print"
+    },
+    {
+        id: "hand",
+        number: "06",
+        title: "Product in Hand",
+        description: "The digital concept is now a real product you can hold, use, and experience.",
+        illustration: "hand"
+    }
+];
+const STORAGE_OPTIONS = [
+    {
+        id: "web",
+        title: "SelfCAD for Web",
+        description: "Work from your browser using any device. No downloads required.",
+        cta: "Start Trial",
+        href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].dashboard,
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$globe$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__GlobeIcon$3e$__["GlobeIcon"]
+    },
+    {
+        id: "pc",
+        title: "SelfCAD for PC",
+        description: "Use your own device to work on your projects and store them offline.",
+        cta: "Download Now",
+        href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["siteConfig"].links.website,
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$monitor$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__MonitorIcon$3e$__["MonitorIcon"]
+    },
+    {
+        id: "hybrid",
+        title: "SelfCAD Hybrid",
+        description: "Sync your online and offline projects so you can work anytime & anywhere.",
+        cta: "Start Trial",
+        href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].dashboard,
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$refresh$2d$cw$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__RefreshCwIcon$3e$__["RefreshCwIcon"]
+    }
+];
+const AUDIENCE_BLOCKS = [
+    {
+        id: "freelance",
+        title: "Freelance Designers",
+        description: "SelfCAD integrates with all industry-standard 3D formats so you can enjoy a flexible & faster workflow, whether you're just starting out or looking to impress existing clients.",
+        primaryCta: "Start Trial",
+        primaryHref: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].dashboard,
+        secondaryCta: "See Pricing",
+        secondaryHref: MARKETING_LINKS.pricing,
+        imageSrc: "/marketing/audience-freelance.png",
+        imageAlt: "Freelance Designers Workspace",
+        imagePosition: "object-center"
+    },
+    {
+        id: "business",
+        title: "Businesses",
+        description: "Trusted by professionals in the animation, game production, design, and manufacturing industry.",
+        primaryCta: "Talk to Us",
+        primaryHref: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["siteConfig"].links.help,
+        secondaryCta: "See Pricing",
+        secondaryHref: MARKETING_LINKS.pricing,
+        imageSrc: "/marketing/audience-business.png",
+        imageAlt: "Businesses 3D Collaboration",
+        imagePosition: "object-[center_18%]",
+        reverse: true
+    }
+];
+const INSIGHTS = [
+    {
+        id: "design-tech",
+        category: "Technology",
+        date: "March 20, 2024",
+        readTime: "9 min read",
+        title: "The Intersection of Design and Technology",
+        excerpt: "The convergence of design and technology has revolutionized the way we create, communicate, and interact with the world around us.",
+        imageSrc: "/marketing/insight-technology.png",
+        imageAlt: "The Intersection of Design and Technology"
+    },
+    {
+        id: "designers",
+        category: "Designers",
+        date: "March 20, 2024",
+        readTime: "9 min read",
+        title: "10 Inspiring Designers Who Changed the Game",
+        excerpt: "In the world of design, certain individuals stand out for their revolutionary ideas, groundbreaking creations, and profound influence on the industry.",
+        imageSrc: "/marketing/insight-designers.png",
+        imageAlt: "10 Inspiring Designers Who Changed the Game"
+    },
+    {
+        id: "teams",
+        category: "Teamwork",
+        date: "March 20, 2024",
+        readTime: "9 min read",
+        title: "Nurturing Creativity in Teams: Strategies for Unleashing Innovation",
+        excerpt: "Creativity lies at the heart of design, problem-solving, and artistic expression. Nurturing creativity is not always easy.",
+        imageSrc: "/marketing/insight-teams.png",
+        imageAlt: "Nurturing Creativity in Teams"
+    }
+];
+const TESTIMONIAL_COLUMNS = [
+    [
+        {
+            kind: "text",
+            id: "jake",
+            quote: "SelfCAD makes browser 3D modeling feel effortless. I can create and organize complex CAD assemblies in seconds. It’s the only web tool I trust with client engineering work.",
+            name: "Jake Husdon",
+            role: "Software Engineer, Notion",
+            icon: "terminal"
+        },
+        {
+            kind: "text",
+            id: "astro",
+            quote: "I love how simple the design is. No clutter, just what I need right away. Sharing parametric files with clients is smooth. It’s become part of my daily routine.",
+            name: "Astro Sayo",
+            role: "Motion Design, Firebase",
+            icon: "flame"
+        },
+        {
+            kind: "text",
+            id: "marcus",
+            quote: "SelfCAD let our robotics team go from a rough enclosure sketch to a print-ready assembly in one afternoon. Design reviews finally happen in the browser.",
+            name: "Marcus Vance",
+            role: "Lead Industrial Designer, Robotics Lab",
+            icon: "box"
+        }
+    ],
+    [
+        {
+            kind: "text",
+            id: "sophia",
+            quote: "We use SelfCAD for early product reviews instead of a heavy desktop stack. Sharing a live model with engineering and marketing now takes minutes.",
+            name: "Sophia Martinez",
+            role: "CTO, Supabase 3D Systems",
+            icon: "bolt"
+        },
+        {
+            kind: "text",
+            id: "daniel",
+            quote: "The support team is seriously amazing. Quick replies and always helpful solutions. They make me feel like a priority. That’s rare with technical CAD products.",
+            name: "Daniel Peterson",
+            role: "Design Engineer, Notion",
+            icon: "forum"
+        },
+        {
+            kind: "text",
+            id: "sarah",
+            quote: "The browser-based modeling engine and built-in STL slicer are absolute game changers. Our design students and staff collaborate anywhere without heavy workstations.",
+            name: "Dr. Sarah Lin",
+            role: "CAD Program Director, Horizon Arts",
+            icon: "school"
+        }
+    ],
+    [
+        {
+            kind: "text",
+            id: "david",
+            quote: "Accessing my files anywhere is a game-changer. Laptop, phone, or tablet; it just syncs. No delays, no complicated steps. Feels like my 3D assets are always with me.",
+            name: "David Kingston",
+            role: "Software Engineer, VS Code",
+            icon: "code"
+        },
+        {
+            kind: "text",
+            id: "chloe",
+            quote: "I can open a client model, mark the changes, and send a clean view without installing anything. That speed matters when campaign assets need to move fast.",
+            name: "Chloe Simmons",
+            role: "Marketer, Loom",
+            icon: "megaphone"
+        },
+        {
+            kind: "text",
+            id: "julian",
+            quote: "From AI-assisted generative shapes to watertight mesh repair with Magic Fix, SelfCAD saved our studio hundreds of hours preparing assets for rapid prototyping.",
+            name: "Julian Thorne",
+            role: "Founder, Studio Formfactor",
+            icon: "sparkles"
+        }
+    ]
+];
+const FAQ_ITEMS = [
+    {
+        id: "browser",
+        question: "Can I run SelfCAD directly in my web browser without installing anything?",
+        answer: "Yes! SelfCAD runs entirely in modern web browsers (Chrome, Edge, Firefox, Safari) using WebGL technology. You can also download our PC/Mac offline standalone version if you prefer working without an active internet connection."
+    },
+    {
+        id: "formats",
+        question: "What file formats does SelfCAD support for 3D modeling and printing?",
+        answer: "SelfCAD supports importing and exporting all major industry 3D formats including STL, OBJ, STEP, IGES, DAE, 3DS, PLY, and SVG, making it seamlessly compatible with any standard desktop 3D printer and slicing software."
+    },
+    {
+        id: "slicer",
+        question: "How does the built-in 3D Slicer work for 3D printing?",
+        answer: "Our integrated FDM/SLA slicer lets you slice models directly inside your workspace without third-party tools. Select your printer profile, preview nozzle toolpaths and support structures layer-by-layer, and download production-ready G-Code in one click."
+    },
+    {
+        id: "beginners",
+        question: "Is SelfCAD suitable for complete beginners with interactive tutorials?",
+        answer: "Yes! SelfCAD includes interactive step-by-step in-app tutorials that highlight every tool and parameter directly on your screen. Beginners can follow guided builds and master 3D modeling fundamentals within hours."
+    },
+    {
+        id: "plans",
+        question: "What is the difference between Free and Pro accounts?",
+        answer: "Free accounts include standard 3D sketching, basic mesh sculpting, and community cloud storage. Pro accounts unlock generative AI tools, boolean modifiers, Magic Fix mesh repair, photorealistic rendering, and unlimited export capabilities."
+    },
+    {
+        id: "cancel",
+        question: "Can I cancel or switch my subscription at any time?",
+        answer: "Yes. You can upgrade, downgrade, or cancel your subscription at any time directly through your account dashboard with zero cancellation fees or lock-in penalties."
+    },
+    {
+        id: "ai-printable",
+        question: "Can SelfCAD AI make 3D printable models?",
+        answer: "Yes. SelfCAD AI text to 3D turns a prompt into an editable model. You can refine the geometry in the same workspace, then slice and prepare it for 3D printing."
+    }
+];
+const FOOTER_COLUMNS = [
+    {
+        title: "Products",
+        links: [
+            {
+                label: "Online 3D CAD",
+                href: "#"
+            },
+            {
+                label: "Desktop 3D CAD",
+                href: "#"
+            },
+            {
+                label: "3D Slicer",
+                href: "#"
+            },
+            {
+                label: "Renderer",
+                href: "#"
+            }
+        ]
+    },
+    {
+        title: "Pricing",
+        links: [
+            {
+                label: "Free Student Tier",
+                href: "#"
+            },
+            {
+                label: "Pro Monthly",
+                href: "#"
+            },
+            {
+                label: "Enterprise",
+                href: "#"
+            }
+        ]
+    },
+    {
+        title: "Learn",
+        links: [
+            {
+                label: "Interactive Tutorials",
+                href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["siteConfig"].links.tutorials
+            },
+            {
+                label: "3D Model Library",
+                href: "#"
+            },
+            {
+                label: "Documentation",
+                href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["siteConfig"].links.resources
+            },
+            {
+                label: "Blog",
+                href: "#"
+            }
+        ]
+    },
+    {
+        title: "Company",
+        links: [
+            {
+                label: "About Us",
+                href: "#"
+            },
+            {
+                label: "Careers",
+                href: "#"
+            },
+            {
+                label: "Privacy Policy",
+                href: "#"
+            },
+            {
+                label: "Terms of Service",
+                href: "#"
+            }
+        ]
+    }
+];
+}),"[project]/src/features/marketing/create-categories.ts [app-ssr] (ecmascript)",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([
+    "CREATE_CATEGORIES",
+    ()=>CREATE_CATEGORIES,
+    "DEFAULT_CREATE_CATEGORY_ID",
+    ()=>DEFAULT_CREATE_CATEGORY_ID
+]);
+function imageProject(id, title, prompt, imageSrc) {
+    return {
+        id,
+        title,
+        prompt,
+        imageSrc,
+        kind: "image"
+    };
+}
+function gifProject(id, title, prompt, posterSrc, gifSrc) {
+    return {
+        id,
+        title,
+        prompt,
+        imageSrc: posterSrc,
+        previewSrc: gifSrc,
+        kind: "gif"
+    };
+}
+const CREATE_CATEGORIES = [
+    {
+        id: "prototyping",
+        hash: "prototyping",
+        title: "Product Prototyping",
+        seoLine: "AI product prototyping: turn a text prompt into a printable enclosure, stand, or mechanism.",
+        coverSrc: "/marketing/create/covers/prototyping.jpg",
+        projects: [
+            imageProject("watch", "Concept watch", "Create a modern wristwatch with a round black case, floral dial, gold markers, and a black leather strap.", "/marketing/create/prototyping/watch.webp"),
+            imageProject("phone-stand", "Adjustable phone stand", "Create an adjustable phone stand with a stable base and a tilting cradle for a smartphone.", "/marketing/create/prototyping/phone-stand.webp"),
+            imageProject("organizer", "Desk organizer", "Create a compact desk organizer with divided compartments for pens, clips, and small tools.", "/marketing/create/prototyping/organizer.webp"),
+            imageProject("retro-radio", "Retro radio organizer", "Create a retro radio shaped desk organizer with a handle, speaker grilles, and storage trays.", "/marketing/create/prototyping/retro-radio.webp"),
+            imageProject("gear-mechanism", "Simple gear mechanism", "Create a simple spur gear mechanism with two meshing gears mounted on a dark base.", "/marketing/create/prototyping/gear-mechanism.webp"),
+            imageProject("key-mail-organizer", "Wall key and mail organizer", "Create a wall-mounted key and mail organizer with a letter tray, wooden shelf, and five hooks.", "/marketing/create/prototyping/key-mail-organizer.webp"),
+            imageProject("rack-pinion", "Rack and pinion mechanism", "Create a rack-and-pinion mechanism with a crank handle, blue pinion, and orange rack on a dark base.", "/marketing/create/prototyping/rack-pinion.webp")
+        ]
+    },
+    {
+        id: "prints",
+        hash: "prints",
+        title: "Custom 3D Prints",
+        seoLine: "Custom 3D prints: generate vehicles and display models that are ready to slice and print.",
+        coverSrc: "/marketing/create/covers/prints.jpg",
+        projects: [
+            imageProject("yacht", "Luxury yacht", "Create a detailed luxury yacht with multiple decks, railings, and a streamlined hull.", "/marketing/create/prints/yacht.webp"),
+            imageProject("titanic", "Titanic model", "Create a printable Titanic ocean liner model with decks, funnels, and a long hull.", "/marketing/create/prints/titanic.webp"),
+            imageProject("titanic-alt", "Titanic alternate view", "Create a Titanic display model showing the bow, decks, and superstructure from a three-quarter view.", "/marketing/create/prints/titanic-alt.webp"),
+            imageProject("titanic-detail", "Titanic deck detail", "Create a close-up Titanic model focused on the decks, lifeboats, and funnel details.", "/marketing/create/prints/titanic-detail.webp"),
+            imageProject("jetski", "Jet ski", "Create a compact jet ski with a sculpted hull, seat, and handlebars for 3D printing.", "/marketing/create/prints/jetski.webp"),
+            imageProject("food-truck", "Food truck", "Create a stylized food truck with a serving window, wheels, and a boxy body ready for printing.", "/marketing/create/prints/food-truck.webp"),
+            imageProject("van", "Utility van", "Create a simple utility van with a boxy cabin, sliding-door body, and printable wheels.", "/marketing/create/prints/van.webp")
+        ]
+    },
+    {
+        id: "architecture",
+        hash: "architecture",
+        title: "Architectural Models",
+        seoLine: "AI architectural models: make houses, landmarks, and interiors from a text prompt.",
+        coverSrc: "/marketing/create/covers/architecture.jpg",
+        projects: [
+            imageProject("house", "Classic house", "Create a classic two-story house with a red tiled roof, front porch, columns, and entry stairs.", "/marketing/create/architecture/house.webp"),
+            imageProject("house-interior", "House interior", "Create a furnished house interior model with rooms, walls, and an open floor layout.", "/marketing/create/architecture/house-interior.webp"),
+            imageProject("poultry-house", "Poultry house", "Create a practical poultry house with a pitched roof, vents, and a simple farm structure.", "/marketing/create/architecture/poultry-house.webp"),
+            imageProject("hogwarts", "Castle model", "Generate a detailed fantasy castle with towers, turrets, and a stone facade.", "/marketing/create/architecture/hogwarts.webp"),
+            imageProject("st-peter-palace", "St Peter palace", "Generate St Peter Palace as a detailed architectural model with a grand facade and dome.", "/marketing/create/architecture/st-peter-palace.webp"),
+            imageProject("st-peter", "St Peter basilica", "Create a St Peter basilica model with a central dome, colonnade, and classical facade.", "/marketing/create/architecture/st-peter.webp"),
+            imageProject("bridge", "Stone bridge", "Create a stone arch bridge with railings and a gently curved deck.", "/marketing/create/architecture/bridge.webp"),
+            imageProject("cabin", "Wooden cabin", "Create a small wooden cabin with a pitched roof, porch, and simple windows.", "/marketing/create/architecture/cabin.webp"),
+            imageProject("eiffel-tower", "Eiffel Tower", "Create a simplified Eiffel Tower landmark model with lattice structure and tapered form.", "/marketing/create/architecture/eiffel-tower.webp"),
+            imageProject("lighthouse", "Lighthouse", "Create a coastal lighthouse with a tapered tower, lantern room, and base building.", "/marketing/create/architecture/lighthouse.webp"),
+            imageProject("pisa", "Leaning tower", "Create a leaning tower landmark model with stacked arcades and a cylindrical form.", "/marketing/create/architecture/pisa.webp"),
+            imageProject("fantasy-castle", "Fantasy castle", "Create a fantasy castle with a tall central keep, blue conical roofs, and a front gate.", "/marketing/create/architecture/fantasy-castle.webp")
+        ]
+    },
+    {
+        id: "spare-parts",
+        hash: "spare-parts",
+        title: "Replacement & Spare Parts",
+        seoLine: "Replacement and spare parts: design a missing clip, gear, or bracket from a text prompt.",
+        coverSrc: "/marketing/create/covers/spare-parts.jpg",
+        projects: []
+    },
+    {
+        id: "characters",
+        hash: "characters",
+        title: "Character & Miniature Design",
+        seoLine: "Character and miniature design: sculpt figures and tabletop models with AI, then refine them.",
+        coverSrc: "/marketing/create/covers/characters.jpg",
+        projects: []
+    },
+    {
+        id: "jewelry",
+        hash: "jewelry",
+        title: "Custom Jewelry & Accessories",
+        seoLine: "Custom jewelry and accessories: generate rings, pendants, and wearable pieces from text.",
+        coverSrc: "/marketing/create/covers/jewelry.jpg",
+        projects: []
+    },
+    {
+        id: "furniture",
+        hash: "furniture",
+        title: "Interior & Furniture Design",
+        seoLine: "AI furniture design: make a bed, sofa, wardrobe, or dining set from a text prompt.",
+        coverSrc: "/marketing/create/covers/furniture.jpg",
+        projects: [
+            imageProject("wardrobe", "Walnut wardrobe", "Create a modern brown wooden wardrobe with two tall gold-handled doors and a central column of open display shelves.", "/marketing/create/furniture/wardrobe.webp"),
+            imageProject("sofa", "Curved wooden sofa", "Create a curved wooden sofa and matching armchair with ribbed vertical slats, a natural oak finish, and cream geometric-patterned throw pillows.", "/marketing/create/furniture/sofa.webp"),
+            imageProject("dining-table", "Six-seater dining table", "Create a modern six-seater wooden dining table with a rectangular dark-brown tabletop, a distinctive sculptural curved double-pedestal base, and six matching wooden chairs with vertical slatted backrests and cream upholstered seats.", "/marketing/create/furniture/dining-table.webp"),
+            imageProject("bedroom", "Bedroom set", "Create a modern wooden bedroom set featuring a large double bed with a tall padded cream headboard, matching wooden bedside tables with drawers, elegant beige table lamps, and small decorative potted plants.", "/marketing/create/furniture/bedroom.webp"),
+            imageProject("vanity", "Makeup vanity", "Create an exact, highly detailed, realistic 3D model of a modern elegant wooden makeup vanity dressing table with a matching stool.", "/marketing/create/furniture/vanity.webp"),
+            imageProject("flower-stand", "Flower stand", "Create a modern multi-tier green flower stand with a sturdy black metal frame, elegant curved support legs, and several staggered brown wooden display shelves for arranging potted plants and flowers.", "/marketing/create/furniture/flower-stand.webp"),
+            imageProject("parametric-bench", "Parametric bench", "Create a parametric wooden bench with a slatted seat, dark apron, and four tapered legs.", "/marketing/create/furniture/parametric-bench.webp"),
+            imageProject("shoe-rack", "Modular shoe rack", "Create a modular shoe rack with four wooden shelves and a black metal frame.", "/marketing/create/furniture/shoe-rack.webp"),
+            imageProject("office-chair", "Ergonomic office chair", "Create an ergonomic office chair with a headrest, cyan arm accents, and a five-star base.", "/marketing/create/furniture/office-chair.webp"),
+            imageProject("greenhouse", "Miniature greenhouse", "Create a miniature greenhouse with a pitched roof, glass panels, and interior plant shelves.", "/marketing/create/furniture/greenhouse.webp"),
+            imageProject("kitchen-cabinet", "Kitchen cabinet", "Create a kitchen cabinet with two upper drawers, double lower doors, and a gray countertop.", "/marketing/create/furniture/kitchen-cabinet.webp"),
+            imageProject("computer-workstation", "Computer workstation", "Create a computer workstation desk with a monitor shelf, keyboard tray, and two-drawer pedestal.", "/marketing/create/furniture/computer-workstation.webp"),
+            imageProject("tree-bookshelf", "Tree-inspired bookshelf", "Create a tree-inspired bookshelf with a central trunk and staggered wooden shelves.", "/marketing/create/furniture/tree-bookshelf.webp")
+        ]
+    },
+    {
+        id: "game-assets",
+        hash: "game-assets",
+        title: "Game Assets & Props",
+        seoLine: "Game assets and props: generate vehicles, machines, and playable models from a text prompt.",
+        coverSrc: "/marketing/create/covers/game-assets.jpg",
+        projects: [
+            imageProject("formula-one", "Formula One car", "Create a Formula One race car with a low chassis, front wing, rear wing, and slick tires.", "/marketing/create/game-assets/formula-one.webp"),
+            imageProject("abrams-tank", "Abrams tank", "Create an Abrams tank game asset with tracks, turret, and a long main gun.", "/marketing/create/game-assets/abrams-tank.webp"),
+            imageProject("f16", "F-16 jet", "Create an F-16 fighter jet with swept wings, a bubble canopy, and underwing stores.", "/marketing/create/game-assets/f16.webp"),
+            imageProject("apache-helicopter", "Apache helicopter", "Create an Apache attack helicopter with a tandem cockpit, stub wings, and a tail rotor.", "/marketing/create/game-assets/apache-helicopter.webp"),
+            imageProject("apache", "Attack helicopter", "Create a military attack helicopter game asset with a sensor turret and rocket pods.", "/marketing/create/game-assets/apache.webp"),
+            imageProject("bus", "City bus", "Create a city bus with a long cabin, passenger windows, and simple wheels.", "/marketing/create/game-assets/bus.webp"),
+            imageProject("excavator", "Hydraulic excavator", "Create a CAT hydraulic excavator with tracks, cab, boom, and bucket.", "/marketing/create/game-assets/excavator.webp"),
+            imageProject("harvester", "Combine harvester", "Create a combine harvester with a wide header, grain tank, and large rear wheels.", "/marketing/create/game-assets/harvester.webp"),
+            imageProject("fighter-jet", "Fighter jet", "Create a fighter jet game asset with missiles, landing gear, and a pointed nose.", "/marketing/create/game-assets/fighter-jet.webp"),
+            imageProject("hover-vehicle", "Futuristic hover vehicle", "Create a futuristic hover vehicle with a white-and-black body, cyan lights, and side wings.", "/marketing/create/game-assets/hover-vehicle.webp"),
+            imageProject("mini-excavator", "Miniature hydraulic excavator", "Create a miniature yellow hydraulic excavator with tracks, cab, and an articulated arm.", "/marketing/create/game-assets/mini-excavator.webp")
+        ]
+    },
+    {
+        id: "moving-parts",
+        hash: "moving-parts",
+        title: "Moving Parts",
+        seoLine: "Moving parts: preview animated mechanisms, toys, and assemblies made in SelfCAD.",
+        coverSrc: "/marketing/create/covers/moving-parts.jpg",
+        projects: [
+            gifProject("windmill", "Windmill toy", "Create a colorful windmill toy with six curved blades spinning on a white stand.", "/marketing/create/moving-parts/windmill.webp", "/marketing/create/moving-parts/windmill.gif"),
+            gifProject("adjustable-table", "Adjustable table", "Create an adjustable table mechanism that raises and lowers the tabletop.", "/marketing/create/moving-parts/adjustable-table.webp", "/marketing/create/moving-parts/adjustable-table.gif"),
+            gifProject("ball-roll", "Ball roll", "Create a ball-roll mechanism that guides a sphere along a printed track.", "/marketing/create/moving-parts/ball-roll.webp", "/marketing/create/moving-parts/ball-roll.gif"),
+            gifProject("carabiner", "Carabiner pin", "Create a carabiner pin assembly that opens and closes as a moving part.", "/marketing/create/moving-parts/carabiner.webp", "/marketing/create/moving-parts/carabiner.gif"),
+            gifProject("flour-shifter", "Flour shifter", "Create a flour shifter mechanism with a rotating drum and collection tray.", "/marketing/create/moving-parts/flour-shifter.webp", "/marketing/create/moving-parts/flour-shifter.gif"),
+            gifProject("football", "Football", "Create a football model that rotates to show the panel layout.", "/marketing/create/moving-parts/football.webp", "/marketing/create/moving-parts/football.gif"),
+            gifProject("gyro-spinner", "Gyro spinner", "Create a gyro spinner toy that rotates around its central axis.", "/marketing/create/moving-parts/gyro-spinner.webp", "/marketing/create/moving-parts/gyro-spinner.gif"),
+            gifProject("hook-clamp", "Hook clamp", "Create a hook clamp mechanism that opens and locks into place.", "/marketing/create/moving-parts/hook-clamp.webp", "/marketing/create/moving-parts/hook-clamp.gif"),
+            gifProject("infinite-cube", "Infinite cube", "Create an infinite cube fidget toy with hinged faces that fold continuously.", "/marketing/create/moving-parts/infinite-cube.webp", "/marketing/create/moving-parts/infinite-cube.gif"),
+            gifProject("balance-stick", "Balance stick", "Create a balance stick toy that tips and recovers on a narrow base.", "/marketing/create/moving-parts/balance-stick.webp", "/marketing/create/moving-parts/balance-stick.gif"),
+            gifProject("book-clip", "Book clip", "Create a book clip that opens and clamps onto a page edge.", "/marketing/create/moving-parts/book-clip.webp", "/marketing/create/moving-parts/book-clip.gif"),
+            gifProject("final", "Animated assembly", "Create an animated mechanical assembly that shows the finished moving parts in motion.", "/marketing/create/moving-parts/final.webp", "/marketing/create/moving-parts/final.gif")
+        ]
+    }
+];
+const DEFAULT_CREATE_CATEGORY_ID = CREATE_CATEGORIES[0].id;
+}),"[project]/src/lib/navigation.ts [app-ssr] (ecmascript) <locals>",((__turbopack_context__) => {
+
+
+__turbopack_context__.s([]);
+/**
+ * Thin wrapper around Next.js navigation.
+ *
+ * Features import routing from here instead of "next/link" / "next/navigation".
+ * When the UI moves into the SelfCAD React app, only this file has to be
+ * re-pointed at that app's router (e.g. react-router).
+ */ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-ssr] (ecmascript)");
+;
+;
+})];})()
+
+//# sourceMappingURL=src_12g3wnf710347._.js.map

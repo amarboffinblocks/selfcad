@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST="{\n  \"app\": {\n    \"[project]/src/app/(app)/dashboard/page\": [],\n    \"[project]/src/app/(app)/editor/[projectId]/page\": [],\n    \"[project]/src/app/(marketing)/page\": []\n  },\n  \"appUsingSizeAdjust\": false,\n  \"pages\": {},\n  \"pagesUsingSizeAdjust\": false\n}"
