@@ -88,6 +88,7 @@ export function CreateGalleryPanel({
     category: category.id,
     project: project.id,
   });
+
   const copied = copiedId === project.id;
   const modes: ViewMode[] = [
     "image",

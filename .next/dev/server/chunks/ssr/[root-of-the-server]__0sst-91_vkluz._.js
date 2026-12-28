@@ -903,12 +903,12 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                         className: "animate-gallery-in object-contain"
                                     }, project.id, false, {
                                         fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                        lineNumber: 153,
+                                        lineNumber: 154,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 144,
+                                    lineNumber: 145,
                                     columnNumber: 15
                                 }, this),
                                 mode === "3d" && project.modelSrc && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$model$2d$preview$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ModelPreview"], {
@@ -917,7 +917,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                     poster: project.imageSrc
                                 }, project.id, false, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 163,
+                                    lineNumber: 164,
                                     columnNumber: 15
                                 }, this),
                                 mode === "video" && project.videoSrc && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
@@ -933,7 +933,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                     preload: "metadata"
                                 }, project.id, false, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 171,
+                                    lineNumber: 172,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -946,7 +946,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             children: "·"
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 188,
+                                            lineNumber: 189,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -958,13 +958,13 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 191,
+                                            lineNumber: 192,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 186,
+                                    lineNumber: 187,
                                     columnNumber: 13
                                 }, this),
                                 modes.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -986,20 +986,20 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                     "aria-hidden": "true"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                    lineNumber: 217,
+                                                    lineNumber: 218,
                                                     columnNumber: 23
                                                 }, this),
                                                 VIEW_MODES[item].label
                                             ]
                                         }, item, true, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 206,
+                                            lineNumber: 207,
                                             columnNumber: 21
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 197,
+                                    lineNumber: 198,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1010,14 +1010,14 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             className: "size-3.5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 233,
+                                            lineNumber: 234,
                                             columnNumber: 15
                                         }, this),
                                         "View larger"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 225,
+                                    lineNumber: 226,
                                     columnNumber: 13
                                 }, this),
                                 total > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -1027,7 +1027,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             onClick: ()=>go(-1)
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 239,
+                                            lineNumber: 240,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(GalleryArrow, {
@@ -1035,19 +1035,19 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             onClick: ()=>go(1)
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 240,
+                                            lineNumber: 241,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 238,
+                                    lineNumber: 239,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 129,
+                            lineNumber: 130,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1060,7 +1060,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             children: category.title
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 248,
+                                            lineNumber: 249,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1068,13 +1068,13 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             children: project.title
                                         }, project.id, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 251,
+                                            lineNumber: 252,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 247,
+                                    lineNumber: 248,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("figure", {
@@ -1088,7 +1088,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                     children: "Prompt used"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                    lineNumber: 261,
+                                                    lineNumber: 262,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1101,27 +1101,27 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                             "aria-hidden": "true"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                            lineNumber: 270,
+                                                            lineNumber: 271,
                                                             columnNumber: 21
                                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$copy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CopyIcon$3e$__["CopyIcon"], {
                                                             className: "size-3.5",
                                                             "aria-hidden": "true"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                            lineNumber: 272,
+                                                            lineNumber: 273,
                                                             columnNumber: 21
                                                         }, this),
                                                         copied ? "Copied" : "Copy"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                    lineNumber: 264,
+                                                    lineNumber: 265,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 260,
+                                            lineNumber: 261,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("blockquote", {
@@ -1133,7 +1133,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 277,
+                                            lineNumber: 278,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1142,13 +1142,13 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             children: copied ? "Prompt copied to clipboard" : ""
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 280,
+                                            lineNumber: 281,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 259,
+                                    lineNumber: 260,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1166,18 +1166,18 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                         className: "transition-transform group-hover:translate-x-0.5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                        lineNumber: 292,
+                                                        lineNumber: 293,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                lineNumber: 287,
+                                                lineNumber: 288,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 286,
+                                            lineNumber: 287,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1189,18 +1189,18 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                 children: "Start free"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                lineNumber: 296,
+                                                lineNumber: 297,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 295,
+                                            lineNumber: 296,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 285,
+                                    lineNumber: 286,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1218,13 +1218,13 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                             children: total
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                            lineNumber: 304,
+                                                            lineNumber: 305,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                    lineNumber: 302,
+                                                    lineNumber: 303,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1235,7 +1235,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                             children: "←"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                            lineNumber: 307,
+                                                            lineNumber: 308,
                                                             columnNumber: 23
                                                         }, this),
                                                         " ",
@@ -1243,20 +1243,20 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                             children: "→"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                            lineNumber: 307,
+                                                            lineNumber: 308,
                                                             columnNumber: 36
                                                         }, this),
                                                         " to browse"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                    lineNumber: 306,
+                                                    lineNumber: 307,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 301,
+                                            lineNumber: 302,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$carousel$2d$row$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CarouselRow"], {
@@ -1279,41 +1279,41 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                         className: "object-contain"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                        lineNumber: 328,
+                                                        lineNumber: 329,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, item.id, false, {
                                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                                    lineNumber: 315,
+                                                    lineNumber: 316,
                                                     columnNumber: 21
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 311,
+                                            lineNumber: 312,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 300,
+                                    lineNumber: 301,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 246,
+                            lineNumber: 247,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                    lineNumber: 127,
+                    lineNumber: 128,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                lineNumber: 123,
+                lineNumber: 124,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -1328,7 +1328,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                             children: project.title
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 340,
+                            lineNumber: 341,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DialogDescription"], {
@@ -1336,7 +1336,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                             children: project.prompt
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 341,
+                            lineNumber: 342,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1349,7 +1349,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                     className: "animate-gallery-in object-contain"
                                 }, project.id, false, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 343,
+                                    lineNumber: 344,
                                     columnNumber: 13
                                 }, this),
                                 total > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -1359,7 +1359,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             onClick: ()=>go(-1)
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 352,
+                                            lineNumber: 353,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(GalleryArrow, {
@@ -1367,13 +1367,13 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                             onClick: ()=>go(1)
                                         }, void 0, false, {
                                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                            lineNumber: 353,
+                                            lineNumber: 354,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 351,
+                                    lineNumber: 352,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DialogClose"], {
@@ -1383,18 +1383,18 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                         className: "size-5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                        lineNumber: 360,
+                                        lineNumber: 361,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 356,
+                                    lineNumber: 357,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 342,
+                            lineNumber: 343,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1405,7 +1405,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                     children: project.title
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 364,
+                                    lineNumber: 365,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1417,24 +1417,24 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                    lineNumber: 365,
+                                    lineNumber: 366,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 363,
+                            lineNumber: 364,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                    lineNumber: 339,
+                    lineNumber: 340,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                lineNumber: 338,
+                lineNumber: 339,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("script", {
@@ -1444,13 +1444,13 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                 }
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                lineNumber: 372,
+                lineNumber: 373,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-        lineNumber: 122,
+        lineNumber: 123,
         columnNumber: 5
     }, this);
 }
@@ -1469,20 +1469,20 @@ function ComingSoonPanel({ category }) {
                             loading: "lazy"
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 385,
+                            lineNumber: 386,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "absolute inset-0 bg-gradient-to-t from-brand-900/50 to-transparent"
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 386,
+                            lineNumber: 387,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                    lineNumber: 384,
+                    lineNumber: 385,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1493,7 +1493,7 @@ function ComingSoonPanel({ category }) {
                             children: "Coming soon"
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 389,
+                            lineNumber: 390,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1501,7 +1501,7 @@ function ComingSoonPanel({ category }) {
                             children: category.title
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 392,
+                            lineNumber: 393,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1509,7 +1509,7 @@ function ComingSoonPanel({ category }) {
                             children: category.seoLine
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 395,
+                            lineNumber: 396,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1517,7 +1517,7 @@ function ComingSoonPanel({ category }) {
                             children: "Real SelfCAD projects for this category will appear here as soon as they are added. You can already try it yourself."
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 396,
+                            lineNumber: 397,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1528,29 +1528,29 @@ function ComingSoonPanel({ category }) {
                                 children: "Start free"
                             }, void 0, false, {
                                 fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                                lineNumber: 401,
+                                lineNumber: 402,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                            lineNumber: 400,
+                            lineNumber: 401,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-                    lineNumber: 388,
+                    lineNumber: 389,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-            lineNumber: 383,
+            lineNumber: 384,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-        lineNumber: 382,
+        lineNumber: 383,
         columnNumber: 5
     }, this);
 }
@@ -1566,12 +1566,12 @@ function GalleryArrow({ direction, onClick }) {
             "aria-hidden": "true"
         }, void 0, false, {
             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-            lineNumber: 421,
+            lineNumber: 422,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-        lineNumber: 412,
+        lineNumber: 413,
         columnNumber: 5
     }, this);
 }
@@ -1581,7 +1581,7 @@ function Key({ children }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
-        lineNumber: 428,
+        lineNumber: 429,
         columnNumber: 5
     }, this);
 }
