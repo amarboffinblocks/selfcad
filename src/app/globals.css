@@ -3,7 +3,7 @@
 /* Dark mode is driven by the `.dark` class (set by next-themes). */
 @custom-variant dark (&:where(.dark, .dark *));
 /* Wide and tall screens, where sticky stacking cards have room to breathe. */
-@custom-variant stack (@media (min-width: 80rem) and (min-height: 760px));
+@custom-variant stack (@media (min-width: 64rem) and (min-height: 600px));
 
 /* ------------------------------------------------------------------
  * SelfCAD design tokens (see DESIGN.md)

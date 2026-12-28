@@ -2261,7 +2261,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing
 function ProcessStepCard({ step, index }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
         className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["cn"])("flex flex-col overflow-hidden rounded-2xl border border-border bg-white p-5 sm:rounded-3xl sm:p-7 lg:p-8", // Stack as a deck only where there is room: wide and tall screens.
-        "stack:sticky stack:h-[540px] stack:shadow-[0_-10px_24px_-18px_rgb(13_60_97/0.28)]"),
+        "stack:sticky stack:h-[min(540px,calc(100svh-206px))] stack:shadow-[0_-10px_24px_-18px_rgb(13_60_97/0.28)]"),
         style: {
             top: 112 + index * 14,
             zIndex: 10 + index

@@ -15,7 +15,7 @@ export function ProcessStepCard({ step, index }: ProcessStepCardProps) {
       className={cn(
         "flex flex-col overflow-hidden rounded-2xl border border-border bg-white p-5 sm:rounded-3xl sm:p-7 lg:p-8",
         // Stack as a deck only where there is room: wide and tall screens.
-        "stack:sticky stack:h-[540px] stack:shadow-[0_-10px_24px_-18px_rgb(13_60_97/0.28)]",
+        "stack:sticky stack:h-[min(540px,calc(100svh-206px))] stack:shadow-[0_-10px_24px_-18px_rgb(13_60_97/0.28)]",
       )}
       style={{ top: 112 + index * 14, zIndex: 10 + index }}
     >

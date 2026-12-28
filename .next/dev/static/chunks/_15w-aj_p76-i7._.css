@@ -6356,7 +6356,7 @@
     color: var(--muted-foreground);
   }
 
-  @media (min-width: 80rem) and (min-height: 760px) {
+  @media (min-width: 64rem) and (min-height: 600px) {
     .stack\:sticky {
       position: sticky;
     }
@@ -6371,6 +6371,10 @@
 
     .stack\:h-\[540px\] {
       height: 540px;
+    }
+
+    .stack\:h-\[min\(540px\,calc\(100svh-206px\)\)\] {
+      height: min(540px, 100svh - 206px);
     }
 
     .stack\:h-full {
