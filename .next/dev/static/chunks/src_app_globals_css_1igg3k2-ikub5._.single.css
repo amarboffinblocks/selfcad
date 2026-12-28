@@ -835,6 +835,10 @@
     left: calc(var(--spacing) * 6);
   }
 
+  .left-9 {
+    left: calc(var(--spacing) * 9);
+  }
+
   .left-16 {
     left: calc(var(--spacing) * 16);
   }
@@ -1371,6 +1375,10 @@
     height: calc(var(--spacing) * 72);
   }
 
+  .h-\[3px\] {
+    height: 3px;
+  }
+
   .h-\[18px\] {
     height: 18px;
   }
@@ -1397,6 +1405,10 @@
 
   .h-\[62px\] {
     height: 62px;
+  }
+
+  .h-\[68\%\] {
+    height: 68%;
   }
 
   .h-\[88px\] {
@@ -2628,6 +2640,16 @@
     background-color: var(--color-brand-900);
   }
 
+  .bg-brand-900\/15 {
+    background-color: #0d3c6126;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-brand-900\/15 {
+      background-color: color-mix(in oklab, var(--color-brand-900) 15%, transparent);
+    }
+  }
+
   .bg-brand-900\/40 {
     background-color: #0d3c6166;
   }
@@ -3254,6 +3276,21 @@
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
 
+  .via-brand-900\/80 {
+    --tw-gradient-via: #0d3c61cc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .via-brand-900\/80 {
+      --tw-gradient-via: color-mix(in oklab, var(--color-brand-900) 80%, transparent);
+    }
+  }
+
+  .via-brand-900\/80 {
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+
   .via-sky-400\/15 {
     --tw-gradient-via: #00bcfe26;
   }
@@ -3282,6 +3319,10 @@
   .via-slate-950\/25 {
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+
+  .via-30\% {
+    --tw-gradient-via-position: 30%;
   }
 
   .via-55\% {
@@ -4745,6 +4786,12 @@
 
   .transition {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+
+  .transition-\[--tw-gradient-via-position\] {
+    transition-property: --tw-gradient-via-position;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }

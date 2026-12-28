@@ -555,12 +555,35 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing
 ;
 ;
 ;
+const PREVIEW_LIMIT = 5;
 function CreateCategoryCard({ category, selected, onSelect }) {
     const [hovered, setHovered] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    // Preview images mount on first hover only, so cards cost nothing until used.
+    const [primed, setPrimed] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [slide, setSlide] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
     const count = category.projects.length;
-    const preview = category.projects[0];
-    const hoverSrc = hovered && preview?.kind === "gif" && preview.previewSrc ? preview.previewSrc : category.coverSrc;
     const comingSoon = count === 0;
+    const previews = category.projects.slice(0, PREVIEW_LIMIT);
+    const animated = previews[0]?.kind === "gif";
+    const showPreview = hovered && previews.length > 0;
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (!hovered || previews.length < 2) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const timer = window.setInterval(()=>setSlide((current)=>(current + 1) % previews.length), animated ? 2600 : 1400);
+        return ()=>window.clearInterval(timer);
+    }, [
+        animated,
+        hovered,
+        previews.length
+    ]);
+    function startPreview() {
+        setHovered(true);
+        setPrimed(true);
+    }
+    function stopPreview() {
+        setHovered(false);
+        setSlide(0);
+    }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
         href: `#${category.hash}`,
         id: category.hash,
@@ -571,21 +594,39 @@ function CreateCategoryCard({ category, selected, onSelect }) {
             event.preventDefault();
             onSelect(category);
         },
-        onMouseEnter: ()=>setHovered(true),
-        onMouseLeave: ()=>setHovered(false),
-        onFocus: ()=>setHovered(true),
-        onBlur: ()=>setHovered(false),
+        onMouseEnter: startPreview,
+        onMouseLeave: stopPreview,
+        onFocus: startPreview,
+        onBlur: stopPreview,
         className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("group relative block h-[200px] w-[160px] overflow-hidden rounded-2xl text-left shadow-sm transition duration-300 outline-none select-none sm:h-[232px] sm:w-[186px]", selected ? "shadow-[0_10px_24px_-10px_rgb(23_119_173/0.6)]" : "hover:-translate-y-1 hover:shadow-md"),
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
-                src: hoverSrc,
+                src: category.coverSrc,
                 alt: "",
                 loading: "eager",
                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("transition duration-700 group-hover:scale-105 group-focus-visible:scale-105", comingSoon && "saturate-[0.55] group-hover:saturate-100")
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 52,
+                lineNumber: 80,
                 columnNumber: 7
+            }, this),
+            primed && previews.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                "aria-hidden": "true",
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute inset-0 bg-white transition-opacity duration-300", showPreview ? "opacity-100" : "opacity-0"),
+                children: previews.map((project, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
+                        src: project.previewSrc ?? project.imageSrc,
+                        alt: "",
+                        loading: "eager",
+                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute inset-x-0 top-0 h-[68%] object-contain px-1.5 pt-6 transition-opacity duration-500", index === slide ? "opacity-100" : "opacity-0")
+                    }, project.id, false, {
+                        fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                        lineNumber: 99,
+                        columnNumber: 13
+                    }, this))
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                lineNumber: 91,
+                columnNumber: 9
             }, this),
             category.hoverVideoSrc && hovered && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
                 src: category.hoverVideoSrc,
@@ -598,22 +639,37 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                 preload: "none"
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 62,
+                lineNumber: 114,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "absolute inset-0 bg-gradient-to-t from-brand-900/95 via-brand-900/35 via-55% to-transparent"
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute inset-0 bg-gradient-to-t from-brand-900/95 to-transparent", showPreview ? "via-brand-900/80 via-30%" : "via-brand-900/35 via-55%")
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 73,
+                lineNumber: 125,
                 columnNumber: 7
+            }, this),
+            showPreview && previews.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                "aria-hidden": "true",
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute top-2.5 right-2.5 z-10 flex gap-1", selected ? "left-9" : "left-2.5"),
+                children: previews.map((project, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("h-[3px] flex-1 rounded-full transition-colors duration-300", index === slide ? "bg-brand-700" : "bg-brand-900/15")
+                    }, project.id, false, {
+                        fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                        lineNumber: 138,
+                        columnNumber: 13
+                    }, this))
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
+                lineNumber: 133,
+                columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                 "aria-hidden": "true",
                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("pointer-events-none absolute inset-0 z-10 rounded-2xl ring-inset transition-shadow", selected ? "ring-[3px] ring-brand-400" : "ring-0", "group-focus-visible:ring-[3px] group-focus-visible:ring-white")
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 75,
+                lineNumber: 149,
                 columnNumber: 7
             }, this),
             selected ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -624,12 +680,12 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                     strokeWidth: 3
                 }, void 0, false, {
                     fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                    lineNumber: 88,
+                    lineNumber: 162,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 84,
+                lineNumber: 158,
                 columnNumber: 9
             }, this) : null,
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -640,7 +696,7 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                         children: category.title
                     }, void 0, false, {
                         fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                        lineNumber: 92,
+                        lineNumber: 166,
                         columnNumber: 9
                     }, this),
                     comingSoon ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -648,7 +704,7 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                         children: "Coming soon"
                     }, void 0, false, {
                         fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                        lineNumber: 96,
+                        lineNumber: 170,
                         columnNumber: 11
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                         className: "mt-1 text-[11.5px] font-medium text-white/80",
@@ -659,19 +715,19 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                        lineNumber: 100,
+                        lineNumber: 174,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 91,
+                lineNumber: 165,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-        lineNumber: 27,
+        lineNumber: 55,
         columnNumber: 5
     }, this);
 }
@@ -3118,18 +3174,18 @@ const CREATE_CATEGORIES = [
         seoLine: "Moving parts: preview animated mechanisms, toys, and assemblies made in SelfCAD.",
         coverSrc: "/marketing/create/covers/moving-parts.jpg",
         projects: [
-            gifProject("windmill", "Windmill toy", "Create a colorful windmill toy with six curved blades spinning on a white stand.", "/marketing/create/moving-parts/windmill.webp", "/marketing/create/moving-parts/windmill.gif"),
-            gifProject("adjustable-table", "Adjustable table", "Create an adjustable table mechanism that raises and lowers the tabletop.", "/marketing/create/moving-parts/adjustable-table.webp", "/marketing/create/moving-parts/adjustable-table.gif"),
-            gifProject("ball-roll", "Ball roll", "Create a ball-roll mechanism that guides a sphere along a printed track.", "/marketing/create/moving-parts/ball-roll.webp", "/marketing/create/moving-parts/ball-roll.gif"),
-            gifProject("carabiner", "Carabiner pin", "Create a carabiner pin assembly that opens and closes as a moving part.", "/marketing/create/moving-parts/carabiner.webp", "/marketing/create/moving-parts/carabiner.gif"),
-            gifProject("flour-shifter", "Flour shifter", "Create a flour shifter mechanism with a rotating drum and collection tray.", "/marketing/create/moving-parts/flour-shifter.webp", "/marketing/create/moving-parts/flour-shifter.gif"),
-            gifProject("football", "Football", "Create a football model that rotates to show the panel layout.", "/marketing/create/moving-parts/football.webp", "/marketing/create/moving-parts/football.gif"),
-            gifProject("gyro-spinner", "Gyro spinner", "Create a gyro spinner toy that rotates around its central axis.", "/marketing/create/moving-parts/gyro-spinner.webp", "/marketing/create/moving-parts/gyro-spinner.gif"),
-            gifProject("hook-clamp", "Hook clamp", "Create a hook clamp mechanism that opens and locks into place.", "/marketing/create/moving-parts/hook-clamp.webp", "/marketing/create/moving-parts/hook-clamp.gif"),
-            gifProject("infinite-cube", "Infinite cube", "Create an infinite cube fidget toy with hinged faces that fold continuously.", "/marketing/create/moving-parts/infinite-cube.webp", "/marketing/create/moving-parts/infinite-cube.gif"),
-            gifProject("balance-stick", "Balance stick", "Create a balance stick toy that tips and recovers on a narrow base.", "/marketing/create/moving-parts/balance-stick.webp", "/marketing/create/moving-parts/balance-stick.gif"),
-            gifProject("book-clip", "Book clip", "Create a book clip that opens and clamps onto a page edge.", "/marketing/create/moving-parts/book-clip.webp", "/marketing/create/moving-parts/book-clip.gif"),
-            gifProject("final", "Animated assembly", "Create an animated mechanical assembly that shows the finished moving parts in motion.", "/marketing/create/moving-parts/final.webp", "/marketing/create/moving-parts/final.gif")
+            gifProject("windmill", "Windmill toy", "Create a colorful windmill toy with six curved blades spinning on a white stand.", "/marketing/create/moving-parts/windmill.webp", "/marketing/create/moving-parts/windmill.anim.webp"),
+            gifProject("adjustable-table", "Adjustable table", "Create an adjustable table mechanism that raises and lowers the tabletop.", "/marketing/create/moving-parts/adjustable-table.webp", "/marketing/create/moving-parts/adjustable-table.anim.webp"),
+            gifProject("ball-roll", "Ball roll", "Create a ball-roll mechanism that guides a sphere along a printed track.", "/marketing/create/moving-parts/ball-roll.webp", "/marketing/create/moving-parts/ball-roll.anim.webp"),
+            gifProject("carabiner", "Carabiner pin", "Create a carabiner pin assembly that opens and closes as a moving part.", "/marketing/create/moving-parts/carabiner.webp", "/marketing/create/moving-parts/carabiner.anim.webp"),
+            gifProject("flour-shifter", "Flour shifter", "Create a flour shifter mechanism with a rotating drum and collection tray.", "/marketing/create/moving-parts/flour-shifter.webp", "/marketing/create/moving-parts/flour-shifter.anim.webp"),
+            gifProject("football", "Football", "Create a football model that rotates to show the panel layout.", "/marketing/create/moving-parts/football.webp", "/marketing/create/moving-parts/football.anim.webp"),
+            gifProject("gyro-spinner", "Gyro spinner", "Create a gyro spinner toy that rotates around its central axis.", "/marketing/create/moving-parts/gyro-spinner.webp", "/marketing/create/moving-parts/gyro-spinner.anim.webp"),
+            gifProject("hook-clamp", "Hook clamp", "Create a hook clamp mechanism that opens and locks into place.", "/marketing/create/moving-parts/hook-clamp.webp", "/marketing/create/moving-parts/hook-clamp.anim.webp"),
+            gifProject("infinite-cube", "Infinite cube", "Create an infinite cube fidget toy with hinged faces that fold continuously.", "/marketing/create/moving-parts/infinite-cube.webp", "/marketing/create/moving-parts/infinite-cube.anim.webp"),
+            gifProject("balance-stick", "Balance stick", "Create a balance stick toy that tips and recovers on a narrow base.", "/marketing/create/moving-parts/balance-stick.webp", "/marketing/create/moving-parts/balance-stick.anim.webp"),
+            gifProject("book-clip", "Book clip", "Create a book clip that opens and clamps onto a page edge.", "/marketing/create/moving-parts/book-clip.webp", "/marketing/create/moving-parts/book-clip.anim.webp"),
+            gifProject("final", "Animated assembly", "Create an animated mechanical assembly that shows the finished moving parts in motion.", "/marketing/create/moving-parts/final.webp", "/marketing/create/moving-parts/final.anim.webp")
         ]
     },
     {

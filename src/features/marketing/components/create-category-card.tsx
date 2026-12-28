@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -14,14 +14,42 @@ interface CreateCategoryCardProps {
   onSelect: (category: CreateCategory) => void;
 }
 
-/** Full-bleed category tile with title overlay. Hover can play the category GIF. */
+const PREVIEW_LIMIT = 5;
+
+/**
+ * Full-bleed category tile. On hover it previews the real designs of the category,
+ * cross-fading through them (animated loops for Moving Parts).
+ */
 export function CreateCategoryCard({ category, selected, onSelect }: CreateCategoryCardProps) {
   const [hovered, setHovered] = useState(false);
+  // Preview images mount on first hover only, so cards cost nothing until used.
+  const [primed, setPrimed] = useState(false);
+  const [slide, setSlide] = useState(0);
   const count = category.projects.length;
-  const preview = category.projects[0];
-  const hoverSrc =
-    hovered && preview?.kind === "gif" && preview.previewSrc ? preview.previewSrc : category.coverSrc;
   const comingSoon = count === 0;
+  const previews = category.projects.slice(0, PREVIEW_LIMIT);
+  const animated = previews[0]?.kind === "gif";
+  const showPreview = hovered && previews.length > 0;
+
+  useEffect(() => {
+    if (!hovered || previews.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(
+      () => setSlide((current) => (current + 1) % previews.length),
+      animated ? 2600 : 1400,
+    );
+    return () => window.clearInterval(timer);
+  }, [animated, hovered, previews.length]);
+
+  function startPreview() {
+    setHovered(true);
+    setPrimed(true);
+  }
+
+  function stopPreview() {
+    setHovered(false);
+    setSlide(0);
+  }
 
   return (
     <a
@@ -38,10 +66,10 @@ export function CreateCategoryCard({ category, selected, onSelect }: CreateCateg
         event.preventDefault();
         onSelect(category);
       }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
-      onBlur={() => setHovered(false)}
+      onMouseEnter={startPreview}
+      onMouseLeave={stopPreview}
+      onFocus={startPreview}
+      onBlur={stopPreview}
       className={cn(
         "group relative block h-[200px] w-[160px] overflow-hidden rounded-2xl text-left shadow-sm transition duration-300 outline-none select-none sm:h-[232px] sm:w-[186px]",
         selected
@@ -50,7 +78,7 @@ export function CreateCategoryCard({ category, selected, onSelect }: CreateCateg
       )}
     >
       <MarketingImage
-        src={hoverSrc}
+        src={category.coverSrc}
         alt=""
         loading="eager"
         className={cn(
@@ -58,6 +86,30 @@ export function CreateCategoryCard({ category, selected, onSelect }: CreateCateg
           comingSoon && "saturate-[0.55] group-hover:saturate-100",
         )}
       />
+
+      {primed && previews.length > 0 && (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 bg-white transition-opacity duration-300",
+            showPreview ? "opacity-100" : "opacity-0",
+          )}
+        >
+          {previews.map((project, index) => (
+            <MarketingImage
+              key={project.id}
+              src={project.previewSrc ?? project.imageSrc}
+              alt=""
+              loading="eager"
+              className={cn(
+                "absolute inset-x-0 top-0 h-[68%] object-contain px-1.5 pt-6 transition-opacity duration-500",
+                index === slide ? "opacity-100" : "opacity-0",
+              )}
+            />
+          ))}
+        </div>
+      )}
+
       {category.hoverVideoSrc && hovered && (
         <video
           src={category.hoverVideoSrc}
@@ -70,7 +122,29 @@ export function CreateCategoryCard({ category, selected, onSelect }: CreateCateg
           preload="none"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-900/95 via-brand-900/35 via-55% to-transparent" />
+      <div
+        className={cn(
+          "absolute inset-0 bg-gradient-to-t from-brand-900/95 to-transparent",
+          showPreview ? "via-brand-900/80 via-30%" : "via-brand-900/35 via-55%",
+        )}
+      />
+
+      {showPreview && previews.length > 1 && (
+        <div
+          aria-hidden="true"
+          className={cn("absolute top-2.5 right-2.5 z-10 flex gap-1", selected ? "left-9" : "left-2.5")}
+        >
+          {previews.map((project, index) => (
+            <span
+              key={project.id}
+              className={cn(
+                "h-[3px] flex-1 rounded-full transition-colors duration-300",
+                index === slide ? "bg-brand-700" : "bg-brand-900/15",
+              )}
+            />
+          ))}
+        </div>
+      )}
       {/* Selected / keyboard-focus outline, drawn inside so the carousel edge never clips it. */}
       <span
         aria-hidden="true"
