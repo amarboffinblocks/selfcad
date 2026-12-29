@@ -29,8 +29,8 @@ export default function LandingPage() {
       {/* Product journey section hidden for now. To bring it back, uncomment this
           line and the ProcessSection import above. */}
       {/* <ProcessSection /> */}
-      <StorageSection />
       <AudienceSection />
+      <StorageSection />
       <InsightsSection />
       <TestimonialsSection />
       <FaqSection />
