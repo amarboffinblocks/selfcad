@@ -5,7 +5,7 @@ export function LearnLinksStrip() {
   return (
     <nav
       aria-label="Learn"
-      className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[12px] border border-border bg-card px-4 py-3 text-sm lg:hidden"
+      className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[14px] bg-card px-4 py-3 shadow-[0_1px_2px_rgb(13_60_97/0.05),0_8px_24px_-14px_rgb(13_60_97/0.16)] text-sm lg:hidden"
     >
       <span className="text-muted-foreground">Learn:</span>
       {LEARN_LINKS.map((link) => (

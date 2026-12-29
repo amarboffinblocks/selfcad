@@ -42,9 +42,9 @@ export function ProjectGridSkeleton({
   return (
     <div className={cn(gridClasses, className)} aria-busy="true" aria-label="Loading projects">
       {Array.from({ length: count }, (_, index) => (
-        <div key={index} className="overflow-hidden rounded-lg border border-border bg-card">
-          <Skeleton className="aspect-[16/10] rounded-none" />
-          <div className="flex flex-col gap-2 p-4">
+        <div key={index} className="rounded-[18px] bg-card p-1.5 shadow-[0_1px_2px_rgb(13_60_97/0.05),0_8px_24px_-14px_rgb(13_60_97/0.16)]">
+          <Skeleton className="aspect-[16/10] rounded-[13px]" />
+          <div className="flex flex-col gap-2 px-2.5 pt-3.5 pb-2.5">
             <Skeleton className="h-4 w-2/3" />
             <Skeleton className="h-3 w-1/3" />
           </div>

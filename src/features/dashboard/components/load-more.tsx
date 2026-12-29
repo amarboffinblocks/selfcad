@@ -1,5 +1,7 @@
 import { ChevronDownIcon, LoaderCircleIcon } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+
 interface LoadMoreProps {
   remaining: number;
   isLoading: boolean;
@@ -8,11 +10,12 @@ interface LoadMoreProps {
 
 export function LoadMore({ remaining, isLoading, onLoadMore }: LoadMoreProps) {
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
       onClick={onLoadMore}
       disabled={isLoading}
-      className="mt-1 flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[14px] border-[1.5px] border-dashed border-brand-300 bg-card text-[15px] font-semibold text-primary transition-colors outline-none hover:border-brand-400 hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-wait disabled:opacity-80"
+      className="mx-auto mt-2 h-11 rounded-full bg-card px-6 disabled:cursor-wait"
     >
       {isLoading ? (
         <>
@@ -26,6 +29,6 @@ export function LoadMore({ remaining, isLoading, onLoadMore }: LoadMoreProps) {
           <ChevronDownIcon className="size-[18px]" aria-hidden="true" />
         </>
       )}
-    </button>
+    </Button>
   );
 }

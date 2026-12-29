@@ -71,7 +71,7 @@ export function DashboardView() {
           />
 
           {prompt ? (
-            <div className="rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3">
+            <div className="rounded-2xl bg-brand-50 px-4 py-3">
               <p className="text-xs font-semibold tracking-wider text-brand-700 uppercase">
                 Prompt ready
               </p>

@@ -5,11 +5,11 @@ export function CreateProjectTile({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-[240px] cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-[1.5px] border-dashed border-brand-200 bg-card text-brand-800 transition-[box-shadow,border-color] outline-none hover:border-brand-400 hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:text-brand-300"
+      className="flex min-h-[240px] cursor-pointer flex-col items-center justify-center gap-3 rounded-[18px] bg-brand-50/70 text-brand-800 transition-colors outline-none hover:bg-brand-50 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:text-brand-300"
     >
       <span
         aria-hidden="true"
-        className="flex size-12 items-center justify-center rounded-full bg-accent"
+        className="flex size-12 items-center justify-center rounded-full bg-white shadow-[0_1px_2px_rgb(13_60_97/0.08)]"
       >
         <PlusIcon className="size-[22px] text-primary" />
       </span>

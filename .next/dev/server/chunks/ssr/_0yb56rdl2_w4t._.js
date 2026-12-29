@@ -541,7 +541,10 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$
 const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$class$2d$variance$2d$authority$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cva"])("inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4", {
     variants: {
         variant: {
-            default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+            /** Primary action: one per view or card. */ default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+            /** Secondary action beside a primary one. */ outline: "border border-brand-200 bg-transparent text-brand-800 hover:border-brand-300 hover:bg-brand-50",
+            /** Primary action on a dark or brand-coloured surface. */ inverse: "bg-white text-brand-800 hover:bg-brand-50",
+            /** Secondary action on a dark or brand-coloured surface. */ "outline-inverse": "border border-white/40 bg-transparent text-white hover:border-white/70 hover:bg-white/10",
             secondary: "border border-input bg-secondary text-secondary-foreground hover:border-brand-400 hover:bg-accent",
             soft: "bg-brand-100 text-brand-800 hover:bg-brand-200",
             ghost: "text-foreground hover:bg-muted",
@@ -552,7 +555,7 @@ const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_
         size: {
             sm: "h-9 px-3 text-[13px]",
             default: "h-11 px-5 text-[15px]",
-            lg: "h-[52px] px-7 text-base",
+            lg: "h-12 px-6 text-[15px] sm:h-[52px] sm:px-7 sm:text-base",
             icon: "size-10",
             "icon-sm": "size-8"
         }
@@ -574,7 +577,7 @@ function Button({ className, variant, size, asChild = false, ...props }) {
         ...props
     }, void 0, false, {
         fileName: "[project]/src/components/ui/button.tsx",
-        lineNumber: 46,
+        lineNumber: 54,
         columnNumber: 5
     }, this);
 }

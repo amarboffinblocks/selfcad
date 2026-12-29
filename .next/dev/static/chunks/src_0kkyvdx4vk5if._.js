@@ -475,7 +475,10 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$
 const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$class$2d$variance$2d$authority$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cva"])("inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4", {
     variants: {
         variant: {
-            default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+            /** Primary action: one per view or card. */ default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+            /** Secondary action beside a primary one. */ outline: "border border-brand-200 bg-transparent text-brand-800 hover:border-brand-300 hover:bg-brand-50",
+            /** Primary action on a dark or brand-coloured surface. */ inverse: "bg-white text-brand-800 hover:bg-brand-50",
+            /** Secondary action on a dark or brand-coloured surface. */ "outline-inverse": "border border-white/40 bg-transparent text-white hover:border-white/70 hover:bg-white/10",
             secondary: "border border-input bg-secondary text-secondary-foreground hover:border-brand-400 hover:bg-accent",
             soft: "bg-brand-100 text-brand-800 hover:bg-brand-200",
             ghost: "text-foreground hover:bg-muted",
@@ -486,7 +489,7 @@ const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_
         size: {
             sm: "h-9 px-3 text-[13px]",
             default: "h-11 px-5 text-[15px]",
-            lg: "h-[52px] px-7 text-base",
+            lg: "h-12 px-6 text-[15px] sm:h-[52px] sm:px-7 sm:text-base",
             icon: "size-10",
             "icon-sm": "size-8"
         }
@@ -508,7 +511,7 @@ function Button({ className, variant, size, asChild = false, ...props }) {
         ...props
     }, void 0, false, {
         fileName: "[project]/src/components/ui/button.tsx",
-        lineNumber: 46,
+        lineNumber: 54,
         columnNumber: 5
     }, this);
 }
@@ -1278,14 +1281,25 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 }),"[project]/src/config/routes.ts [app-client] (ecmascript)",((__turbopack_context__) => {
 
 
-/** Every internal URL in one place, so links never drift out of sync. */ __turbopack_context__.s([
+__turbopack_context__.s([
     "routes",
     ()=>routes
 ]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = /*#__PURE__*/ __turbopack_context__.i("[project]/node_modules/next/dist/build/polyfills/process.js [app-client] (ecmascript)");
+/** Where "Try this prompt" sends visitors. Set NEXT_PUBLIC_SELFCAD_AI_URL to the live AI app. */ const AI_APP_URL = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_SELFCAD_AI_URL || "/dashboard";
 const routes = {
     home: "/",
     dashboard: "/dashboard",
-    editor: (projectId)=>`/editor/${encodeURIComponent(projectId)}`
+    editor: (projectId)=>`/editor/${encodeURIComponent(projectId)}`,
+    /** Opens SelfCAD AI with the prompt typed in; the app handles sign-up when needed. */ aiWithPrompt: (prompt, source)=>{
+        const params = new URLSearchParams({
+            prompt,
+            utm_source: "landing",
+            utm_medium: "create_gallery",
+            utm_content: `${source.category}/${source.project}`
+        });
+        return `${AI_APP_URL}${AI_APP_URL.includes("?") ? "&" : "?"}${params.toString()}`;
+    }
 };
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
@@ -1328,11 +1342,11 @@ function CreateProjectTile({ onClick }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
         type: "button",
         onClick: onClick,
-        className: "flex min-h-[240px] cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-[1.5px] border-dashed border-brand-200 bg-card text-brand-800 transition-[box-shadow,border-color] outline-none hover:border-brand-400 hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:text-brand-300",
+        className: "flex min-h-[240px] cursor-pointer flex-col items-center justify-center gap-3 rounded-[18px] bg-brand-50/70 text-brand-800 transition-colors outline-none hover:bg-brand-50 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:text-brand-300",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                 "aria-hidden": "true",
-                className: "flex size-12 items-center justify-center rounded-full bg-accent",
+                className: "flex size-12 items-center justify-center rounded-full bg-white shadow-[0_1px_2px_rgb(13_60_97/0.08)]",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$plus$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__PlusIcon$3e$__["PlusIcon"], {
                     className: "size-[22px] text-primary"
                 }, void 0, false, {
@@ -1385,7 +1399,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$dashboard
 ;
 function DashboardHeader({ user }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-        className: "sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur-md",
+        className: "sticky top-0 z-30 bg-card/85 shadow-[0_1px_0_rgb(13_60_97/0.06)] backdrop-blur-xl",
         style: {
             height: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$dashboard$2f$constants$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["HEADER_HEIGHT"]
         },
@@ -1538,7 +1552,7 @@ function DashboardView() {
                                 columnNumber: 11
                             }, this),
                             prompt ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3",
+                                className: "rounded-2xl bg-brand-50 px-4 py-3",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "text-xs font-semibold tracking-wider text-brand-700 uppercase",
@@ -2085,7 +2099,7 @@ function GetStartedPanel({ onNewProject }) {
             top: STICKY_TOP
         },
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "overflow-hidden rounded-[16px] border border-border bg-card shadow-xs",
+            className: "overflow-hidden rounded-[18px] bg-card shadow-[0_1px_2px_rgb(13_60_97/0.05),0_8px_24px_-14px_rgb(13_60_97/0.16)]",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "relative isolate overflow-hidden p-5",
@@ -2099,36 +2113,18 @@ function GetStartedPanel({ onNewProject }) {
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CubesIllustration, {
-                            className: "pointer-events-none absolute -top-1 -right-2 -z-10 w-[118px]"
+                            className: "pointer-events-none absolute top-4 right-4 -z-10 w-[52px]"
                         }, void 0, false, {
                             fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
                             lineNumber: 40,
                             columnNumber: 11
                         }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "inline-flex h-6 items-center gap-1.5 rounded-full border border-brand-200 bg-card/80 px-2.5 text-[11px] font-semibold tracking-wide text-brand-700 uppercase dark:border-border dark:text-accent-foreground",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    "aria-hidden": "true",
-                                    className: "size-1.5 rounded-full bg-brand-400"
-                                }, void 0, false, {
-                                    fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                    lineNumber: 43,
-                                    columnNumber: 13
-                                }, this),
-                                "Quick start"
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                            lineNumber: 42,
-                            columnNumber: 11
-                        }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                            className: "mt-3 text-[17px] leading-6 font-semibold tracking-[-0.01em]",
+                            className: "mt-1 text-[17px] leading-6 font-semibold tracking-[-0.01em]",
                             children: "Start creating"
                         }, void 0, false, {
                             fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                            lineNumber: 46,
+                            lineNumber: 42,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2136,25 +2132,25 @@ function GetStartedPanel({ onNewProject }) {
                             children: "Begin a new 3D design from a blank workspace."
                         }, void 0, false, {
                             fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                            lineNumber: 49,
+                            lineNumber: 45,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                             onClick: onNewProject,
-                            className: "mt-4 h-10 w-full text-sm shadow-[0_1px_2px_rgb(13_60_97/0.18),0_4px_12px_-2px_rgb(23_119_173/0.35)]",
+                            className: "mt-5 h-10 w-full rounded-full text-sm",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$plus$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__PlusIcon$3e$__["PlusIcon"], {
                                     className: "size-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                    lineNumber: 56,
+                                    lineNumber: 52,
                                     columnNumber: 13
                                 }, this),
                                 "New project"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                            lineNumber: 52,
+                            lineNumber: 48,
                             columnNumber: 11
                         }, this)
                     ]
@@ -2164,14 +2160,14 @@ function GetStartedPanel({ onNewProject }) {
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "border-t border-border px-3 pt-4 pb-3",
+                    className: "px-3 pt-2 pb-3",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                             className: "px-2 pb-2 text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase",
                             children: "Learn SelfCAD"
                         }, void 0, false, {
                             fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                            lineNumber: 63,
+                            lineNumber: 59,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -2188,17 +2184,17 @@ function GetStartedPanel({ onNewProject }) {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 "aria-hidden": "true",
-                                                className: "grid size-9 shrink-0 place-items-center rounded-[10px] border border-brand-100 bg-brand-50 text-brand-700 transition-colors group-hover:border-brand-200 group-hover:bg-brand-100 dark:border-border dark:bg-accent dark:text-accent-foreground",
+                                                className: "grid size-9 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-100 dark:bg-accent dark:text-accent-foreground",
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
                                                     className: "size-[18px]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                                    lineNumber: 82,
+                                                    lineNumber: 78,
                                                     columnNumber: 23
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                                lineNumber: 78,
+                                                lineNumber: 74,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2209,7 +2205,7 @@ function GetStartedPanel({ onNewProject }) {
                                                         children: link.title
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                                        lineNumber: 85,
+                                                        lineNumber: 81,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2217,13 +2213,13 @@ function GetStartedPanel({ onNewProject }) {
                                                         children: link.description
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                                        lineNumber: 88,
+                                                        lineNumber: 84,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                                lineNumber: 84,
+                                                lineNumber: 80,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Trailing, {
@@ -2231,7 +2227,7 @@ function GetStartedPanel({ onNewProject }) {
                                                 className: "size-4 shrink-0 text-gray-300 transition-colors group-hover:text-brand-700 group-focus-visible:text-brand-700"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                                lineNumber: 92,
+                                                lineNumber: 88,
                                                 columnNumber: 21
                                             }, this),
                                             link.external && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2239,30 +2235,30 @@ function GetStartedPanel({ onNewProject }) {
                                                 children: "(opens in a new tab)"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                                lineNumber: 96,
+                                                lineNumber: 92,
                                                 columnNumber: 39
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                        lineNumber: 72,
+                                        lineNumber: 68,
                                         columnNumber: 19
                                     }, this)
                                 }, link.id, false, {
                                     fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                                    lineNumber: 71,
+                                    lineNumber: 67,
                                     columnNumber: 17
                                 }, this);
                             })
                         }, void 0, false, {
                             fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                            lineNumber: 66,
+                            lineNumber: 62,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                    lineNumber: 62,
+                    lineNumber: 58,
                     columnNumber: 9
                 }, this)
             ]
@@ -2278,114 +2274,48 @@ function GetStartedPanel({ onNewProject }) {
     }, this);
 }
 _c = GetStartedPanel;
-/** Decorative isometric cubes for the panel's top corner. */ function CubesIllustration({ className }) {
+/** Small isometric cube for the panel's top corner. */ function CubesIllustration({ className }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-        viewBox: "0 0 120 110",
+        viewBox: "28 48 48 54",
         fill: "none",
         "aria-hidden": "true",
         className: className,
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
-                stroke: "var(--color-brand-300)",
-                strokeWidth: "1",
-                strokeLinejoin: "round",
-                opacity: "0.7",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M74 8 104 25v34L74 76 44 59V25z",
-                        strokeDasharray: "3 3"
-                    }, void 0, false, {
-                        fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                        lineNumber: 114,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M44 25l30 17 30-17M74 42v34",
-                        strokeDasharray: "3 3"
-                    }, void 0, false, {
-                        fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                        lineNumber: 115,
-                        columnNumber: 9
-                    }, this)
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                lineNumber: 113,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
-                strokeLinejoin: "round",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M52 50 74 62.5 52 75 30 62.5z",
-                        fill: "var(--color-brand-200)"
-                    }, void 0, false, {
-                        fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                        lineNumber: 119,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M30 62.5 52 75v25L30 87.5z",
-                        fill: "var(--color-brand-400)"
-                    }, void 0, false, {
-                        fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                        lineNumber: 120,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                        d: "M74 62.5 52 75v25l22-12.5z",
-                        fill: "var(--color-brand-500)"
-                    }, void 0, false, {
-                        fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                        lineNumber: 121,
-                        columnNumber: 9
-                    }, this)
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                lineNumber: 118,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
-                fill: "var(--color-brand-500)",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                        cx: "74",
-                        cy: "8",
-                        r: "2"
-                    }, void 0, false, {
-                        fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                        lineNumber: 125,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                        cx: "104",
-                        cy: "25",
-                        r: "2"
-                    }, void 0, false, {
-                        fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                        lineNumber: 126,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                        cx: "104",
-                        cy: "59",
-                        r: "2"
-                    }, void 0, false, {
-                        fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                        lineNumber: 127,
-                        columnNumber: 9
-                    }, this)
-                ]
-            }, void 0, true, {
-                fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-                lineNumber: 124,
-                columnNumber: 7
-            }, this)
-        ]
-    }, void 0, true, {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
+            strokeLinejoin: "round",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                    d: "M52 50 74 62.5 52 75 30 62.5z",
+                    fill: "var(--color-brand-200)"
+                }, void 0, false, {
+                    fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
+                    lineNumber: 109,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                    d: "M30 62.5 52 75v25L30 87.5z",
+                    fill: "var(--color-brand-400)"
+                }, void 0, false, {
+                    fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
+                    lineNumber: 110,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                    d: "M74 62.5 52 75v25l22-12.5z",
+                    fill: "var(--color-brand-500)"
+                }, void 0, false, {
+                    fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
+                    lineNumber: 111,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
+            lineNumber: 108,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
         fileName: "[project]/src/features/dashboard/components/get-started-panel.tsx",
-        lineNumber: 111,
+        lineNumber: 107,
         columnNumber: 5
     }, this);
 }
@@ -2410,7 +2340,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$dashboard
 function LearnLinksStrip() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
         "aria-label": "Learn",
-        className: "flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[12px] border border-border bg-card px-4 py-3 text-sm lg:hidden",
+        className: "flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[14px] bg-card px-4 py-3 shadow-[0_1px_2px_rgb(13_60_97/0.05),0_8px_24px_-14px_rgb(13_60_97/0.16)] text-sm lg:hidden",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                 className: "text-muted-foreground",
@@ -2454,14 +2384,17 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDownIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-down.mjs [app-client] (ecmascript) <export default as ChevronDownIcon>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LoaderCircleIcon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/loader-circle.mjs [app-client] (ecmascript) <export default as LoaderCircleIcon>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/button.tsx [app-client] (ecmascript)");
+;
 ;
 ;
 function LoadMore({ remaining, isLoading, onLoadMore }) {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
         type: "button",
+        variant: "outline",
         onClick: onLoadMore,
         disabled: isLoading,
-        className: "mt-1 flex h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[14px] border-[1.5px] border-dashed border-brand-300 bg-card text-[15px] font-semibold text-primary transition-colors outline-none hover:border-brand-400 hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-wait disabled:opacity-80",
+        className: "mx-auto mt-2 h-11 rounded-full bg-card px-6 disabled:cursor-wait",
         children: isLoading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LoaderCircleIcon$3e$__["LoaderCircleIcon"], {
@@ -2469,14 +2402,14 @@ function LoadMore({ remaining, isLoading, onLoadMore }) {
                     "aria-hidden": "true"
                 }, void 0, false, {
                     fileName: "[project]/src/features/dashboard/components/load-more.tsx",
-                    lineNumber: 19,
+                    lineNumber: 22,
                     columnNumber: 11
                 }, this),
                 "Loading projects…"
             ]
         }, void 0, true, {
             fileName: "[project]/src/features/dashboard/components/load-more.tsx",
-            lineNumber: 18,
+            lineNumber: 21,
             columnNumber: 9
         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
             children: [
@@ -2490,7 +2423,7 @@ function LoadMore({ remaining, isLoading, onLoadMore }) {
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/features/dashboard/components/load-more.tsx",
-                    lineNumber: 25,
+                    lineNumber: 28,
                     columnNumber: 11
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDownIcon$3e$__["ChevronDownIcon"], {
@@ -2498,18 +2431,18 @@ function LoadMore({ remaining, isLoading, onLoadMore }) {
                     "aria-hidden": "true"
                 }, void 0, false, {
                     fileName: "[project]/src/features/dashboard/components/load-more.tsx",
-                    lineNumber: 26,
+                    lineNumber: 29,
                     columnNumber: 11
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/features/dashboard/components/load-more.tsx",
-            lineNumber: 23,
+            lineNumber: 26,
             columnNumber: 9
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/features/dashboard/components/load-more.tsx",
-        lineNumber: 11,
+        lineNumber: 13,
         columnNumber: 5
     }, this);
 }
@@ -2717,12 +2650,12 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$dashboard
 function ProjectCard({ project, onAction }) {
     const href = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["routes"].editor(project.id);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
-        className: "flex flex-col rounded-lg border border-border bg-card transition-[box-shadow,border-color] hover:border-brand-200 hover:shadow-md",
+        className: "flex flex-col rounded-[18px] bg-card p-1.5 shadow-[0_1px_2px_rgb(13_60_97/0.05),0_8px_24px_-14px_rgb(13_60_97/0.16)] transition-shadow duration-200 hover:shadow-[0_2px_4px_rgb(13_60_97/0.06),0_16px_32px_-16px_rgb(13_60_97/0.24)]",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
                 href: href,
                 "aria-label": `Open project ${project.name}`,
-                className: "overflow-hidden rounded-t-[15px] border-b border-border outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                className: "overflow-hidden rounded-[13px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$dashboard$2f$components$2f$project$2d$thumbnail$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ProjectThumbnail"], {
                     projectId: project.id,
                     imageUrl: project.thumbnailUrl
@@ -2737,7 +2670,7 @@ function ProjectCard({ project, onAction }) {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "flex items-center justify-between gap-2 py-3 pr-2 pl-4",
+                className: "flex items-center justify-between gap-2 pt-2.5 pr-1 pb-1.5 pl-2.5",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "flex min-w-0 flex-col gap-0.5",
@@ -2868,17 +2801,17 @@ function ProjectGridSkeleton({ count = 8, className }) {
         children: Array.from({
             length: count
         }, (_, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "overflow-hidden rounded-lg border border-border bg-card",
+                className: "rounded-[18px] bg-card p-1.5 shadow-[0_1px_2px_rgb(13_60_97/0.05),0_8px_24px_-14px_rgb(13_60_97/0.16)]",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$skeleton$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Skeleton"], {
-                        className: "aspect-[16/10] rounded-none"
+                        className: "aspect-[16/10] rounded-[13px]"
                     }, void 0, false, {
                         fileName: "[project]/src/features/dashboard/components/project-grid.tsx",
                         lineNumber: 46,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex flex-col gap-2 p-4",
+                        className: "flex flex-col gap-2 px-2.5 pt-3.5 pb-2.5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$skeleton$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Skeleton"], {
                                 className: "h-4 w-2/3"
