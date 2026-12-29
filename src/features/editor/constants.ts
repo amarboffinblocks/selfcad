@@ -47,7 +47,7 @@ export const TOP_MENUS: TopMenu[] = [
 
 export const RIBBON_GROUPS: RibbonGroup[] = [
   [
-    { id: "ai-modeling", label: "Ai modeling", icon: Sparkles, featured: true },
+    { id: "ai-modeling", label: "AI modeling", icon: Sparkles, featured: true },
     { id: "3d-shapes", label: "3D Shapes", icon: Box, hasMenu: true },
     { id: "generators", label: "Generators", icon: Shapes, hasMenu: true },
     { id: "drawing", label: "Drawing", icon: PenTool, hasMenu: true },

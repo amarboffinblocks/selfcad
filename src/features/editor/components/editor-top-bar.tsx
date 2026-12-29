@@ -100,10 +100,9 @@ export function EditorTopBar({ projectId }: { projectId: string }) {
         <IconButton
           label="Share"
           icon={<Share2Icon />}
-          variant="secondary"
-          className="mr-2 size-[34px] rounded-[8px] text-brand-900 hover:text-brand-900 dark:text-foreground [&_svg:not([class*='size-'])]:size-[17px]"
+          className={`mr-1.5 ${iconButtonClasses}`}
         />
-        <Button className="h-[34px] rounded-[8px] px-3.5 text-[13.5px]">Buy Full Version</Button>
+        <Button className="h-[34px] rounded-full px-4 text-[13.5px]">Buy Full Version</Button>
         <span className="ml-2.5 flex">
           <UserMenu user={user} variant="compact" />
         </span>

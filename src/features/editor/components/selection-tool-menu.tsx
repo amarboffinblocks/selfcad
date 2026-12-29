@@ -27,7 +27,7 @@ export function SelectionToolMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`Selection tool: ${current.label}`}
-        className="relative flex h-9 cursor-pointer items-center justify-center rounded-[8px] border border-brand-200 bg-brand-100 text-primary transition-colors outline-none hover:border-brand-300 focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=open]:border-brand-400 dark:border-brand-800 dark:bg-accent dark:text-accent-foreground"
+        className="relative flex h-9 cursor-pointer items-center justify-center rounded-[8px] bg-brand-100 text-primary transition-colors outline-none hover:bg-brand-200/70 focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=open]:bg-brand-200/70 dark:bg-accent dark:text-accent-foreground"
       >
         <CurrentIcon aria-hidden="true" className="size-[18px]" />
         <ChevronDownIcon
@@ -37,7 +37,7 @@ export function SelectionToolMenu() {
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-[220px]">
-        <DropdownMenuLabel className="text-[11px] font-semibold tracking-[0.08em] text-gray-500 uppercase">
+        <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
           Selection tool
         </DropdownMenuLabel>
         <DropdownMenuRadioGroup

@@ -84,7 +84,7 @@ export function ObjectsSection() {
           <p className="text-sm font-semibold">No objects to display</p>
           <p className="text-[12.5px] leading-normal text-muted-foreground">
             Add a shape from <strong className="font-semibold text-foreground">3D Shapes</strong> or
-            use <strong className="font-semibold text-primary">Ai modeling</strong> to start.
+            use <strong className="font-semibold text-primary">AI modeling</strong> to start.
           </p>
         </div>
       )}

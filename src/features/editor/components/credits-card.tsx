@@ -14,12 +14,12 @@ export function CreditsCard() {
   return (
     <section
       aria-label="Plan and credits"
-      className="absolute bottom-4 left-4 flex w-[148px] flex-col gap-2 rounded-[12px] border border-border bg-card/95 p-2.5 shadow-[0_6px_18px_-6px_rgb(13_60_97/0.16),0_1px_3px_rgb(13_60_97/0.06)] backdrop-blur-sm"
+      className="absolute bottom-4 left-4 flex w-[148px] flex-col gap-2 rounded-[14px] bg-card/95 p-2.5 shadow-[0_6px_18px_-6px_rgb(13_60_97/0.16),0_1px_3px_rgb(13_60_97/0.06)] backdrop-blur-sm"
     >
       <div className="flex items-center justify-between">
         <span
           title="Free Limited License"
-          className="inline-flex h-5 items-center rounded-full bg-muted px-2 text-[10.5px] font-semibold tracking-wide text-muted-foreground uppercase"
+          className="pl-0.5 text-xs font-medium text-muted-foreground"
         >
           Free plan
         </span>
@@ -37,7 +37,7 @@ export function CreditsCard() {
         credits
       </p>
 
-      <Button size="sm" className="h-8 w-full rounded-[8px] text-[13px]">
+      <Button size="sm" className="h-8 w-full rounded-full text-[13px]">
         Buy credits
       </Button>
     </section>

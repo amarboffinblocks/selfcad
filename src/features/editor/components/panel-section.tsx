@@ -14,7 +14,7 @@ export function PanelSection({ title, actions, className, children }: PanelSecti
   return (
     <section className={cn("flex flex-col gap-3.5 p-4", className)}>
       <div className="flex h-8 items-center justify-between">
-        <h2 className="flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+        <h2 className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
           {title}
         </h2>
         {actions && <div className="flex items-center">{actions}</div>}

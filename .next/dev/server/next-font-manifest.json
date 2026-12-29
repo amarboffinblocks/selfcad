@@ -1,6 +1,7 @@
 {
   "app": {
     "[project]/src/app/(app)/dashboard/page": [],
+    "[project]/src/app/(app)/editor/[projectId]/page": [],
     "[project]/src/app/(marketing)/page": []
   },
   "appUsingSizeAdjust": false,
