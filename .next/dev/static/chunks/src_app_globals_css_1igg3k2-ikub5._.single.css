@@ -1648,6 +1648,10 @@
     width: 34px;
   }
 
+  .w-\[40px\] {
+    width: 40px;
+  }
+
   .w-\[52px\] {
     width: 52px;
   }
@@ -2306,6 +2310,10 @@
 
   .rounded-\[14px\] {
     border-radius: 14px;
+  }
+
+  .rounded-\[15px\] {
+    border-radius: 15px;
   }
 
   .rounded-\[16px\] {
@@ -4014,6 +4022,10 @@
     font-size: 15px;
   }
 
+  .text-\[16px\] {
+    font-size: 16px;
+  }
+
   .text-\[17px\] {
     font-size: 17px;
   }
@@ -5088,6 +5100,10 @@
       background-color: var(--color-brand-100);
     }
 
+    .group-hover\:bg-white:is(:where(.group):hover *) {
+      background-color: var(--color-white);
+    }
+
     .group-hover\:text-\[\#0098d9\]:is(:where(.group):hover *) {
       color: #0098d9;
     }
@@ -5257,6 +5273,16 @@
 
     .hover\:bg-brand-50:hover {
       background-color: var(--color-brand-50);
+    }
+
+    .hover\:bg-brand-50\/60:hover {
+      background-color: #eff8fc99;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-brand-50\/60:hover {
+        background-color: color-mix(in oklab, var(--color-brand-50) 60%, transparent);
+      }
     }
 
     .hover\:bg-brand-50\/70:hover {

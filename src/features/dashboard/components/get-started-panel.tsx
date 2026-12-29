@@ -30,16 +30,12 @@ export function GetStartedPanel({ onNewProject }: { onNewProject: () => void }) 
       className="sticky hidden w-[272px] shrink-0 self-start lg:block"
       style={{ top: STICKY_TOP }}
     >
-      <div className="overflow-hidden rounded-[18px] bg-card shadow-[0_1px_2px_rgb(13_60_97/0.05),0_8px_24px_-14px_rgb(13_60_97/0.16)]">
+      <div className="overflow-hidden rounded-[20px] bg-card p-1.5 shadow-[0_1px_2px_rgb(13_60_97/0.05),0_8px_24px_-14px_rgb(13_60_97/0.16)]">
         {/* Start */}
-        <div className="relative isolate overflow-hidden p-5">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-[linear-gradient(165deg,var(--color-brand-50)_0%,var(--color-brand-50)_35%,transparent_100%)] dark:bg-[linear-gradient(165deg,var(--accent),transparent)]"
-          />
-          <CubesIllustration className="pointer-events-none absolute top-4 right-4 -z-10 w-[52px]" />
+        <div className="relative isolate overflow-hidden rounded-[15px] bg-brand-50 p-4 dark:bg-accent">
+          <CubesIllustration className="pointer-events-none absolute top-4 right-4 -z-10 w-[40px]" />
 
-          <h2 className="mt-1 text-[17px] leading-6 font-semibold tracking-[-0.01em]">
+          <h2 className="text-[16px] leading-6 font-semibold tracking-[-0.01em]">
             Start creating
           </h2>
           <p className="mt-1 max-w-[172px] text-[13px] leading-[1.45] text-muted-foreground">
@@ -47,7 +43,7 @@ export function GetStartedPanel({ onNewProject }: { onNewProject: () => void }) 
           </p>
           <Button
             onClick={onNewProject}
-            className="mt-5 h-10 w-full rounded-full text-sm"
+            className="mt-4 h-10 w-full rounded-full text-sm"
           >
             <PlusIcon className="size-4" />
             New project
@@ -55,8 +51,8 @@ export function GetStartedPanel({ onNewProject }: { onNewProject: () => void }) 
         </div>
 
         {/* Learn */}
-        <div className="px-3 pt-2 pb-3">
-          <h2 className="px-2 pb-2 text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+        <div className="px-1.5 pt-4 pb-1.5">
+          <h2 className="px-2 pb-1.5 text-[13px] font-semibold text-foreground">
             Learn SelfCAD
           </h2>
           <ul className="flex flex-col gap-0.5">
@@ -69,11 +65,11 @@ export function GetStartedPanel({ onNewProject }: { onNewProject: () => void }) 
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noreferrer" : undefined}
-                    className="group flex items-center gap-3 rounded-[12px] p-2 transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="group flex items-center gap-3 rounded-[12px] p-2 transition-colors outline-none hover:bg-brand-50/60 focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     <span
                       aria-hidden="true"
-                      className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-100 dark:bg-accent dark:text-accent-foreground"
+                      className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand-700 transition-colors group-hover:bg-white dark:bg-accent dark:text-accent-foreground"
                     >
                       <Icon className="size-[18px]" />
                     </span>
@@ -106,9 +102,9 @@ function CubesIllustration({ className }: { className?: string }) {
   return (
     <svg viewBox="28 48 48 54" fill="none" aria-hidden="true" className={className}>
       <g strokeLinejoin="round">
-        <path d="M52 50 74 62.5 52 75 30 62.5z" fill="var(--color-brand-200)" />
-        <path d="M30 62.5 52 75v25L30 87.5z" fill="var(--color-brand-400)" />
-        <path d="M74 62.5 52 75v25l22-12.5z" fill="var(--color-brand-500)" />
+        <path d="M52 50 74 62.5 52 75 30 62.5z" fill="var(--color-brand-300)" />
+        <path d="M30 62.5 52 75v25L30 87.5z" fill="var(--color-brand-500)" />
+        <path d="M74 62.5 52 75v25l22-12.5z" fill="var(--color-brand-700)" />
       </g>
     </svg>
   );
