@@ -31,20 +31,16 @@ export interface CopilotCardItem {
   icon: LucideIcon;
 }
 
-export type ProcessIllustrationId =
-  | "idea"
-  | "parts"
-  | "assemble"
-  | "finalize"
-  | "print"
-  | "hand";
-
 export interface ProcessStep {
   id: string;
   number: string;
   title: string;
   description: string;
-  illustration: ProcessIllustrationId;
+  /** Phone-stand render for this step */
+  imageSrc: string;
+  imageAlt: string;
+  /** Optional prompt shown with the first step */
+  prompt?: string;
 }
 
 export interface StorageOption {
@@ -81,24 +77,14 @@ export interface InsightArticle {
   imageAlt: string;
 }
 
-export type TestimonialIconId =
-  | "terminal"
-  | "flame"
-  | "code"
-  | "forum"
-  | "school"
-  | "sparkles"
-  | "box"
-  | "bolt"
-  | "megaphone";
-
+/** One customer quote with a portrait. */
 export interface Testimonial {
-  kind: "text";
   id: string;
   quote: string;
   name: string;
   role: string;
-  icon: TestimonialIconId;
+  /** Portrait URL (placeholder stock photo until real customer photos arrive) */
+  image: string;
 }
 
 export interface FaqItem {

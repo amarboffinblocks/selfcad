@@ -8,13 +8,15 @@ interface BrandBandProps {
   children: ReactNode;
 }
 
-/** Shared navy band for co-pilot, storage, and testimonials. */
+/** Shared light-blue band for the co-pilot, storage and testimonials sections. */
 export function BrandBand({ id, className, children }: BrandBandProps) {
   return (
-    <section id={id} className={cn("relative overflow-hidden bg-brand-900 text-white", className)}>
+    <section id={id} className={cn("relative overflow-hidden bg-brand-50", className)}>
+      {/* Same light wash as the hero: a soft blue glow from the top over a pale
+          blue base, with hairline edges so the band separates from white sections. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_50%_at_50%_-15%,rgb(45_156_219/0.32),transparent_58%),radial-gradient(ellipse_40%_35%_at_100%_100%,rgb(19_94_137/0.4),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 border-t border-brand-100 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgb(141_207_234/0.35),transparent_65%),linear-gradient(180deg,#e8f4fa_0%,#f3f9fc_60%,#ffffff_100%)]"
       />
       {children}
     </section>

@@ -12,7 +12,7 @@ export function StorageCard({ option }: StorageCardProps) {
   const Icon = option.icon;
 
   return (
-    <article className="flex h-full flex-col justify-between rounded-2xl bg-card p-6 text-center shadow-lg md:p-7">
+    <article className="flex h-full flex-col justify-between rounded-2xl border border-brand-100 bg-card p-6 text-center shadow-[0_1px_2px_rgb(13_60_97/0.04),0_12px_32px_-16px_rgb(13_60_97/0.18)] md:p-7">
       <div>
         <span className="mx-auto mb-5 flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 md:mb-6 md:size-16">
           <Icon className="size-7 md:size-8" aria-hidden="true" />

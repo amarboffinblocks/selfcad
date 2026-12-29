@@ -25,7 +25,9 @@ const gaps = {
   md: { container: "-ml-3", slide: "pl-3" },
 } as const;
 
-const FADE = "40px";
+const FADE = "24px";
+/** Edge opacity where more slides continue: a light hint, never a white wash. */
+const EDGE = "rgb(0 0 0 / 0.45)";
 
 /**
  * Horizontal carousel with mouse drag, touch swipe, momentum and arrow buttons.
@@ -92,7 +94,7 @@ export function CarouselRow({
     if (slide) scrollToSlide(Number(slide.dataset.carouselSlide));
   }
 
-  const mask = `linear-gradient(to right, ${canPrev ? "transparent" : "#000"}, #000 ${FADE}, #000 calc(100% - ${FADE}), ${canNext ? "transparent" : "#000"})`;
+  const mask = `linear-gradient(to right, ${canPrev ? EDGE : "#000"}, #000 ${FADE}, #000 calc(100% - ${FADE}), ${canNext ? EDGE : "#000"})`;
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label} className="relative">

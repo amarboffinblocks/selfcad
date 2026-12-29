@@ -11,7 +11,6 @@ export function StorageSection() {
       <MarketingContainer className="relative z-10">
         <SectionHeading
           className="mb-8 md:mb-12"
-          tone="onBrand"
           title="Flexible Storage Options"
         />
         <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">

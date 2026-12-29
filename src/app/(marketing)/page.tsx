@@ -8,7 +8,7 @@ import {
   FaqSection,
   HeroSection,
   InsightsSection,
-  ProcessSection,
+  // ProcessSection, // hidden for now, see below
   StorageSection,
   TestimonialsSection,
 } from "@/features/marketing";
@@ -26,7 +26,9 @@ export default function LandingPage() {
       <HeroSection />
       <CreateSection />
       <CopilotSection />
-      <ProcessSection />
+      {/* Product journey section hidden for now. To bring it back, uncomment this
+          line and the ProcessSection import above. */}
+      {/* <ProcessSection /> */}
       <StorageSection />
       <AudienceSection />
       <InsightsSection />
