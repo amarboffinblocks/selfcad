@@ -73,7 +73,7 @@ export function SiteHeader() {
           >
             Login
           </Link>
-          <Button asChild size="sm" className="group rounded-full px-5">
+          <Button asChild size="sm" className="group rounded-full px-4 sm:px-5">
             <Link href={MARKETING_LINKS.editor}>
               Launch Editor
               <ArrowRightIcon className="transition-transform group-hover:translate-x-0.5" />

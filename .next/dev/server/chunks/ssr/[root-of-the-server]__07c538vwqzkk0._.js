@@ -292,7 +292,7 @@ const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_
         size: {
             sm: "h-9 px-3 text-[13px]",
             default: "h-11 px-5 text-[15px]",
-            lg: "h-[52px] px-7 text-base",
+            lg: "h-12 px-6 text-[15px] sm:h-[52px] sm:px-7 sm:text-base",
             icon: "size-10",
             "icon-sm": "size-8"
         }
@@ -3210,7 +3210,7 @@ function SiteHeader() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
                                 asChild: true,
                                 size: "sm",
-                                className: "group rounded-full px-5",
+                                className: "group rounded-full px-4 sm:px-5",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
                                     href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MARKETING_LINKS"].editor,
                                     children: [

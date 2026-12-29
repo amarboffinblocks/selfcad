@@ -19,7 +19,7 @@ const checklist = ["Model generated", "Geometry optimized", "Ready for 3D printi
 /** Landing hero: headline, CTAs, workspace preview and floating capability cards. */
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-brand-50 pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
+    <section className="relative overflow-hidden bg-brand-50 pt-[104px] pb-12 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_-10%,rgb(95_185_223/0.28),transparent_58%),radial-gradient(ellipse_50%_40%_at_12%_28%,rgb(45_156_219/0.18),transparent_55%),radial-gradient(ellipse_45%_40%_at_90%_18%,rgb(23_119_173/0.16),transparent_50%),linear-gradient(180deg,#dcf0f9_0%,#eff8fc_45%,#f8fbfe_100%)]"
@@ -31,7 +31,7 @@ export function HeroSection() {
 
       <MarketingContainer className="relative z-10 text-center">
 
-        <h1 className="mx-auto max-w-4xl text-[2.25rem] leading-[1.12] font-extrabold tracking-tight text-balance text-gray-900 sm:text-5xl md:text-6xl xl:text-[64px]">
+        <h1 className="mx-auto max-w-4xl text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-balance text-gray-900 sm:text-5xl md:text-6xl xl:text-[64px]">
           From idea to 3D.
           <br />
           <span className="bg-gradient-to-r from-brand-900 via-brand-700 to-brand-500 bg-clip-text text-transparent">
@@ -39,12 +39,12 @@ export function HeroSection() {
           </span>
         </h1>
 
-        <p className="mx-auto mt-4 mb-7 max-w-2xl text-[15px] leading-relaxed text-gray-600 sm:mt-5 sm:mb-8 sm:text-lg">
+        <p className="mx-auto mt-4 mb-7 max-w-2xl text-base leading-relaxed text-pretty text-gray-600 sm:mt-5 sm:mb-8 sm:text-lg">
           Turn your ideas into editable 3D models with AI text to 3D. Design, edit and refine with
           powerful modeling tools, and get your creations ready for 3D printing, all in one workspace.
         </p>
 
-        <div className="mb-12 flex flex-col items-center justify-center gap-3 sm:mb-14 sm:flex-row sm:gap-4">
+        <div className="mb-10 flex flex-col items-center justify-center gap-2.5 sm:mb-14 sm:flex-row sm:gap-4">
           <Button asChild size="lg" className="w-full rounded-full sm:w-auto">
             <Link href={MARKETING_LINKS.editor}>
               Start Creating with AI
@@ -123,11 +123,11 @@ export function HeroSection() {
             </p>
           </div>
 
-          <div className="relative z-20 overflow-hidden rounded-2xl border border-brand-200 bg-white/95 p-2 shadow-[0_25px_70px_-15px_rgb(23_119_173/0.18)] sm:rounded-3xl sm:p-4 lg:p-5">
+          <div className="relative z-20 overflow-hidden rounded-[20px] bg-white p-1.5 shadow-[0_1px_2px_rgb(13_60_97/0.06),0_25px_70px_-15px_rgb(23_119_173/0.22)] sm:rounded-3xl sm:p-4 lg:p-5">
             <MarketingImage
               src="/marketing/hero-workspace.png"
               alt="SelfCAD AI 3D Design Workspace"
-              className="h-auto w-full rounded-2xl object-cover"
+              className="h-auto w-full rounded-[14px] object-cover sm:rounded-2xl"
             />
           </div>
         </div>

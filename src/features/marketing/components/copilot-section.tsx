@@ -14,7 +14,7 @@ export function CopilotSection() {
           title="Your AI co-pilot for 3D design"
           description="Everything you need to create, edit, and bring your ideas to life. Powered by AI. Built for creators, designers, engineers and makers."
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4">
           {COPILOT_CARDS.map((item) => (
             <CopilotCard key={item.id} item={item} />
           ))}

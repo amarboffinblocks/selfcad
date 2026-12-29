@@ -203,7 +203,7 @@ const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_
         size: {
             sm: "h-9 px-3 text-[13px]",
             default: "h-11 px-5 text-[15px]",
-            lg: "h-[52px] px-7 text-base",
+            lg: "h-12 px-6 text-[15px] sm:h-[52px] sm:px-7 sm:text-base",
             icon: "size-10",
             "icon-sm": "size-8"
         }

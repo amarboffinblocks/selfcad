@@ -260,31 +260,46 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 function CopilotCard({ item }) {
     const Icon = item.icon;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
-        className: "flex h-full flex-col justify-between rounded-2xl border border-brand-100 bg-card p-5 shadow-[0_1px_2px_rgb(13_60_97/0.04),0_12px_32px_-16px_rgb(13_60_97/0.18)] transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_2px_4px_rgb(13_60_97/0.05),0_20px_40px_-18px_rgb(13_60_97/0.25)] sm:p-6",
+        className: "flex h-full gap-4 rounded-2xl bg-card p-4 shadow-[0_1px_2px_rgb(13_60_97/0.04),0_12px_32px_-16px_rgb(13_60_97/0.18)] transition-shadow duration-300 hover:shadow-[0_2px_4px_rgb(13_60_97/0.05),0_20px_40px_-18px_rgb(13_60_97/0.25)] sm:flex-col sm:justify-between sm:gap-0 sm:p-6",
         children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: "flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 sm:hidden",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
+                    className: "size-5",
+                    "aria-hidden": "true"
+                }, void 0, false, {
+                    fileName: "[project]/src/features/marketing/components/copilot-card.tsx",
+                    lineNumber: 16,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/features/marketing/components/copilot-card.tsx",
+                lineNumber: 15,
+                columnNumber: 7
+            }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                        className: "mb-5 flex size-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 sm:mb-6 sm:size-12",
+                        className: "mb-6 hidden size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 sm:flex",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
                             className: "size-6",
                             "aria-hidden": "true"
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/copilot-card.tsx",
-                            lineNumber: 17,
+                            lineNumber: 20,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/features/marketing/components/copilot-card.tsx",
-                        lineNumber: 16,
+                        lineNumber: 19,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                        className: "mb-2 text-base font-bold text-gray-900 sm:text-lg",
+                        className: "mb-1 text-base font-bold text-gray-900 sm:mb-2 sm:text-lg",
                         children: item.title
                     }, void 0, false, {
                         fileName: "[project]/src/features/marketing/components/copilot-card.tsx",
-                        lineNumber: 19,
+                        lineNumber: 22,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -292,21 +307,21 @@ function CopilotCard({ item }) {
                         children: item.description
                     }, void 0, false, {
                         fileName: "[project]/src/features/marketing/components/copilot-card.tsx",
-                        lineNumber: 20,
+                        lineNumber: 23,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/features/marketing/components/copilot-card.tsx",
-                lineNumber: 15,
+                lineNumber: 18,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRightIcon$3e$__["ArrowRightIcon"], {
-                className: "mt-6 size-5 text-brand-700 sm:mt-8",
+                className: "mt-8 hidden size-5 text-brand-700 sm:block",
                 "aria-hidden": "true"
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/copilot-card.tsx",
-                lineNumber: 22,
+                lineNumber: 25,
                 columnNumber: 7
             }, this)
         ]
@@ -351,7 +366,7 @@ function CopilotSection() {
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4",
+                    className: "grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4",
                     children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$constants$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["COPILOT_CARDS"].map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$copilot$2d$card$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["CopilotCard"], {
                             item: item
                         }, item.id, false, {
@@ -1258,7 +1273,7 @@ const checklist = [
 ];
 function HeroSection() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: "relative overflow-hidden bg-brand-50 pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24",
+        className: "relative overflow-hidden bg-brand-50 pt-[104px] pb-12 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 "aria-hidden": "true",
@@ -1280,7 +1295,7 @@ function HeroSection() {
                 className: "relative z-10 text-center",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                        className: "mx-auto max-w-4xl text-[2.25rem] leading-[1.12] font-extrabold tracking-tight text-balance text-gray-900 sm:text-5xl md:text-6xl xl:text-[64px]",
+                        className: "mx-auto max-w-4xl text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-balance text-gray-900 sm:text-5xl md:text-6xl xl:text-[64px]",
                         children: [
                             "From idea to 3D.",
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
@@ -1303,7 +1318,7 @@ function HeroSection() {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "mx-auto mt-4 mb-7 max-w-2xl text-[15px] leading-relaxed text-gray-600 sm:mt-5 sm:mb-8 sm:text-lg",
+                        className: "mx-auto mt-4 mb-7 max-w-2xl text-base leading-relaxed text-pretty text-gray-600 sm:mt-5 sm:mb-8 sm:text-lg",
                         children: "Turn your ideas into editable 3D models with AI text to 3D. Design, edit and refine with powerful modeling tools, and get your creations ready for 3D printing, all in one workspace."
                     }, void 0, false, {
                         fileName: "[project]/src/features/marketing/components/hero-section.tsx",
@@ -1311,7 +1326,7 @@ function HeroSection() {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "mb-12 flex flex-col items-center justify-center gap-3 sm:mb-14 sm:flex-row sm:gap-4",
+                        className: "mb-10 flex flex-col items-center justify-center gap-2.5 sm:mb-14 sm:flex-row sm:gap-4",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Button"], {
                                 asChild: true,
@@ -1626,11 +1641,11 @@ function HeroSection() {
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "relative z-20 overflow-hidden rounded-2xl border border-brand-200 bg-white/95 p-2 shadow-[0_25px_70px_-15px_rgb(23_119_173/0.18)] sm:rounded-3xl sm:p-4 lg:p-5",
+                                className: "relative z-20 overflow-hidden rounded-[20px] bg-white p-1.5 shadow-[0_1px_2px_rgb(13_60_97/0.06),0_25px_70px_-15px_rgb(23_119_173/0.22)] sm:rounded-3xl sm:p-4 lg:p-5",
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["MarketingImage"], {
                                     src: "/marketing/hero-workspace.png",
                                     alt: "SelfCAD AI 3D Design Workspace",
-                                    className: "h-auto w-full rounded-2xl object-cover"
+                                    className: "h-auto w-full rounded-[14px] object-cover sm:rounded-2xl"
                                 }, void 0, false, {
                                     fileName: "[project]/src/features/marketing/components/hero-section.tsx",
                                     lineNumber: 127,
