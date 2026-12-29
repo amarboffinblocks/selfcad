@@ -1198,7 +1198,7 @@ function CreateCategoryCard({ category, selected, onSelect }) {
         onMouseLeave: stopPreview,
         onFocus: startPreview,
         onBlur: stopPreview,
-        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("group relative block h-[200px] w-[160px] overflow-hidden rounded-2xl text-left shadow-sm transition duration-300 outline-none select-none sm:h-[232px] sm:w-[186px]", selected ? "shadow-[0_10px_24px_-10px_rgb(23_119_173/0.6)]" : "hover:-translate-y-1 hover:shadow-md"),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("group relative block h-[200px] w-[160px] overflow-hidden rounded-2xl text-left transition duration-300 outline-none select-none sm:h-[232px] sm:w-[186px]", !selected && "hover:-translate-y-1"),
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
                 src: category.coverSrc,
@@ -1207,7 +1207,7 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("transition duration-700 group-hover:scale-105 group-focus-visible:scale-105", comingSoon && "saturate-[0.55] group-hover:saturate-100")
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 80,
+                lineNumber: 78,
                 columnNumber: 7
             }, this),
             primed && previews.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1220,12 +1220,12 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                         className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute inset-x-0 top-0 h-[68%] object-contain px-1.5 pt-6 transition-opacity duration-500", index === slide ? "opacity-100" : "opacity-0")
                     }, project.id, false, {
                         fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                        lineNumber: 99,
+                        lineNumber: 97,
                         columnNumber: 13
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 91,
+                lineNumber: 89,
                 columnNumber: 9
             }, this),
             category.hoverVideoSrc && hovered && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
@@ -1239,14 +1239,14 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                 preload: "none"
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 114,
+                lineNumber: 112,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute inset-0 bg-gradient-to-t from-brand-900/95 to-transparent", showPreview ? "via-brand-900/80 via-30%" : "via-brand-900/35 via-55%")
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 125,
+                lineNumber: 123,
                 columnNumber: 7
             }, this),
             showPreview && previews.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1256,12 +1256,12 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                         className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("h-[3px] flex-1 rounded-full transition-colors duration-300", index === slide ? "bg-brand-700" : "bg-brand-900/15")
                     }, project.id, false, {
                         fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                        lineNumber: 138,
+                        lineNumber: 136,
                         columnNumber: 13
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 133,
+                lineNumber: 131,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1269,7 +1269,7 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                 className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("pointer-events-none absolute inset-0 z-10 rounded-2xl ring-inset transition-shadow", selected ? "ring-[3px] ring-brand-400" : "ring-0", "group-focus-visible:ring-[3px] group-focus-visible:ring-white")
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 149,
+                lineNumber: 147,
                 columnNumber: 7
             }, this),
             selected ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1280,12 +1280,12 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                     strokeWidth: 3
                 }, void 0, false, {
                     fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                    lineNumber: 162,
+                    lineNumber: 160,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 158,
+                lineNumber: 156,
                 columnNumber: 9
             }, this) : null,
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1296,7 +1296,7 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                         children: category.title
                     }, void 0, false, {
                         fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                        lineNumber: 166,
+                        lineNumber: 164,
                         columnNumber: 9
                     }, this),
                     comingSoon ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1304,7 +1304,7 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                         children: "Coming soon"
                     }, void 0, false, {
                         fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                        lineNumber: 170,
+                        lineNumber: 168,
                         columnNumber: 11
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                         className: "mt-1 text-[11.5px] font-medium text-white/80",
@@ -1315,13 +1315,13 @@ function CreateCategoryCard({ category, selected, onSelect }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                        lineNumber: 174,
+                        lineNumber: 172,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/features/marketing/components/create-category-card.tsx",
-                lineNumber: 165,
+                lineNumber: 163,
                 columnNumber: 7
             }, this)
         ]
@@ -1470,12 +1470,12 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 ref: panelRef,
-                className: "min-w-0 overflow-hidden rounded-3xl border border-border bg-white shadow-[0_1px_2px_rgb(13_60_97/0.04),0_12px_40px_-12px_rgb(13_60_97/0.12)]",
+                className: "min-w-0 rounded-3xl bg-[#f5f9fc] p-2 sm:p-2.5",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "grid min-w-0 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]",
+                    className: "grid min-w-0 gap-2 sm:gap-2.5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "group/media relative aspect-[16/10] min-w-0 overflow-hidden bg-white",
+                            className: "group/media relative aspect-[16/10] min-w-0 overflow-hidden rounded-[20px] bg-white",
                             onTouchStart: (event)=>{
                                 if (mode === "3d") return;
                                 touchStartX.current = event.changedTouches[0]?.clientX ?? null;
@@ -1570,7 +1570,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                 modes.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     role: "tablist",
                                     "aria-label": "Preview type",
-                                    className: "absolute top-3.5 right-3.5 z-10 inline-flex gap-0.5 rounded-full border border-black/5 bg-white/95 p-1 shadow-[0_4px_14px_rgb(13_60_97/0.14)] backdrop-blur-sm",
+                                    className: "absolute top-3.5 right-3.5 z-10 inline-flex gap-0.5 rounded-full bg-white/95 p-1 shadow-[0_4px_14px_rgb(13_60_97/0.14)] backdrop-blur-sm",
                                     children: modes.map((item)=>{
                                         const Icon = VIEW_MODES[item].icon;
                                         const active = item === mode;
@@ -1651,7 +1651,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex min-w-0 flex-col gap-5 border-t border-border p-5 sm:p-7 xl:overflow-y-auto xl:border-t-0 xl:border-l xl:[contain:size]",
+                            className: "flex min-w-0 flex-col gap-5 p-4 sm:p-6 xl:overflow-y-auto xl:py-7 xl:[contain:size]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     children: [
@@ -1678,7 +1678,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("figure", {
-                                    className: "rounded-2xl border border-brand-100 bg-brand-50 p-4",
+                                    className: "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgb(13_60_97/0.04)]",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "flex items-center justify-between gap-3",
@@ -1694,7 +1694,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: copyPrompt,
-                                                    className: "-my-1.5 -mr-1.5 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-brand-700 transition-colors outline-none hover:bg-white focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                                                    className: "-my-1.5 -mr-1.5 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-brand-700 transition-colors outline-none hover:bg-brand-50 focus-visible:ring-[3px] focus-visible:ring-ring/50",
                                                     children: [
                                                         copied ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckIcon$3e$__["CheckIcon"], {
                                                             className: "size-3.5",
@@ -1783,7 +1783,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
                                             asChild: true,
                                             variant: "secondary",
-                                            className: "rounded-full px-6",
+                                            className: "rounded-full border-transparent bg-white px-6 text-brand-800 hover:bg-white hover:text-brand-700",
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Link$3e$__["Link"], {
                                                 href: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$routes$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["routes"].dashboard,
                                                 children: "Start free"
@@ -1804,7 +1804,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "mt-auto border-t border-border pt-5",
+                                    className: "mt-auto pt-2",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "mb-3 flex items-baseline justify-between gap-3",
@@ -1871,7 +1871,7 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
                                                     onClick: ()=>onProjectIndexChange(index),
                                                     "aria-label": item.title,
                                                     "aria-current": active ? "true" : undefined,
-                                                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("relative block aspect-[16/10] w-[96px] cursor-pointer overflow-hidden rounded-[10px] border bg-white transition outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50", active ? "border-brand-700 ring-2 ring-brand-700/25" : "border-border opacity-75 hover:border-brand-300 hover:opacity-100"),
+                                                    className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("relative block aspect-[16/10] w-[96px] cursor-pointer overflow-hidden rounded-[10px] bg-white transition outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50", active ? "ring-2 ring-brand-600 ring-inset" : "opacity-70 hover:opacity-100"),
                                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
                                                         src: item.imageSrc,
                                                         alt: "",
@@ -2056,12 +2056,12 @@ function CreateGalleryPanel({ category, projectIndex, onProjectIndexChange }) {
 }
 function ComingSoonPanel({ category }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "overflow-hidden rounded-3xl border border-border bg-white shadow-[0_1px_2px_rgb(13_60_97/0.04),0_12px_40px_-12px_rgb(13_60_97/0.12)]",
+        className: "rounded-3xl bg-[#f5f9fc] p-2 sm:p-2.5",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "grid xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]",
+            className: "grid gap-2 sm:gap-2.5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "relative aspect-[16/10] bg-brand-50",
+                    className: "relative aspect-[16/10] overflow-hidden rounded-[20px] bg-brand-50",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$marketing$2d$image$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MarketingImage"], {
                             src: category.coverSrc,
@@ -2086,10 +2086,10 @@ function ComingSoonPanel({ category }) {
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "flex flex-col justify-center gap-3 border-t border-border p-6 sm:p-8 xl:border-t-0 xl:border-l",
+                    className: "flex flex-col justify-center gap-3 p-4 sm:p-6 xl:p-8",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "w-fit rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-700 uppercase",
+                            className: "w-fit rounded-full bg-white px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-700 uppercase",
                             children: "Coming soon"
                         }, void 0, false, {
                             fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",
@@ -2160,7 +2160,7 @@ function GalleryArrow({ direction, onClick }) {
         type: "button",
         onClick: onClick,
         "aria-label": direction === "prev" ? "Previous design" : "Next design",
-        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-black/5 bg-white/95 text-brand-900 shadow-[0_4px_14px_rgb(13_60_97/0.18)] transition outline-none hover:scale-105 hover:bg-white hover:text-brand-700 focus-visible:ring-[3px] focus-visible:ring-ring/60", direction === "prev" ? "left-4" : "right-4"),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("absolute top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-brand-900 shadow-[0_2px_10px_rgb(13_60_97/0.14)] transition outline-none hover:scale-105 hover:bg-white hover:text-brand-700 focus-visible:ring-[3px] focus-visible:ring-ring/60", direction === "prev" ? "left-4" : "right-4"),
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
             className: "size-5",
             "aria-hidden": "true"
@@ -2177,7 +2177,7 @@ function GalleryArrow({ direction, onClick }) {
 }
 function Key({ children }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("kbd", {
-        className: "inline-flex h-5 min-w-5 items-center justify-center rounded border border-b-2 border-border bg-white px-1 font-sans text-[11px] font-semibold text-gray-600",
+        className: "inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-white px-1 shadow-[0_1px_0_rgb(13_60_97/0.12)] font-sans text-[11px] font-semibold text-gray-600",
         children: children
     }, void 0, false, {
         fileName: "[project]/src/features/marketing/components/create-gallery-panel.tsx",

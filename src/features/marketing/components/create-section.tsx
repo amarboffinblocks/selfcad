@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { SparklesIcon } from "lucide-react";
 
 import { CarouselRow } from "@/components/common/carousel-row";
 import { trackEvent } from "@/lib/analytics";
@@ -50,8 +49,6 @@ export function CreateSection() {
       <MarketingContainer className="relative z-10 max-w-[1360px]">
         <SectionHeading
           className="mb-6 md:mb-8"
-          badge="Built with SelfCAD AI"
-          badgeIcon={<SparklesIcon className="size-3.5" aria-hidden="true" />}
           title="What will you create with SelfCAD?"
           description="Pick a category to see real models made from a single text prompt."
         />

@@ -13,7 +13,6 @@ import { Link } from "@/lib/navigation";
 import { MARKETING_LINKS } from "../constants";
 import { MarketingContainer } from "./marketing-container";
 import { MarketingImage } from "./marketing-image";
-import { SectionBadge } from "./section-badge";
 
 const checklist = ["Model generated", "Geometry optimized", "Ready for 3D printing"];
 
@@ -31,9 +30,6 @@ export function HeroSection() {
       />
 
       <MarketingContainer className="relative z-10 text-center">
-        <SectionBadge icon={<SparklesIcon className="size-3.5" aria-hidden="true" />} className="mb-6 bg-white/95">
-          AI-powered 3D design
-        </SectionBadge>
 
         <h1 className="mx-auto max-w-4xl text-[2.25rem] leading-[1.12] font-extrabold tracking-tight text-balance text-gray-900 sm:text-5xl md:text-6xl xl:text-[64px]">
           From idea to 3D.

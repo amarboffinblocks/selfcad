@@ -123,12 +123,12 @@ export function CreateGalleryPanel({
     <>
       <div
         ref={panelRef}
-        className="min-w-0 overflow-hidden rounded-3xl border border-border bg-white shadow-[0_1px_2px_rgb(13_60_97/0.04),0_12px_40px_-12px_rgb(13_60_97/0.12)]"
+        className="min-w-0 rounded-3xl bg-[#f5f9fc] p-2 sm:p-2.5"
       >
-        <div className="grid min-w-0 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="grid min-w-0 gap-2 sm:gap-2.5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           {/* Media */}
           <div
-            className="group/media relative aspect-[16/10] min-w-0 overflow-hidden bg-white"
+            className="group/media relative aspect-[16/10] min-w-0 overflow-hidden rounded-[20px] bg-white"
             onTouchStart={(event) => {
               if (mode === "3d") return;
               touchStartX.current = event.changedTouches[0]?.clientX ?? null;
@@ -198,7 +198,7 @@ export function CreateGalleryPanel({
               <div
                 role="tablist"
                 aria-label="Preview type"
-                className="absolute top-3.5 right-3.5 z-10 inline-flex gap-0.5 rounded-full border border-black/5 bg-white/95 p-1 shadow-[0_4px_14px_rgb(13_60_97/0.14)] backdrop-blur-sm"
+                className="absolute top-3.5 right-3.5 z-10 inline-flex gap-0.5 rounded-full bg-white/95 p-1 shadow-[0_4px_14px_rgb(13_60_97/0.14)] backdrop-blur-sm"
               >
                 {modes.map((item) => {
                   const Icon = VIEW_MODES[item].icon;
@@ -244,7 +244,7 @@ export function CreateGalleryPanel({
           </div>
 
           {/* Details */}
-          <div className="flex min-w-0 flex-col gap-5 border-t border-border p-5 sm:p-7 xl:overflow-y-auto xl:border-t-0 xl:border-l xl:[contain:size]">
+          <div className="flex min-w-0 flex-col gap-5 p-4 sm:p-6 xl:overflow-y-auto xl:py-7 xl:[contain:size]">
             <div>
               <p className="text-[11px] font-semibold tracking-wider text-brand-700 uppercase">
                 {category.title}
@@ -257,7 +257,7 @@ export function CreateGalleryPanel({
               </h3>
             </div>
 
-            <figure className="rounded-2xl border border-brand-100 bg-brand-50 p-4">
+            <figure className="rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgb(13_60_97/0.04)]">
               <div className="flex items-center justify-between gap-3">
                 <figcaption className="text-[11px] font-semibold tracking-wider text-brand-700 uppercase">
                   Prompt used
@@ -265,7 +265,7 @@ export function CreateGalleryPanel({
                 <button
                   type="button"
                   onClick={copyPrompt}
-                  className="-my-1.5 -mr-1.5 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-brand-700 transition-colors outline-none hover:bg-white focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="-my-1.5 -mr-1.5 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-brand-700 transition-colors outline-none hover:bg-brand-50 focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   {copied ? (
                     <CheckIcon className="size-3.5" aria-hidden="true" />
@@ -293,12 +293,12 @@ export function CreateGalleryPanel({
                   <ArrowRightIcon className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </Button>
-              <Button asChild variant="secondary" className="rounded-full px-6">
+              <Button asChild variant="secondary" className="rounded-full border-transparent bg-white px-6 text-brand-800 hover:bg-white hover:text-brand-700">
                 <Link href={routes.dashboard}>Start free</Link>
               </Button>
             </div>
 
-            <div className="mt-auto border-t border-border pt-5">
+            <div className="mt-auto pt-2">
               <div className="mb-3 flex items-baseline justify-between gap-3">
                 <p className="text-sm font-semibold text-gray-900">
                   All designs
@@ -320,10 +320,10 @@ export function CreateGalleryPanel({
                       aria-label={item.title}
                       aria-current={active ? "true" : undefined}
                       className={cn(
-                        "relative block aspect-[16/10] w-[96px] cursor-pointer overflow-hidden rounded-[10px] border bg-white transition outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                        "relative block aspect-[16/10] w-[96px] cursor-pointer overflow-hidden rounded-[10px] bg-white transition outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
                         active
-                          ? "border-brand-700 ring-2 ring-brand-700/25"
-                          : "border-border opacity-75 hover:border-brand-300 hover:opacity-100",
+                          ? "ring-2 ring-brand-600 ring-inset"
+                          : "opacity-70 hover:opacity-100",
                       )}
                     >
                       <MarketingImage src={item.imageSrc} alt="" loading="lazy" className="object-contain" />
@@ -380,14 +380,14 @@ export function CreateGalleryPanel({
 
 function ComingSoonPanel({ category }: { category: CreateCategory }) {
   return (
-    <div className="overflow-hidden rounded-3xl border border-border bg-white shadow-[0_1px_2px_rgb(13_60_97/0.04),0_12px_40px_-12px_rgb(13_60_97/0.12)]">
-      <div className="grid xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="relative aspect-[16/10] bg-brand-50">
+    <div className="rounded-3xl bg-[#f5f9fc] p-2 sm:p-2.5">
+      <div className="grid gap-2 sm:gap-2.5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-brand-50">
           <MarketingImage src={category.coverSrc} alt="" loading="lazy" />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-900/50 to-transparent" />
         </div>
-        <div className="flex flex-col justify-center gap-3 border-t border-border p-6 sm:p-8 xl:border-t-0 xl:border-l">
-          <span className="w-fit rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-700 uppercase">
+        <div className="flex flex-col justify-center gap-3 p-4 sm:p-6 xl:p-8">
+          <span className="w-fit rounded-full bg-white px-3 py-1 text-[11px] font-semibold tracking-wider text-brand-700 uppercase">
             Coming soon
           </span>
           <h3 className="text-xl font-extrabold tracking-tight text-gray-900 sm:text-2xl">
@@ -415,7 +415,7 @@ function GalleryArrow({ direction, onClick }: { direction: "prev" | "next"; onCl
       onClick={onClick}
       aria-label={direction === "prev" ? "Previous design" : "Next design"}
       className={cn(
-        "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-black/5 bg-white/95 text-brand-900 shadow-[0_4px_14px_rgb(13_60_97/0.18)] transition outline-none hover:scale-105 hover:bg-white hover:text-brand-700 focus-visible:ring-[3px] focus-visible:ring-ring/60",
+        "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-brand-900 shadow-[0_2px_10px_rgb(13_60_97/0.14)] transition outline-none hover:scale-105 hover:bg-white hover:text-brand-700 focus-visible:ring-[3px] focus-visible:ring-ring/60",
         direction === "prev" ? "left-4" : "right-4",
       )}
     >
@@ -426,7 +426,7 @@ function GalleryArrow({ direction, onClick }: { direction: "prev" | "next"; onCl
 
 function Key({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-b-2 border-border bg-white px-1 font-sans text-[11px] font-semibold text-gray-600">
+    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-white px-1 shadow-[0_1px_0_rgb(13_60_97/0.12)] font-sans text-[11px] font-semibold text-gray-600">
       {children}
     </kbd>
   );

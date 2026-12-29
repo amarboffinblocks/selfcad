@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CircleHelpIcon, PlusIcon } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -18,8 +18,6 @@ export function FaqSection() {
       <MarketingContainer className="relative z-10">
         <SectionHeading
           className="mb-8 md:mb-12"
-          badge="FAQ & support"
-          badgeIcon={<CircleHelpIcon className="size-3.5" aria-hidden="true" />}
           title="Frequently asked questions"
           description="Here are answers to the most commonly asked questions about SelfCAD, browser performance, 3D printing, and file formats."
         />

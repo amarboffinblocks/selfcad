@@ -71,10 +71,8 @@ export function CreateCategoryCard({ category, selected, onSelect }: CreateCateg
       onFocus={startPreview}
       onBlur={stopPreview}
       className={cn(
-        "group relative block h-[200px] w-[160px] overflow-hidden rounded-2xl text-left shadow-sm transition duration-300 outline-none select-none sm:h-[232px] sm:w-[186px]",
-        selected
-          ? "shadow-[0_10px_24px_-10px_rgb(23_119_173/0.6)]"
-          : "hover:-translate-y-1 hover:shadow-md",
+        "group relative block h-[200px] w-[160px] overflow-hidden rounded-2xl text-left transition duration-300 outline-none select-none sm:h-[232px] sm:w-[186px]",
+        !selected && "hover:-translate-y-1",
       )}
     >
       <MarketingImage

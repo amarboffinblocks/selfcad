@@ -19,7 +19,6 @@ export function TestimonialsSection() {
       <MarketingContainer className="relative z-10">
         <SectionHeading
           className="mb-10 md:mb-12"
-          badge="Customer stories"
           title="What our users are saying"
           description="Creators, engineers and studios bring their 3D ideas to life with SelfCAD."
         />

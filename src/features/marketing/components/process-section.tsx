@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightIcon, BoxIcon, SparklesIcon } from "lucide-react";
+import { ArrowRightIcon, SparklesIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/navigation";
@@ -47,8 +47,6 @@ export function ProcessSection() {
       <MarketingContainer>
         <SectionHeading
           className="mb-10 md:mb-14"
-          badge="From idea to product"
-          badgeIcon={<BoxIcon className="size-3.5" aria-hidden="true" />}
           title={
             <>
               From idea to <span className="text-brand-700">product in hand.</span>

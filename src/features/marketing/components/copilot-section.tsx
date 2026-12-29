@@ -11,7 +11,6 @@ export function CopilotSection() {
       <MarketingContainer className="relative z-10">
         <SectionHeading
           className="mb-8 md:mb-12"
-          badge="One workspace, endless possibilities."
           title="Your AI co-pilot for 3D design"
           description="Everything you need to create, edit, and bring your ideas to life. Powered by AI. Built for creators, designers, engineers and makers."
         />

@@ -1,4 +1,3 @@
-import { LayoutGridIcon } from "lucide-react";
 
 import { FEATURE_ROW_ONE, FEATURE_ROW_TWO } from "../constants";
 import type { FeatureCardItem } from "../types";
@@ -12,8 +11,6 @@ export function FeatureMarqueeSection() {
     <section id="features" className="relative overflow-hidden bg-white py-16 md:py-20 lg:py-24">
       <MarketingContainer className="relative z-10 mb-8 text-center md:mb-12">
         <SectionHeading
-          badge="Comprehensive 3D suite"
-          badgeIcon={<LayoutGridIcon className="size-3.5" aria-hidden="true" />}
           title="All the artistic & technical tools you need in one place"
           description="Seamlessly transition between modeling, sculpting, and preparation for 3D printing without leaving the platform."
         />
