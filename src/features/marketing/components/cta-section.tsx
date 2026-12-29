@@ -25,10 +25,10 @@ export function CtaSection() {
               professional 3D models in minutes.
             </p>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button asChild size="lg" variant="secondary" className="w-full rounded-full border-transparent text-brand-800 sm:w-auto">
+              <Button asChild size="lg" variant="inverse" className="w-full rounded-full sm:w-auto">
                 <Link href={MARKETING_LINKS.editor}>Get started free</Link>
               </Button>
-              <Button asChild size="lg" variant="ghost" className="w-full rounded-full text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 hover:text-white sm:w-auto">
+              <Button asChild size="lg" variant="outline-inverse" className="w-full rounded-full sm:w-auto">
                 <Link href={MARKETING_LINKS.pricing}>See pricing</Link>
               </Button>
             </div>

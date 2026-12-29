@@ -5,10 +5,12 @@ import type { StorageOption } from "../types";
 
 interface StorageCardProps {
   option: StorageOption;
+  /** The recommended option gets the filled button; the others get outline. */
+  primary?: boolean;
 }
 
 /** Storage / product option card used on the brand band. */
-export function StorageCard({ option }: StorageCardProps) {
+export function StorageCard({ option, primary = false }: StorageCardProps) {
   const Icon = option.icon;
 
   return (
@@ -20,7 +22,7 @@ export function StorageCard({ option }: StorageCardProps) {
         <h3 className="mb-3 text-lg font-bold text-gray-900 md:text-xl">{option.title}</h3>
         <p className="mb-6 text-sm leading-relaxed text-gray-600 md:mb-8 md:text-base">{option.description}</p>
       </div>
-      <Button asChild className="w-full rounded-full">
+      <Button asChild variant={primary ? "default" : "outline"} className="w-full rounded-full">
         <Link href={option.href}>{option.cta}</Link>
       </Button>
     </article>

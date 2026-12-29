@@ -15,7 +15,7 @@ export function StorageSection() {
         />
         <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
           {STORAGE_OPTIONS.map((option) => (
-            <StorageCard key={option.id} option={option} />
+            <StorageCard key={option.id} option={option} primary={option.id === "web"} />
           ))}
         </div>
       </MarketingContainer>

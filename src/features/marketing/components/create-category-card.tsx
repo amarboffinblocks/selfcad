@@ -71,8 +71,7 @@ export function CreateCategoryCard({ category, selected, onSelect }: CreateCateg
       onFocus={startPreview}
       onBlur={stopPreview}
       className={cn(
-        "group relative block h-[200px] w-[160px] overflow-hidden rounded-2xl text-left transition duration-300 outline-none select-none sm:h-[232px] sm:w-[186px]",
-        !selected && "hover:-translate-y-1",
+        "group relative block h-[200px] w-[160px] overflow-hidden rounded-2xl text-left outline-none select-none sm:h-[232px] sm:w-[186px]",
       )}
     >
       <MarketingImage
@@ -165,7 +164,7 @@ export function CreateCategoryCard({ category, selected, onSelect }: CreateCateg
           {category.title}
         </p>
         {comingSoon ? (
-          <span className="mt-1.5 inline-flex h-5 items-center rounded-full border border-white/25 bg-white/15 px-2 text-[10px] font-semibold tracking-[0.06em] text-white uppercase backdrop-blur-sm">
+          <span className="mt-1.5 inline-flex h-5 items-center rounded-full bg-white/20 px-2 text-[10px] font-semibold tracking-[0.06em] text-white uppercase backdrop-blur-sm">
             Coming soon
           </span>
         ) : (

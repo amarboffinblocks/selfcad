@@ -51,7 +51,7 @@ export function HeroSection() {
               <ArrowRightIcon className="size-5" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="secondary" className="w-full rounded-full sm:w-auto">
+          <Button asChild size="lg" variant="outline" className="w-full rounded-full sm:w-auto">
             <Link href={MARKETING_LINKS.editor}>Launch Editor</Link>
           </Button>
         </div>

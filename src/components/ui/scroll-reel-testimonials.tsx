@@ -1,6 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 
 /* ----------------------------------------------------------------
  * ScrollReelTestimonials
@@ -378,14 +381,16 @@ export function ScrollReelTestimonials({
             className="relative w-full max-w-[390px] overflow-hidden"
             aria-live={autoPlaying ? "off" : "polite"}
           >
-            {/* Invisible in-flow copy sizes the stage to the current
-              * quote at any viewport width, so wrapped text never clips. */}
-            <div
-              aria-hidden="true"
-              className="invisible flex min-h-[140px] flex-col gap-[19px]"
-            >
-              <p className={QUOTE_CLASSES}>{current.quote}</p>
-              <p className={AUTHOR_CLASSES}>{current.author}</p>
+            {/* Invisible in-flow copies of every quote, stacked in one grid
+              * cell, size the stage to the longest one at any viewport width.
+              * The height stays fixed while browsing, so nothing below jumps. */}
+            <div aria-hidden="true" className="invisible grid min-h-[140px]">
+              {testimonials.map((item, i) => (
+                <div key={i} className="col-start-1 row-start-1 flex flex-col gap-[19px]">
+                  <p className={QUOTE_CLASSES}>{item.quote}</p>
+                  <p className={AUTHOR_CLASSES}>{item.author}</p>
+                </div>
+              ))}
             </div>
             <div
               key={displayIndex}
@@ -413,64 +418,41 @@ export function ScrollReelTestimonials({
         </div>
 
         {/* Controls */}
-        <div className="mt-6 flex items-center gap-1.5 md:mt-0">
-          <button
+        <div className="mt-7 flex items-center gap-1.5 md:mt-8">
+          <Button
             type="button"
+            variant="outline"
+            size="icon-sm"
             onClick={() => paginate(-1)}
             disabled={index === 0}
             aria-label="Previous testimonial"
-            className="grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-foreground/15 bg-transparent p-0 text-foreground transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:enabled:scale-[1.08] active:enabled:scale-[0.94] disabled:cursor-default disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="size-7 rounded-full [&_svg:not([class*='size-'])]:size-3.5"
           >
-            <svg
-              className="h-3 w-3 opacity-70"
-              viewBox="0 0 12 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M7.5 2.5 3.5 6l4 3.5" />
-            </svg>
-          </button>
-          <button
+            <ChevronLeftIcon aria-hidden="true" />
+          </Button>
+          <Button
             type="button"
+            variant="outline"
+            size="icon-sm"
             onClick={() => paginate(1)}
             disabled={index === count - 1}
             aria-label="Next testimonial"
-            className="grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-foreground/15 bg-transparent p-0 text-foreground transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:enabled:scale-[1.08] active:enabled:scale-[0.94] disabled:cursor-default disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="size-7 rounded-full [&_svg:not([class*='size-'])]:size-3.5"
           >
-            <svg
-              className="h-3 w-3 opacity-70"
-              viewBox="0 0 12 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m4.5 2.5 4 3.5-4 3.5" />
-            </svg>
-          </button>
+            <ChevronRightIcon aria-hidden="true" />
+          </Button>
           {canAutoPlay ? (
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="icon-sm"
               onClick={() => setUserPaused((p) => !p)}
               aria-label={userPaused ? "Play testimonials" : "Pause testimonials"}
               aria-pressed={userPaused}
-              className="ml-1.5 grid h-6 w-6 cursor-pointer place-items-center rounded-full border border-foreground/15 bg-transparent p-0 text-foreground transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.08] active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="size-7 rounded-full [&_svg:not([class*='size-'])]:size-3.5"
             >
-              {userPaused ? (
-                <svg className="h-3 w-3 opacity-70" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-                  <path d="M4 2.6v6.8a.5.5 0 0 0 .77.42l5.1-3.4a.5.5 0 0 0 0-.84l-5.1-3.4A.5.5 0 0 0 4 2.6z" />
-                </svg>
-              ) : (
-                <svg className="h-3 w-3 opacity-70" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-                  <rect x="3" y="2.5" width="2" height="7" rx="0.6" />
-                  <rect x="7" y="2.5" width="2" height="7" rx="0.6" />
-                </svg>
-              )}
-            </button>
+              {userPaused ? <PlayIcon aria-hidden="true" /> : <PauseIcon aria-hidden="true" />}
+            </Button>
           ) : null}
         </div>
       </div>

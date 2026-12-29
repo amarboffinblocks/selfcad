@@ -19,7 +19,7 @@ export function InsightsSection() {
             title="Our latest insights"
             description="Tips, stories and ideas from the world of 3D design and printing."
           />
-          <Button asChild className="w-fit shrink-0 rounded-full">
+          <Button asChild variant="outline" className="w-fit shrink-0 rounded-full">
             <Link href={MARKETING_LINKS.blog}>
               View all articles
               <ArrowRightIcon />

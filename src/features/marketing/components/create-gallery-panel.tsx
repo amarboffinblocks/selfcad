@@ -293,7 +293,7 @@ export function CreateGalleryPanel({
                   <ArrowRightIcon className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </Button>
-              <Button asChild variant="secondary" className="rounded-full border-transparent bg-white px-6 text-brand-800 hover:bg-white hover:text-brand-700">
+              <Button asChild variant="outline" className="rounded-full px-6">
                 <Link href={routes.dashboard}>Start free</Link>
               </Button>
             </div>

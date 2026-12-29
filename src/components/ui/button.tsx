@@ -9,7 +9,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        /** Primary action: one per view or card. */
         default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        /** Secondary action beside a primary one. */
+        outline:
+          "border border-brand-200 bg-transparent text-brand-800 hover:border-brand-300 hover:bg-brand-50",
+        /** Primary action on a dark or brand-coloured surface. */
+        inverse: "bg-white text-brand-800 hover:bg-brand-50",
+        /** Secondary action on a dark or brand-coloured surface. */
+        "outline-inverse": "border border-white/40 bg-transparent text-white hover:border-white/70 hover:bg-white/10",
         secondary:
           "border border-input bg-secondary text-secondary-foreground hover:border-brand-400 hover:bg-accent",
         soft: "bg-brand-100 text-brand-800 hover:bg-brand-200",

@@ -22,7 +22,7 @@ export function AudienceSplit({ block }: AudienceSplitProps) {
           <Button asChild className="rounded-full px-6">
             <Link href={block.primaryHref}>{block.primaryCta}</Link>
           </Button>
-          <Button asChild variant="secondary" className="rounded-full px-6">
+          <Button asChild variant="outline" className="rounded-full px-6">
             <Link href={block.secondaryHref}>{block.secondaryCta}</Link>
           </Button>
         </div>

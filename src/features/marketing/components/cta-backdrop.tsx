@@ -1,5 +1,5 @@
 /* Decorative CTA backdrop in SelfCAD's own visual language: the 3D editor's
- * floor grid in perspective and a solid shaded cube in the top-right corner.
+ * floor grid in perspective.
  * Pure SVG, computed once at module load. */
 
 type Pt = [number, number];
@@ -25,22 +25,6 @@ function floorGrid(width: number, height: number) {
 
 const FLOOR = floorGrid(1200, 220);
 
-/** Isometric cube faces as closed paths. */
-function solidCube(size: number) {
-  const k = size * 0.866;
-  const pts = (list: Pt[]) => `M${list.map(([x, y]) => `${f(x)} ${f(y)}`).join("L")}Z`;
-  const top: Pt = [0, -size];
-  const ur: Pt = [k, -size / 2];
-  const lr: Pt = [k, size / 2];
-  const bottom: Pt = [0, size];
-  const ll: Pt = [-k, size / 2];
-  const ul: Pt = [-k, -size / 2];
-  const c: Pt = [0, 0];
-  return { top: pts([top, ur, c, ul]), left: pts([ul, c, bottom, ll]), right: pts([c, ur, lr, bottom]) };
-}
-
-const CUBE = solidCube(80);
-
 export function CtaBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -53,16 +37,6 @@ export function CtaBackdrop() {
         <path d={FLOOR} fill="none" stroke="white" strokeOpacity="0.16" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       </svg>
 
-      {/* Solid shaded cube in the top-right corner, echoing the SelfCAD cube logo.
-          Faces are flat brand blues lit from the top left; no outlines. */}
-      <svg
-        viewBox="-100 -100 200 200"
-        className="absolute -top-8 -right-8 size-[120px] rotate-[14deg] opacity-70 sm:-top-10 sm:-right-10 sm:size-[160px] sm:opacity-100 md:size-[200px]"
-      >
-        <path d={CUBE.top} fill="rgb(143 208 236)" stroke="rgb(143 208 236)" strokeWidth="0.6" strokeLinejoin="round" />
-        <path d={CUBE.left} fill="rgb(74 160 214)" stroke="rgb(74 160 214)" strokeWidth="0.6" strokeLinejoin="round" />
-        <path d={CUBE.right} fill="rgb(20 101 154)" stroke="rgb(20 101 154)" strokeWidth="0.6" strokeLinejoin="round" />
-      </svg>
     </div>
   );
 }
