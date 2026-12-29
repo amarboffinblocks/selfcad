@@ -34,16 +34,10 @@ import type {
   DisplayMode,
   RibbonGroup,
   SelectionMode,
+  GeneratorOption,
   SelectionTool,
-  TopMenu,
+  ShapeOption,
 } from "./types";
-
-export const TOP_MENUS: TopMenu[] = [
-  { id: "file", label: "File" },
-  { id: "edit", label: "Edit" },
-  { id: "view", label: "View" },
-  { id: "settings", label: "Settings" },
-];
 
 export const RIBBON_GROUPS: RibbonGroup[] = [
   [
@@ -70,14 +64,23 @@ export const RIBBON_GROUPS: RibbonGroup[] = [
   ],
   [
     { id: "tutorials", label: "Tutorials", icon: GraduationCap, hasMenu: true },
-    { id: "post-modeling", label: "Post Modeling", icon: Printer, hasMenu: true },
+    {
+      id: "post-modeling",
+      label: "Post Modeling",
+      icon: Printer,
+      hasMenu: true,
+    },
   ],
 ];
 
 /** Tools that stay "pressed" while active (transform tools). */
 export const TOGGLE_TOOLS = new Set(["move", "rotate", "scale"]);
 
-export const SELECTION_MODES: { id: SelectionMode; label: string; icon: typeof Square }[] = [
+export const SELECTION_MODES: {
+  id: SelectionMode;
+  label: string;
+  icon: typeof Square;
+}[] = [
   { id: "face", label: "Face", icon: Square },
   { id: "edge", label: "Edge", icon: Spline },
   { id: "vertex", label: "Vertex", icon: Circle },
@@ -121,3 +124,53 @@ export const EDITOR_LAYOUT = {
   ribbonHeight: 76,
   panelWidth: 300,
 } as const;
+
+/** Shapes in the ribbon's 3D Shapes menu: the everyday ones first, then the rest. */
+export const SHAPE_OPTIONS: ShapeOption[] = [
+  { id: "cube", label: "Cube", key: "C", group: "basic" },
+  { id: "sphere", label: "Sphere", key: "S", group: "basic" },
+  { id: "cylinder", label: "Cylinder", key: "Y", group: "basic" },
+  { id: "cone", label: "Cone", key: "N", group: "basic" },
+  { id: "plane", label: "Plane", key: "A", group: "basic" },
+  { id: "torus", label: "Torus", key: "T", group: "basic" },
+  { id: "capsule", label: "Capsule", key: "E", group: "more" },
+  { id: "icosahedron", label: "Icosahedron", key: "I", group: "more" },
+  { id: "octahedron", label: "Octahedron", key: "O", group: "more" },
+  { id: "torus-knot", label: "Torus Knot", key: "K", group: "more" },
+  { id: "star", label: "Star", key: "R", group: "more" },
+  { id: "l-shape", label: "L-Shape", key: "L", group: "more" },
+];
+
+/** Parametric generators in the ribbon's Generators menu. */
+export const GENERATOR_OPTIONS: GeneratorOption[] = [
+  {
+    id: "shape",
+    label: "Shape",
+    key: "S",
+  },
+  {
+    id: "superelliptic-tube",
+    label: "Superelliptic tube",
+    key: "U",
+  },
+  {
+    id: "screw-nut",
+    label: "Screw & nut",
+    key: "C",
+  },
+  {
+    id: "spiral",
+    label: "Spiral",
+    key: "P",
+  },
+  {
+    id: "gear",
+    label: "Gear",
+    key: "R",
+  },
+  {
+    id: "text",
+    label: "Text",
+    key: "T",
+  },
+];

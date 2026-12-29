@@ -205,6 +205,8 @@ __turbopack_context__.s([
     ()=>DISPLAY_MODES,
     "EDITOR_LAYOUT",
     ()=>EDITOR_LAYOUT,
+    "GENERATOR_OPTIONS",
+    ()=>GENERATOR_OPTIONS,
     "OBJECT_SORT_OPTIONS",
     ()=>OBJECT_SORT_OPTIONS,
     "RIBBON_GROUPS",
@@ -213,10 +215,10 @@ __turbopack_context__.s([
     ()=>SELECTION_MODES,
     "SELECTION_TOOLS",
     ()=>SELECTION_TOOLS,
+    "SHAPE_OPTIONS",
+    ()=>SHAPE_OPTIONS,
     "TOGGLE_TOOLS",
-    ()=>TOGGLE_TOOLS,
-    "TOP_MENUS",
-    ()=>TOP_MENUS
+    ()=>TOGGLE_TOOLS
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$box$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Box$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/box.mjs [app-rsc] (ecmascript) <export default as Box>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$brush$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Brush$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/brush.mjs [app-rsc] (ecmascript) <export default as Brush>");
@@ -246,24 +248,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wand$2d$sparkles$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__WandSparkles$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs [app-rsc] (ecmascript) <export default as WandSparkles>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wrench$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Wrench$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/wrench.mjs [app-rsc] (ecmascript) <export default as Wrench>");
 ;
-const TOP_MENUS = [
-    {
-        id: "file",
-        label: "File"
-    },
-    {
-        id: "edit",
-        label: "Edit"
-    },
-    {
-        id: "view",
-        label: "View"
-    },
-    {
-        id: "settings",
-        label: "Settings"
-    }
-];
 const RIBBON_GROUPS = [
     [
         {
@@ -493,6 +477,112 @@ const EDITOR_LAYOUT = {
     ribbonHeight: 76,
     panelWidth: 300
 };
+const SHAPE_OPTIONS = [
+    {
+        id: "cube",
+        label: "Cube",
+        key: "C",
+        group: "basic"
+    },
+    {
+        id: "sphere",
+        label: "Sphere",
+        key: "S",
+        group: "basic"
+    },
+    {
+        id: "cylinder",
+        label: "Cylinder",
+        key: "Y",
+        group: "basic"
+    },
+    {
+        id: "cone",
+        label: "Cone",
+        key: "N",
+        group: "basic"
+    },
+    {
+        id: "plane",
+        label: "Plane",
+        key: "A",
+        group: "basic"
+    },
+    {
+        id: "torus",
+        label: "Torus",
+        key: "T",
+        group: "basic"
+    },
+    {
+        id: "capsule",
+        label: "Capsule",
+        key: "E",
+        group: "more"
+    },
+    {
+        id: "icosahedron",
+        label: "Icosahedron",
+        key: "I",
+        group: "more"
+    },
+    {
+        id: "octahedron",
+        label: "Octahedron",
+        key: "O",
+        group: "more"
+    },
+    {
+        id: "torus-knot",
+        label: "Torus Knot",
+        key: "K",
+        group: "more"
+    },
+    {
+        id: "star",
+        label: "Star",
+        key: "R",
+        group: "more"
+    },
+    {
+        id: "l-shape",
+        label: "L-Shape",
+        key: "L",
+        group: "more"
+    }
+];
+const GENERATOR_OPTIONS = [
+    {
+        id: "shape",
+        label: "Shape",
+        key: "S"
+    },
+    {
+        id: "superelliptic-tube",
+        label: "Superelliptic tube",
+        key: "U"
+    },
+    {
+        id: "screw-nut",
+        label: "Screw & nut",
+        key: "C"
+    },
+    {
+        id: "spiral",
+        label: "Spiral",
+        key: "P"
+    },
+    {
+        id: "gear",
+        label: "Gear",
+        key: "R"
+    },
+    {
+        id: "text",
+        label: "Text",
+        key: "T"
+    }
+];
 }),"[project]/src/features/editor/index.ts [app-rsc] (ecmascript) <locals>",((__turbopack_context__) => {
 
 
@@ -527,6 +617,8 @@ const useEditorStore = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_
         saveStatus: "saved",
         credits: 0,
         objectCount: 0,
+        autoSave: true,
+        autoSaveMinutes: 1,
         toggleTool: (toolId)=>set((state)=>({
                     activeTool: state.activeTool === toolId ? null : toolId
                 })),
@@ -552,6 +644,12 @@ const useEditorStore = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_
                     y
                 },
                 animateCamera: false
+            }),
+        setAutoSave: (autoSave)=>set({
+                autoSave
+            }),
+        setAutoSaveMinutes: (autoSaveMinutes)=>set({
+                autoSaveMinutes
             })
     }));
 })]})(),"[externals]/next/dist/server/app-render/module-loading/track-module-loading.external.js [external] (next/dist/server/app-render/module-loading/track-module-loading.external.js, cjs)",((__turbopack_context__, module, exports) => {

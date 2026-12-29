@@ -22,6 +22,9 @@ interface EditorState {
   saveStatus: SaveStatus;
   credits: number;
   objectCount: number;
+  /** Save the project on its own every `autoSaveMinutes`. */
+  autoSave: boolean;
+  autoSaveMinutes: number;
 }
 
 interface EditorActions {
@@ -32,6 +35,8 @@ interface EditorActions {
   setPanelOpen: (open: boolean) => void;
   goToView: (view: CameraView) => void;
   rotateCamera: (rotation: CubeRotation) => void;
+  setAutoSave: (on: boolean) => void;
+  setAutoSaveMinutes: (minutes: number) => void;
 }
 
 /**
@@ -49,6 +54,8 @@ export const useEditorStore = create<EditorState & EditorActions>()((set) => ({
   saveStatus: "saved",
   credits: 0,
   objectCount: 0,
+  autoSave: true,
+  autoSaveMinutes: 1,
 
   toggleTool: (toolId) =>
     set((state) => ({ activeTool: state.activeTool === toolId ? null : toolId })),
@@ -59,4 +66,6 @@ export const useEditorStore = create<EditorState & EditorActions>()((set) => ({
   goToView: (view) => set({ camera: CAMERA_VIEWS[view], animateCamera: true }),
   rotateCamera: ({ x, y }) =>
     set({ camera: { x: Math.max(-90, Math.min(90, x)), y }, animateCamera: false }),
+  setAutoSave: (autoSave) => set({ autoSave }),
+  setAutoSaveMinutes: (autoSaveMinutes) => set({ autoSaveMinutes }),
 }));
