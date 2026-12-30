@@ -66,9 +66,20 @@ export interface AudienceBlock {
   reverse?: boolean;
 }
 
+/** Blog categories, matching the ones set up in the blog admin. */
+export type BlogCategory =
+  | "Webinars"
+  | "SelfCAD"
+  | "News"
+  | "Discover SelfCAD"
+  | "Knowledge base"
+  | "Inspiration"
+  | "General"
+  | "Testing";
+
 export interface InsightArticle {
   id: string;
-  category: string;
+  category: BlogCategory;
   date: string;
   readTime: string;
   title: string;

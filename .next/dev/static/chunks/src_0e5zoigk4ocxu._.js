@@ -3644,6 +3644,8 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 __turbopack_context__.s([
     "AUDIENCE_BLOCKS",
     ()=>AUDIENCE_BLOCKS,
+    "BLOG_CATEGORIES",
+    ()=>BLOG_CATEGORIES,
     "COPILOT_CARDS",
     ()=>COPILOT_CARDS,
     "FAQ_ITEMS",
@@ -3889,10 +3891,20 @@ const AUDIENCE_BLOCKS = [
         reverse: true
     }
 ];
+const BLOG_CATEGORIES = [
+    "Webinars",
+    "SelfCAD",
+    "News",
+    "Discover SelfCAD",
+    "Knowledge base",
+    "Inspiration",
+    "General",
+    "Testing"
+];
 const INSIGHTS = [
     {
         id: "design-tech",
-        category: "Technology",
+        category: "Knowledge base",
         date: "March 20, 2024",
         readTime: "9 min read",
         title: "The Intersection of Design and Technology",
@@ -3902,7 +3914,7 @@ const INSIGHTS = [
     },
     {
         id: "designers",
-        category: "Designers",
+        category: "Inspiration",
         date: "March 20, 2024",
         readTime: "9 min read",
         title: "10 Inspiring Designers Who Changed the Game",
@@ -3912,7 +3924,7 @@ const INSIGHTS = [
     },
     {
         id: "teams",
-        category: "Teamwork",
+        category: "General",
         date: "March 20, 2024",
         readTime: "9 min read",
         title: "Nurturing Creativity in Teams: Strategies for Unleashing Innovation",

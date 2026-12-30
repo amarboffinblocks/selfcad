@@ -4,7 +4,7 @@ import { MarketingContainer } from "./marketing-container";
 import { SectionHeading } from "./section-heading";
 import { StorageCard } from "./storage-card";
 
-/** Web / PC / Hybrid storage options. */
+/** Web and PC storage options. */
 export function StorageSection() {
   return (
     <BrandBand id="pricing" className="py-16 md:py-20">
@@ -13,9 +13,13 @@ export function StorageSection() {
           className="mb-8 md:mb-12"
           title="Flexible Storage Options"
         />
-        <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:gap-6">
           {STORAGE_OPTIONS.map((option) => (
-            <StorageCard key={option.id} option={option} primary={option.id === "web"} />
+            <StorageCard
+              key={option.id}
+              option={option}
+              primary={option.id === "web"}
+            />
           ))}
         </div>
       </MarketingContainer>

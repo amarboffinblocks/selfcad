@@ -358,7 +358,7 @@ function CopilotSection() {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$features$2f$marketing$2f$components$2f$section$2d$heading$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["SectionHeading"], {
                     className: "mb-8 md:mb-12",
-                    title: "Your AI co-pilot for 3D design",
+                    title: "Your creative AI assistant for 3D design",
                     description: "Everything you need to create, edit, and bring your ideas to life. Powered by AI. Built for creators, designers, engineers and makers."
                 }, void 0, false, {
                     fileName: "[project]/src/features/marketing/components/copilot-section.tsx",
@@ -2520,6 +2520,8 @@ function TestimonialsSection() {
 __turbopack_context__.s([
     "AUDIENCE_BLOCKS",
     ()=>AUDIENCE_BLOCKS,
+    "BLOG_CATEGORIES",
+    ()=>BLOG_CATEGORIES,
     "COPILOT_CARDS",
     ()=>COPILOT_CARDS,
     "FAQ_ITEMS",
@@ -2765,10 +2767,20 @@ const AUDIENCE_BLOCKS = [
         reverse: true
     }
 ];
+const BLOG_CATEGORIES = [
+    "Webinars",
+    "SelfCAD",
+    "News",
+    "Discover SelfCAD",
+    "Knowledge base",
+    "Inspiration",
+    "General",
+    "Testing"
+];
 const INSIGHTS = [
     {
         id: "design-tech",
-        category: "Technology",
+        category: "Knowledge base",
         date: "March 20, 2024",
         readTime: "9 min read",
         title: "The Intersection of Design and Technology",
@@ -2778,7 +2790,7 @@ const INSIGHTS = [
     },
     {
         id: "designers",
-        category: "Designers",
+        category: "Inspiration",
         date: "March 20, 2024",
         readTime: "9 min read",
         title: "10 Inspiring Designers Who Changed the Game",
@@ -2788,7 +2800,7 @@ const INSIGHTS = [
     },
     {
         id: "teams",
-        category: "Teamwork",
+        category: "General",
         date: "March 20, 2024",
         readTime: "9 min read",
         title: "Nurturing Creativity in Teams: Strategies for Unleashing Innovation",

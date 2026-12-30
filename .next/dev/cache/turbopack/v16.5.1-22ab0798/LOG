@@ -551,3 +551,34 @@ FAM | META SEQ | SST SEQ         | RANGE
     |          | 00000247 00000249 00000250 00000255 00000257 00000263 00000265 00000271 00000273 SST DELETED
     |          | 00000253 00000262 00000269 00000278 META DELETED
     |          | 00000248 00000260 00000268 00000276 META DELETED
+Time 2026-12-30T05:35:26.634879Z
+Commit 00000292 1357 keys in 33ms 816µs
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000289 | 00000288 SST    |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb (0 MiB, fresh, 3062 bytes, 2 entries, 0 tombstones)
+  3 | 00000290 | 00000285 SST    |                                                                        O                             | b5c6654dfdc89b68-b5c6654dfdc89b68 (0 MiB, fresh, 45 bytes, 1 entries, 0 tombstones)
+  2 | 00000291 | 00000286 SST    | [================================================================================================]   | 013b7273d31f139d-fa0336ee5132968b (0 MiB, fresh, 242026 bytes, 68 entries, 0 tombstones)
+  1 | 00000292 | 00000287 SST    | [==================================================================================================] | 0049c5f1f5e237e1-ffa66562c90d408a (1 MiB, fresh, 1075740 bytes, 1286 entries, 0 tombstones)
+Time 2026-12-30T05:49:00.855789Z
+Commit 00000300 17750 keys in 23ms 283µs
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000297 | 00000296 SST    |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb (0 MiB, fresh, 3172 bytes, 2 entries, 0 tombstones)
+  3 | 00000298 | 00000293 SST    | [==================================================================================================] | 0036f01456ca18bd-ff7b27a1e3338466 (0 MiB, fresh, 22062 bytes, 1690 entries, 516 tombstones)
+  2 | 00000299 | 00000294 SST    | [==================================================================================================] | 00013daa2e97875e-ffdc398e69bdfb7b (4 MiB, fresh, 4492364 bytes, 4946 entries, 516 tombstones)
+  1 | 00000300 | 00000295 SST    | [==================================================================================================] | 00013daa2e97875e-ffe9da296e0d3391 (2 MiB, fresh, 2368282 bytes, 11112 entries, 516 tombstones)
+  0 | 00000302 | Compaction:
+  0 | 00000302 | MERGE (2 keys):
+  0 | 00000302 | 00000236 INPUT  |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb
+  0 | 00000302 | 00000242 INPUT  |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb
+  0 | 00000302 | 00000258 INPUT  |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb
+  0 | 00000302 | 00000266 INPUT  |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb
+  0 | 00000302 | 00000274 INPUT  |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb
+  0 | 00000302 | 00000288 INPUT  |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb
+  0 | 00000302 | 00000296 INPUT  |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb
+  0 | 00000302 | 00000301 OUTPUT |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb (compacted)
+Time 2026-12-30T05:49:00.888108Z
+Commit 00000303 2 keys in 17ms 989µs
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000302 | 00000301 SST    |                                                                             [==========]             | c44bdff4074eecdb-e12ef9d2eb86ceeb (0 MiB, compacted, 3172 bytes, 2 entries, 0 tombstones)
+  0 | 00000302 | 00000236 00000242 00000258 00000266 00000274 00000288 00000296 OBSOLETE SST
+    |          | 00000236 00000242 00000258 00000266 00000274 00000288 00000296 SST DELETED
+    |          | 00000237 00000243 00000259 00000267 00000275 00000289 00000297 META DELETED

@@ -1,5 +1,3 @@
 {
-  "/(app)/dashboard/page": "app/(app)/dashboard/page.js",
-  "/(app)/editor/[projectId]/page": "app/(app)/editor/[projectId]/page.js",
   "/(marketing)/page": "app/(marketing)/page.js"
 }

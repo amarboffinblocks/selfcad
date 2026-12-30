@@ -1,7 +1,4 @@
-import { Button } from "@/components/ui/button";
-import { Link } from "@/lib/navigation";
-
-import { MARKETING_LINKS } from "../constants";
+import { CtaActions } from "./cta-actions";
 import { CtaBackdrop } from "./cta-backdrop";
 import { MarketingContainer } from "./marketing-container";
 
@@ -18,20 +15,12 @@ export function CtaSection() {
           <CtaBackdrop />
           <div className="relative z-10 mx-auto max-w-2xl">
             <h2 className="mb-4 text-[1.75rem] leading-tight font-extrabold tracking-tight text-balance text-white sm:mb-5 sm:text-[2rem] md:text-4xl">
-              Ready to start your journey?
+              Ready to start designing?
             </h2>
             <p className="mx-auto mb-7 max-w-xl text-[15px] leading-relaxed text-white/95 sm:mb-9 sm:text-lg">
-              Take charge of your 3D design workflow today. Join SelfCAD and begin creating
-              professional 3D models in minutes.
+              Join SelfCAD and begin creating professional 3D models in minutes.
             </p>
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button asChild size="lg" variant="inverse" className="w-full rounded-full sm:w-auto">
-                <Link href={MARKETING_LINKS.editor}>Get started free</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline-inverse" className="w-full rounded-full sm:w-auto">
-                <Link href={MARKETING_LINKS.pricing}>See pricing</Link>
-              </Button>
-            </div>
+            <CtaActions />
           </div>
         </div>
       </MarketingContainer>

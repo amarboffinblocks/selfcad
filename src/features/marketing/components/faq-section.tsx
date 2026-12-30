@@ -14,23 +14,23 @@ export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
 
   return (
-    <section id="faq" className="relative overflow-hidden bg-white py-16 md:py-20 lg:py-24">
+    <section
+      id="faq"
+      className="relative overflow-hidden bg-white py-16 md:py-20 lg:py-24"
+    >
       <MarketingContainer className="relative z-10">
         <SectionHeading
           className="mb-8 md:mb-12"
           title="Frequently asked questions"
-          description="Here are answers to the most commonly asked questions about SelfCAD, browser performance, 3D printing, and file formats."
+          description="Answers to the most common questions about SelfCAD AI, file formats and 3D printing."
         />
 
         <div className="mx-auto max-w-4xl space-y-3">
           {FAQ_ITEMS.map((item) => {
             const open = openId === item.id;
             return (
-              <div
-                key={item.id}
-                className="rounded-2xl bg-[#f5f9fc]"
-              >
-                <h3 className="text-base leading-snug font-bold tracking-tight text-gray-900 md:text-lg">
+              <div key={item.id} className="rounded-2xl bg-[#f5f9fc]">
+                <h3 className="text-[15px] leading-snug font-semibold text-gray-800 md:text-[17px]">
                   <button
                     type="button"
                     id={`faq-q-${item.id}`}
@@ -43,9 +43,9 @@ export function FaqSection() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "flex size-8 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-300",
+                        "flex size-7 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-300",
                         open
-                          ? "rotate-45 bg-brand-600 text-white"
+                          ? "rotate-45 bg-brand-100 text-brand-700"
                           : "bg-white text-brand-700",
                       )}
                     >
@@ -60,11 +60,13 @@ export function FaqSection() {
                   aria-labelledby={`faq-q-${item.id}`}
                   className={cn(
                     "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
-                    open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                    open
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0",
                   )}
                 >
                   <div className="overflow-hidden" inert={!open}>
-                    <p className="px-4 pb-4 text-sm leading-relaxed text-gray-600 sm:px-6 sm:pb-6 md:text-base">
+                    <p className="max-w-3xl px-4 pb-4 text-sm leading-relaxed text-gray-600 sm:px-6 sm:pb-6 md:text-[15px]">
                       {item.answer}
                     </p>
                   </div>

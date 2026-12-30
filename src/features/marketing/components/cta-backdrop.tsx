@@ -27,16 +27,25 @@ const FLOOR = floorGrid(1200, 220);
 
 export function CtaBackdrop() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
       {/* Floor grid, fading toward the horizon */}
       <svg
         viewBox="0 0 1200 220"
         preserveAspectRatio="none"
         className="absolute inset-x-0 bottom-0 h-[55%] w-full [mask-image:linear-gradient(to_top,#000_10%,transparent_95%)]"
       >
-        <path d={FLOOR} fill="none" stroke="white" strokeOpacity="0.16" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <path
+          d={FLOOR}
+          fill="none"
+          stroke="white"
+          strokeOpacity="0.16"
+          strokeWidth="1"
+          vectorEffect="non-scaling-stroke"
+        />
       </svg>
-
     </div>
   );
 }
