@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { cloneElement, type ReactElement, type ReactNode } from "react";
 import {
   ArrowRightIcon,
+  ArrowUpIcon,
   BoxIcon,
   CheckCircle2Icon,
-  PrinterIcon,
+  LockIcon,
   SparklesIcon,
 } from "lucide-react";
 
@@ -14,7 +15,11 @@ import { MARKETING_LINKS } from "../constants";
 import { MarketingContainer } from "./marketing-container";
 import { MarketingImage } from "./marketing-image";
 
-const checklist = ["Model generated", "Geometry optimized", "Ready for 3D printing"];
+const checklist = [
+  "Model generated",
+  "Geometry optimized",
+  "Ready for 3D printing",
+];
 
 /** Landing hero: headline, CTAs, workspace preview and floating capability cards. */
 export function HeroSection() {
@@ -30,7 +35,6 @@ export function HeroSection() {
       />
 
       <MarketingContainer className="relative z-10 text-center">
-
         <h1 className="mx-auto max-w-4xl text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-balance text-gray-900 sm:text-5xl md:text-6xl xl:text-[64px]">
           From idea to 3D.
           <br />
@@ -40,8 +44,9 @@ export function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-4 mb-7 max-w-2xl text-base leading-relaxed text-pretty text-gray-600 sm:mt-5 sm:mb-8 sm:text-lg">
-          Turn your ideas into editable 3D models with AI text to 3D. Design, edit and refine with
-          powerful modeling tools, and get your creations ready for 3D printing, all in one workspace.
+          Turn your ideas into editable 3D models with AI text to 3D. Design,
+          edit and refine with powerful modeling tools, and get your creations
+          ready for 3D printing, all in one workspace.
         </p>
 
         <div className="mb-10 flex flex-col items-center justify-center gap-2.5 sm:mb-14 sm:flex-row sm:gap-4">
@@ -51,83 +56,96 @@ export function HeroSection() {
               <ArrowRightIcon className="size-5" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="w-full rounded-full sm:w-auto">
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="w-full rounded-full sm:w-auto"
+          >
             <Link href={MARKETING_LINKS.editor}>Launch Editor</Link>
           </Button>
         </div>
 
-        <div className="relative mx-auto mt-2 max-w-5xl px-0 sm:px-6 xl:px-10">
+        <div className="relative mx-auto mt-2 flex max-w-5xl flex-col px-0 sm:px-6 md:block xl:px-10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-12 inset-y-6 rounded-full bg-gradient-to-tr from-brand-500/20 via-brand-400/15 to-transparent blur-[80px]"
           />
 
-          <FloatingCard className="-top-10 -left-4 hidden max-w-xs xl:flex">
-            <IconChip>
-              <SparklesIcon className="size-5" />
-            </IconChip>
-            <div>
-              <p className="text-sm font-bold text-gray-900">Create from Text</p>
-              <p className="mt-0.5 text-xs text-gray-500 italic">“Create a modern lamp with a curved base”</p>
-            </div>
-          </FloatingCard>
-
-          <FloatingCard className="-top-8 -right-4 hidden items-center xl:flex">
-            <IconChip>
-              <SparklesIcon className="size-5" />
-            </IconChip>
-            <div>
-              <p className="text-sm font-bold text-gray-900">AI is working...</p>
-              <p className="text-xs text-gray-500">Turning your idea into 3D</p>
-            </div>
-          </FloatingCard>
-
-          <FloatingCard className="top-24 -left-8 hidden min-w-[210px] flex-col gap-2.5 xl:flex">
-            {checklist.map((item) => (
-              <div key={item} className="flex items-center gap-2.5 text-xs font-semibold text-gray-800">
-                <CheckCircle2Icon className="size-4 text-brand-700" aria-hidden="true" />
-                {item}
-              </div>
-            ))}
-          </FloatingCard>
-
-          <FloatingCard className="bottom-24 -left-6 hidden max-w-xs xl:flex">
-            <IconChip>
-              <BoxIcon className="size-5" />
-            </IconChip>
-            <div>
-              <p className="text-sm font-bold text-gray-900">Edit with AI</p>
-              <p className="mt-0.5 text-xs text-gray-500">Modify, resize, and refine using simple commands.</p>
-            </div>
-          </FloatingCard>
-
-          <FloatingCard className="top-40 -right-16 hidden max-w-xs items-center xl:flex">
-            <IconChip>
-              <PrinterIcon className="size-5" />
-            </IconChip>
-            <div>
-              <p className="text-sm font-bold text-gray-900">3D Print Ready</p>
-              <p className="mt-0.5 text-xs leading-snug text-gray-500">
-                Check, fix & optimize for instant 3D printing.
-              </p>
-            </div>
-          </FloatingCard>
-
-          <div className="absolute -right-10 -bottom-6 z-30 hidden rounded-2xl border-2 border-brand-200 bg-white p-3 shadow-lg xl:block">
-            <div className="mb-2.5 h-24 w-36 overflow-hidden rounded-xl bg-brand-900">
-              <MarketingImage src="/marketing/hero-preview.png" alt="AI Generated 3D Architectural Model" />
-            </div>
-            <p className="flex items-center justify-center gap-1.5 text-xs font-bold text-brand-700">
-              <SparklesIcon className="size-3.5" aria-hidden="true" />
-              AI Generated
+          {/* The story around the preview: type a prompt, get a model, keep editing. */}
+          <OverlayCard
+            className="order-2 mx-3 -mt-8 sm:mx-8 md:top-12 md:left-10 md:mx-0 md:mt-0 md:w-[248px] xl:top-14 xl:-left-12"
+            icon={<SparklesIcon />}
+            label="Create from Text"
+          >
+            <p className="flex-1 text-[13px] leading-snug text-balance text-gray-800">
+              Create a modern lamp with a curved base
             </p>
+            <span
+              aria-hidden="true"
+              className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white"
+            >
+              <ArrowUpIcon className="size-3.5" strokeWidth={2.25} />
+            </span>
+          </OverlayCard>
+
+          <OverlayCard
+            className="order-3 mx-3 mt-3 sm:mx-8 md:right-10 md:bottom-16 md:mx-0 md:mt-0 md:w-[232px] xl:-right-12 xl:bottom-20"
+            icon={<BoxIcon />}
+            label="Edit with AI"
+          >
+            <p className="text-[13px] leading-snug text-gray-600">
+              Modify, resize, and refine using simple commands.
+            </p>
+          </OverlayCard>
+
+          {/* Result strip on the bottom edge of the preview. */}
+          <div className="relative z-30 order-4 mx-3 mt-3 flex flex-col items-start gap-2.5 md:flex-row md:items-center md:justify-center rounded-[16px] bg-white px-4 py-3 shadow-[0_1px_2px_rgb(13_60_97/0.06),0_12px_32px_-12px_rgb(13_60_97/0.28)] sm:mx-8 md:absolute md:-bottom-5 md:left-1/2 md:mx-0 md:mt-0 md:gap-1 md:rounded-full md:p-1.5 md:pr-4 md:-translate-x-1/2">
+            <span
+              aria-hidden="true"
+              className="mr-2 hidden size-7 items-center justify-center rounded-full bg-brand-50 text-brand-600 md:flex"
+            >
+              <SparklesIcon className="size-3.5" />
+            </span>
+            {checklist.map((item, index) => (
+              <span
+                key={item}
+                className="flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap text-gray-800"
+              >
+                {index > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="mx-2 hidden h-3.5 w-px bg-gray-200 md:block"
+                  />
+                )}
+                <CheckCircle2Icon
+                  className="size-4 shrink-0 text-brand-600"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                {item}
+              </span>
+            ))}
           </div>
 
-          <div className="relative z-20 overflow-hidden rounded-[20px] bg-white p-1.5 shadow-[0_1px_2px_rgb(13_60_97/0.06),0_25px_70px_-15px_rgb(23_119_173/0.22)] sm:rounded-3xl sm:p-4 lg:p-5">
+          {/* Product shot framed as a browser window. */}
+          <div className="relative z-20 order-1 overflow-hidden rounded-[14px] bg-white shadow-[0_1px_2px_rgb(13_60_97/0.06),0_30px_80px_-20px_rgb(23_119_173/0.30)] sm:rounded-[18px]">
+            <div className="flex h-8 items-center gap-3 bg-[#eef4f8] px-3.5 sm:h-10 sm:px-4">
+              <div aria-hidden="true" className="flex w-12 gap-1.5">
+                <span className="size-2.5 rounded-full bg-[#ff6159]/80" />
+                <span className="size-2.5 rounded-full bg-[#ffbd2e]/80" />
+                <span className="size-2.5 rounded-full bg-[#28c941]/80" />
+              </div>
+              <div className="mx-auto flex h-5 w-full max-w-[280px] items-center justify-center gap-1.5 rounded-full bg-white text-[11px] text-gray-400 sm:h-6 sm:text-xs">
+                <LockIcon className="size-3" aria-hidden="true" />
+                selfcad.com
+              </div>
+              <div aria-hidden="true" className="w-12" />
+            </div>
             <MarketingImage
               src="/marketing/hero-workspace.png"
               alt="SelfCAD AI 3D Design Workspace"
-              className="h-auto w-full rounded-[14px] object-cover sm:rounded-2xl"
+              className="block h-auto w-full"
             />
           </div>
         </div>
@@ -136,26 +154,36 @@ export function HeroSection() {
   );
 }
 
-function FloatingCard({
+/**
+ * Overlay card on the hero preview: a small labelled header and a soft tray
+ * below it, so the prompt and the edit read as two parts of the same AI input.
+ * On phones the cards stack under the preview; from md up they float on it.
+ */
+function OverlayCard({
+  icon,
+  label,
   children,
   className,
 }: {
+  icon: ReactElement<{ className?: string; strokeWidth?: number }>;
+  label: string;
   children: ReactNode;
   className?: string;
 }) {
   return (
     <div
-      className={`absolute z-30 items-start gap-3 rounded-2xl border border-border bg-white/95 p-4 text-left shadow-lg backdrop-blur-md ${className ?? ""}`}
+      className={`relative z-30 flex flex-col gap-2 rounded-[16px] bg-white p-2.5 text-left shadow-[0_1px_2px_rgb(13_60_97/0.06),0_12px_32px_-12px_rgb(13_60_97/0.28)] md:absolute ${className ?? ""}`}
     >
-      {children}
+      <p className="flex items-center gap-1.5 px-1 text-xs font-semibold text-gray-500">
+        {cloneElement(icon, {
+          className: "size-3.5 text-brand-600",
+          strokeWidth: 2,
+        })}
+        {label}
+      </p>
+      <div className="flex items-center gap-3 rounded-[11px] bg-brand-50/80 py-2 pr-2 pl-3">
+        {children}
+      </div>
     </div>
-  );
-}
-
-function IconChip({ children }: { children: ReactNode }) {
-  return (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-brand-700">
-      {children}
-    </span>
   );
 }

@@ -12,17 +12,9 @@ import { cn } from "@/lib/utils";
 import { MARKETING_LINKS, NAV_LINKS } from "../constants";
 import { MarketingContainer } from "./marketing-container";
 
-/** Sticky marketing nav. Transparent over the hero, frosted white after scroll. */
+/** Marketing nav. Sits over the top of the hero and scrolls away with the page. */
 export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Close the mobile menu with Escape.
   useEffect(() => {
@@ -37,8 +29,8 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed top-0 z-50 w-full transition-[background-color,box-shadow] duration-300",
-        scrolled || open
+        "absolute top-0 z-50 w-full transition-[background-color,box-shadow] duration-300",
+        open
           ? "bg-white/80 shadow-[0_1px_0_rgb(13_60_97/0.06),0_8px_24px_-16px_rgb(13_60_97/0.18)] backdrop-blur-xl"
           : "bg-transparent",
       )}
@@ -73,7 +65,7 @@ export function SiteHeader() {
           >
             Login
           </Link>
-          <Button asChild size="sm" className="group rounded-full px-4 sm:px-5">
+          <Button asChild size="sm" className="group hidden rounded-full px-5 md:inline-flex">
             <Link href={MARKETING_LINKS.editor}>
               Launch Editor
               <ArrowRightIcon className="transition-transform group-hover:translate-x-0.5" />
