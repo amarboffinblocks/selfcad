@@ -1,10 +1,29 @@
 import {
+  ApertureIcon,
+  BadgeCheckIcon,
+  BookOpenIcon,
+  BoxesIcon,
   BoxIcon,
+  BugIcon,
+  Building2Icon,
+  CreditCardIcon,
+  FlameIcon,
   GlobeIcon,
+  GraduationCapIcon,
+  HandshakeIcon,
+  KeyRoundIcon,
+  LayersIcon,
+  LibraryIcon,
+  LifeBuoyIcon,
+  LightbulbIcon,
   MonitorIcon,
+  NewspaperIcon,
   PencilIcon,
   PrinterIcon,
+  ReceiptIcon,
+  ShieldCheckIcon,
   SparklesIcon,
+  UserPenIcon,
 } from "lucide-react";
 
 import { routes } from "@/config/routes";
@@ -19,6 +38,7 @@ import type {
   BlogCategory,
   InsightArticle,
   NavLink,
+  NavMenuItem,
   ProcessStep,
   StorageOption,
   Testimonial,
@@ -37,11 +57,52 @@ export const MARKETING_LINKS = {
 } as const;
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Products", href: "#features", hasMenu: true },
-  { label: "AI 3D Design", href: "#", active: true },
-  { label: "Features", href: "#features", hasMenu: true },
+  {
+    label: "Products",
+    href: MARKETING_LINKS.features,
+    items: [
+      { label: "Online 3D CAD", href: "#", icon: GlobeIcon },
+      { label: "Desktop 3D CAD", href: "#", icon: MonitorIcon },
+      { label: "Slicer", href: "#", icon: LayersIcon },
+      { label: "Renderer", href: "#", icon: ApertureIcon },
+    ],
+  },
   { label: "Pricing", href: MARKETING_LINKS.pricing },
-  { label: "Resources", href: "#insights", hasMenu: true },
+  {
+    label: "Learn",
+    href: MARKETING_LINKS.blog,
+    items: [
+      { label: "Interactive Tutorials", href: "#", icon: GraduationCapIcon },
+      { label: "3D Models", href: "#", icon: BoxIcon },
+      { label: "Hot Features", href: "#", icon: FlameIcon },
+      { label: "Documentation", href: "#", icon: BookOpenIcon },
+      { label: "Blog", href: MARKETING_LINKS.blog, icon: NewspaperIcon },
+      { label: "Resources", href: "#", icon: LibraryIcon },
+    ],
+  },
+  {
+    label: "Support",
+    href: MARKETING_LINKS.faq,
+    items: [
+      { label: "Help Center", href: "#", icon: LifeBuoyIcon },
+      { label: "Request a feature", href: "#", icon: LightbulbIcon },
+      { label: "Report an issue", href: "#", icon: BugIcon },
+    ],
+  },
+  { label: "About Us", href: "#" },
+];
+
+/** Account menu for signed-in visitors. Log out is added separately at the end. */
+export const ACCOUNT_MENU_ITEMS: NavMenuItem[] = [
+  { label: "Edit profile", href: "#", icon: UserPenIcon },
+  { label: "Transactions History", href: "#", icon: ReceiptIcon },
+  { label: "Payment Method", href: "#", icon: CreditCardIcon },
+  { label: "My Subscription", href: "#", icon: BadgeCheckIcon },
+  { label: "My Organization", href: "#", icon: Building2Icon },
+  { label: "My Objects", href: "#", icon: BoxesIcon },
+  { label: "License Portal", href: "#", icon: KeyRoundIcon },
+  { label: "Security", href: "#", icon: ShieldCheckIcon },
+  { label: "Affiliate Program", href: "#", icon: HandshakeIcon },
 ];
 
 export const FEATURE_ROW_ONE: FeatureCardItem[] = [
@@ -351,38 +412,54 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+export const FOOTER_TAGLINE = "Anything 3D from start to finish";
+
+/** Footer link columns, in the client's order. */
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Products",
     links: [
       { label: "Online 3D CAD", href: "#" },
       { label: "Desktop 3D CAD", href: "#" },
-      { label: "3D Slicer", href: "#" },
       { label: "Renderer", href: "#" },
-    ],
-  },
-  {
-    title: "Pricing",
-    links: [
-      { label: "Free student tier", href: "#" },
-      { label: "Pro monthly", href: "#" },
-      { label: "Enterprise", href: "#" },
+      { label: "Slicer", href: "#" },
     ],
   },
   {
     title: "Learn",
     links: [
-      { label: "Interactive tutorials", href: siteConfig.links.tutorials },
-      { label: "3D model library", href: "#" },
+      { label: "Interactive Tutorials", href: siteConfig.links.tutorials },
+      { label: "3D Models", href: "#" },
+      { label: "Hot Features", href: "#" },
       { label: "Documentation", href: siteConfig.links.resources },
-      { label: "Blog", href: "#" },
+      { label: "Blog", href: MARKETING_LINKS.blog },
     ],
   },
   {
-    title: "Company",
+    title: "Support",
     links: [
-      { label: "About us", href: "#" },
-      { label: "Careers", href: "#" },
+      { label: "Help Center", href: siteConfig.links.help },
+      { label: "Contact Us", href: "#" },
     ],
   },
 ];
+
+/** Top-level pages with no sub-links; shown as headings in their own column. */
+export const FOOTER_PAGE_LINKS = [
+  { label: "Pricing", href: MARKETING_LINKS.pricing },
+  { label: "About Us", href: "#" },
+] as const;
+
+export const FOOTER_LEGAL_LINKS = [
+  { label: "Terms & Conditions", href: "#" },
+  { label: "Privacy Policy", href: "#" },
+  // TODO: open the cookie consent manager once it is added.
+  { label: "Update cookies consent", href: "#" },
+] as const;
+
+export const FOOTER_SOCIAL_LINKS = [
+  { label: "YouTube", href: siteConfig.links.youtube, icon: "youtube" },
+  { label: "Facebook", href: "#", icon: "facebook" },
+  { label: "LinkedIn", href: "#", icon: "linkedin" },
+  { label: "Mastodon", href: "#", icon: "mastodon" },
+] as const;

@@ -1,9 +1,17 @@
 import type { LucideIcon } from "lucide-react";
 
+/** One entry in a header dropdown (a nav section or the account menu). */
+export interface NavMenuItem {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+}
+
 export interface NavLink {
   label: string;
   href: string;
-  hasMenu?: boolean;
+  /** Sub-pages shown in a dropdown on desktop and an expandable group on mobile. */
+  items?: NavMenuItem[];
   active?: boolean;
 }
 

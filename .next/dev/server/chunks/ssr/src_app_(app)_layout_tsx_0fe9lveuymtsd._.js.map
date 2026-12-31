@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/rishav/Desktop/selfcad/src/app/(app)/layout.tsx"],"sourcesContent":["/** Shared shell for the signed-in app (dashboard + editor). */\nexport default function AppLayout({ children }: { children: React.ReactNode }) {\n  return <div className=\"min-h-dvh overflow-x-clip bg-background\">{children}</div>;\n}\n"],"names":["AppLayout","children","className"],"mappings":"AAAA,6DAA6D;;;;;;AAC9C,SAASA,UAAU,EAAEC,QAAQ,EAAiC;IAC3E,qBAAO,8OAAC;QAAIC,WAAU;kBAA2CD;;;;;;AACnE"}}]
-}

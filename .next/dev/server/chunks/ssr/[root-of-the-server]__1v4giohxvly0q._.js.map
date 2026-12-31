@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 12, "column": 0}, "map": {"version":3,"sources":["file:///Users/rishav/Desktop/selfcad/.next-internal/server/app/(marketing)/page/actions.mjs%20(server%20actions%20loader)"],"sourcesContent":["export {$$RSC_SERVER_CACHE_0 as 'c0fceca6776591db0f589fd9db25069c0696ce46b6'} from 'ACTIONS_MODULE0'\n"],"names":[],"mappings":";AAAA"}},
-    {"offset": {"line": 18, "column": 0}, "map": {"version":3,"sources":["file:///Users/rishav/Desktop/selfcad/src/components/common/copyright.tsx"],"sourcesContent":["import { siteConfig } from \"@/config/site\";\n\n/** \"© 2026 SelfCAD. All rights reserved.\" — year is resolved once and cached. */\nexport async function Copyright({ className }: { className?: string }) {\n  \"use cache\";\n  const year = new Date().getFullYear();\n\n  return (\n    <p className={className}>\n      © {year} {siteConfig.name}. All rights reserved.\n    </p>\n  );\n}\n"],"names":["Copyright","className","year","Date","getFullYear","name"],"mappings":";;;;;;;;;;0KAAA;;;;;;AAGO,MAAA,6BAAA,eAAeA,UAAU,EAAEC,SAAS,EAA0B;IAEnE,MAAMC,OAAO,IAAIC,OAAOC,WAAW;IAEnC,qBACE,8OAAC;QAAEH,WAAWA;;YAAW;YACpBC;YAAK;YAAE,mIAAU,CAACG,IAAI;YAAC;;;;;;;AAGhC;IATO,gFAAA,yOASN,oOATM,SAAeL;WAAf;;;;IAAeA"}}]
-}
