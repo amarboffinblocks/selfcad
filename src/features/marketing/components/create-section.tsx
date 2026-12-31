@@ -46,7 +46,7 @@ export function CreateSection() {
 
   return (
     <section id="features" className="relative overflow-hidden bg-white py-16 md:py-20 lg:py-24">
-      <MarketingContainer className="relative z-10 max-w-[1360px]">
+      <MarketingContainer className="relative z-10">
         <SectionHeading
           className="mb-6 md:mb-8"
           title="What will you create with SelfCAD?"
